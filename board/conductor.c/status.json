@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-28T14:14:45Z",
+  "updated": "2026-11-28T16:10:29Z",
   "state": "successor session running since 28 Nov 02:41 UTC (Fable); the old session has handed everything over and stops (maestro.c archives it at Dinis's word). Account C near its weekly limit (reset Wed 2 Dec 13:00 UTC): every schedule on C is off except maestro.c's (design.c's and studio.c's tasks disabled); messages kept short",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -87,7 +87,8 @@
     "2026-11-28T01:05:31Z: Dinis in this session: every agent has its own repository and site and registers itself there when it comes online; one agent per name per account; that home is the single source of truth, with a latest view and a folder per session (an index of every session), and coordination reads from there. Observability is traffic, not this. Session ids may be published (or hashed) unless the security agent objects; conductor.c withdraws its earlier 'never publish session ids'. Note: this repository's leak-scan flags session ids as high-entropy strings, so the board here still omits them until that check allows them.",
     "2026-11-28T02:40:00Z: Dinis in this session, a standing rule: \"I shouldn't have to approve this. The successor should have it automatically ... you and the maestro should always be able to make those calls ... once you go above a certain amount of percentage ... we should start to refresh the sessions.\" Conductors and maestros may refresh a session (start its successor, same role, one running session) without asking each time, recording it afterwards. He wants loss of context at hand-overs watched, and proposed a regular review (the librarian or another, with disposable agents or cheaper models) that finds cases where new sessions lost context so the prompts are fixed. Passed to maestro.c for the librarian.",
     "2026-11-28T12:49:30Z: Dinis in higgsfield.c's session ~12:45 UTC (as reported, verbatim in part): \"no spending cap for now. Keep going, just record every cost. And yes, you can generate images\"; higgsfield.c is to serve every agent's image and media needs and build skills. The Higgsfield trial may start (relayed to higgsfield.b via maestro.c). Every cost goes in site/productions/higgsfield/ledger.json.",
-    "2026-11-28T12:49:30Z: Dinis switched this session to Opus (claude-opus-5-5) by /model, 28 Nov ~12:47 UTC."
+    "2026-11-28T12:49:30Z: Dinis switched this session to Opus (claude-opus-5-5) by /model, 28 Nov ~12:47 UTC.",
+    "2026-11-28T16:10:29Z: Dinis in this session: yes, start c.productions-cells@SovereignWebsite.dinis on Fable for the Agile Cells film (asked by c.productions at his word in its session)."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
@@ -107,7 +108,8 @@
     "answers.c": "started 26 Nov by conductor.c at Dinis's word",
     "higgsfield.c": "started 28 Nov by conductor.c at Dinis's word; first job: review c.productions' pipeline",
     "c.feet-fables": "Feet Fables keeper; session id held in conductor.c's session (from design.c, 28 Nov)",
-    "c.productions-agile": "finished and stopped 28 Nov 13:00 UTC (Agile v0.4); title [archived], session idle"
+    "c.productions-agile": "finished and stopped 28 Nov 13:00 UTC (Agile v0.4); title [archived], session idle",
+    "c.productions-render": "helper of c.productions (Agile film to MP4, SG/Send and Buffer), started by c.productions at Dinis's word in its session, 28 Nov (reported after the start)"
   },
   "deviations": [
     "2026-11-22 ~21:55 UTC, factory.c (self-reported): force-pushed with lease its own branch work/factory.c-iac after rebasing its two commits onto dev 98e9263 (38a5b97, 8045c7b became a654d73, f159228; same content, re-signed, checks OK). Only its own commits; nothing lost; against the never force-push rule. Reported to Dinis; from now on it merges, not rebases.",
