@@ -15,7 +15,7 @@ conductor.c@SovereignWebsite.dinis: you conduct the SovereignWebsite sessions on
 ## Standing rules from Dinis (in conductor.c's session)
 
 - 28 Nov: conductors and maestros may refresh a session (start its successor, same role, one running session) without asking each time, once it is clearly needed (context above a threshold; the token-efficiency ABP says hand over before 300,000 tokens); record it afterwards. Watch for loss of context at hand-overs and fix the prompts.
-- 28 Nov: more of account C's sessions should run on Fable (model id claude-fable-5-2). Start new sessions and successors on Fable.
+- 28 Nov: more of account C's sessions should run on Fable (model id claude-fable-5-2). SUPERSEDED the same evening: Dinis, "We don't have a Fable reset any more"; start new sessions, helpers and successors on Opus (claude-opus-5-5) unless he says otherwise. conductor.c itself was switched to Opus by Dinis at ~12:47 UTC.
 - 28 Nov: every vault's key goes to the account's maestro, sealed to the maestro's public encryption key, never in clear; only read keys are published. Large media (images, video) go in vaults, not repositories. instagram.c fetches and decrypts media in its own session and publishes to Buffer by its existing route (the post folder on the Instagram site).
 - 28 Nov: every agent has its own repository and site and registers itself there; one agent per name per account; the home has a latest view and a folder per session; coordination reads from there. Session ids may be published (or hashed) unless the security agent objects. Observability means traffic, not this.
 - 28 Nov (relayed via c.productions, applied): every site shows its version at the top linking to a changes JSON, and "★ GitHub" in the top menu.
