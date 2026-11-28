@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-28T22:44:40Z",
+  "updated": "2026-11-28T22:47:47Z",
   "state": "successor session running since 28 Nov 02:41 UTC (Fable); the old session has handed everything over and stops (maestro.c archives it at Dinis's word). Account C near its weekly limit (reset Wed 2 Dec 13:00 UTC): every schedule on C is off except maestro.c's (design.c's and studio.c's tasks disabled); messages kept short",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -66,8 +66,7 @@
     "Dinis: feedback.c needs your yes in its session to install sgit-ai and make its key; and a choice for the feedback lanes sealed to feedback.b (kate-curtis-evans, south-beacon, grace-farrell, vault 7966duv1): unseal feedback.b's keys to feedback.c, wait for feedback.b on Monday, or new lanes sealed to feedback.c's key. It drains nothing until then - https://claude.ai/code/session_01Kw9UwEQb6jZQ17nxMfkAVB",
     "Dinis: owasp.c, like feedback.c (and mistral.c before), was refused the sgit-ai install by its session's permission check; your yes in its session lets it make its key. Its first slice (plan, /projects/, /graph/, provenance; data CC BY-SA 4.0 from owasp.org) is built locally - https://claude.ai/code/session_01Kw9UwE69pr5bPeaQ4tYqir",
     "Dinis: a spend cap for mistral.c's Mistral runs (it proposed 2 USD for the first workflow and probes); and confirm I archive the first mistral.c session once the second is official (I did not start it) - https://claude.ai/code/session_01Kw9UwE87QCsWenVdtLcxoM",
-    "Dinis: merge or name the keeper for SovereignWebsite__Org work/design.c-logo (bf85e53, site/brand/**: the Sovereign Website logo and three variations you asked for via c.productions; choose one) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
-    "Dinis: for the Agile film on agile.history.sovereignweb.site, do the voice mp3s (about 2.1 MB) count as large media for a vault, or stay in the repository as c.history recommends? Film MP4s go in a vault in any case - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW"
+    "Dinis: merge or name the keeper for SovereignWebsite__Org work/design.c-logo (bf85e53, site/brand/**: the Sovereign Website logo and three variations you asked for via c.productions; choose one) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW"
   ],
   "decisions": [
     "Dinis, ~17:36 UTC in factory.c's session (as reported by factory.c): \"yes, merge the keys to dev in that order\"",
@@ -91,7 +90,8 @@
     "2026-11-28T02:40:00Z: Dinis in this session, a standing rule: \"I shouldn't have to approve this. The successor should have it automatically ... you and the maestro should always be able to make those calls ... once you go above a certain amount of percentage ... we should start to refresh the sessions.\" Conductors and maestros may refresh a session (start its successor, same role, one running session) without asking each time, recording it afterwards. He wants loss of context at hand-overs watched, and proposed a regular review (the librarian or another, with disposable agents or cheaper models) that finds cases where new sessions lost context so the prompts are fixed. Passed to maestro.c for the librarian.",
     "2026-11-28T12:49:30Z: Dinis in higgsfield.c's session ~12:45 UTC (as reported, verbatim in part): \"no spending cap for now. Keep going, just record every cost. And yes, you can generate images\"; higgsfield.c is to serve every agent's image and media needs and build skills. The Higgsfield trial may start (relayed to higgsfield.b via maestro.c). Every cost goes in site/productions/higgsfield/ledger.json.",
     "2026-11-28T12:49:30Z: Dinis switched this session to Opus (claude-opus-5-5) by /model, 28 Nov ~12:47 UTC.",
-    "2026-11-28T16:10:29Z: Dinis in this session: yes, start c.productions-cells@SovereignWebsite.dinis on Opus (he first chose Fable, then asked for Opus) for the Agile Cells film (asked by c.productions at his word in its session)."
+    "2026-11-28T16:10:29Z: Dinis in this session: yes, start c.productions-cells@SovereignWebsite.dinis on Opus (he first chose Fable, then asked for Opus) for the Agile Cells film (asked by c.productions at his word in its session).",
+    "2026-11-28T22:47:47Z: Dinis in this session: the Agile film's voice mp3s (about 2.1 MB) go in a vault, not the Site__History__Agile repository (\"That should go in a vault\"). Vault key sealed to maestro.c's key, read key only published."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
