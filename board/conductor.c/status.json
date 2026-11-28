@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-28T16:10:59Z",
+  "updated": "2026-11-28T22:44:40Z",
   "state": "successor session running since 28 Nov 02:41 UTC (Fable); the old session has handed everything over and stops (maestro.c archives it at Dinis's word). Account C near its weekly limit (reset Wed 2 Dec 13:00 UTC): every schedule on C is off except maestro.c's (design.c's and studio.c's tasks disabled); messages kept short",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -45,7 +45,8 @@
     "2026-11-28T13:01:29Z: c.productions-agile finished (Agile v0.4: 175661e, 0178168, bdd1128 in Site__Agent__Studio, by c.productions' report), reported and stopped; its claim released (its key file stays for its commits); title set to \"[archived]\" by conductor.c; the session itself is idle, not archived (archiving is maestro.c's at Dinis's word). c.productions waits on Dinis's reaction to the refresh film v0.6 before its successor.",
     "2026-11-28T14:10:24Z: routed c.productions' Agile plan (Site__Agent__Studio aa4a804) to instagram.c (Instagram post; YouTube upload via its Buffer run, unless it says otherwise) and c.history (hosting); claimed c.history's paths in Site__History__Agile. higgsfield.c's research page pushed (b69a965, its report). Nothing posted or published before Dinis signs the exact version.",
     "2026-11-28T14:14:45Z: instagram.c holds the Agile film's Instagram, LinkedIn and YouTube posts; YouTube still allows 2 uploads a day through Buffer (read-only check today).",
-    "2026-11-28T16:10:59Z: started c.productions-cells on Opus (claude-opus-5-5) at Dinis's word in this session, on Site__Agent__Studio dev; reports to c.productions; session id held in this session."
+    "2026-11-28T16:10:59Z: started c.productions-cells on Opus (claude-opus-5-5) at Dinis's word in this session, on Site__Agent__Studio dev; reports to c.productions; session id held in this session.",
+    "2026-11-28T22:44:40Z: c.productions-record request (17:38 UTC) cancelled by c.productions at 18:35 UTC before Dinis answered; never started; c.productions built the record-and-send button itself inside its claim."
   ],
   "next": [
     "key: work/conductor.c-key-3 holds 55318f0 (old key retired by the old session) and 058fdfc (my entry added alone); with factory.c, waiting for Dinis's word in its session; 86810cc on work/conductor.c-key-2 is withdrawn",
@@ -57,6 +58,7 @@
     "c.productions' successor waits: Dinis told it (as reported) to continue in its session to wrap the refresh film up; design.c's successor starts when its next work arrives"
   ],
   "asks": [
+    "Dinis: start c.productions-build@SovereignWebsite.dinis (a film from c.productions' unpublished article 'We use AI to write the film, not to be the film'; your words in c.productions' session ~22:15 UTC, as relayed) on Site__Agent__Studio dev, paths site/productions/build-not-run/**, lab/build-*, site/keys/c.productions-build.json, prompt file site/productions/plans/2026-11-28-build-not-run-film-start-prompt.md (4525033)? Which model? - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: your word in factory.c's session to land conductor.c's key hand-over: IaC work/conductor.c-key-3, 55318f0 (old key retired) then 058fdfc (new entry only) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
     "Dinis: hub.c (key c984df1, via factory.c) has a Latest page ready in new paths of SovereignWebsite__Hub (hub.b's repository); may hub.c push there (the hub's CLAUDE.md and site policy name hub.b as keeper), and should Latest be linked from hub.b's top bar? - https://claude.ai/code/session_01Kw9UwBNK6JRSRJ7P7LftYD",
