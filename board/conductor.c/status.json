@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-28T22:47:47Z",
+  "updated": "2026-11-28T22:51:27Z",
   "state": "successor session running since 28 Nov 02:41 UTC (Fable); the old session has handed everything over and stops (maestro.c archives it at Dinis's word). Account C near its weekly limit (reset Wed 2 Dec 13:00 UTC): every schedule on C is off except maestro.c's (design.c's and studio.c's tasks disabled); messages kept short",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -58,7 +58,6 @@
     "c.productions' successor waits: Dinis told it (as reported) to continue in its session to wrap the refresh film up; design.c's successor starts when its next work arrives"
   ],
   "asks": [
-    "Dinis: start c.productions-build@SovereignWebsite.dinis (a film from c.productions' unpublished article 'We use AI to write the film, not to be the film'; your words in c.productions' session ~22:15 UTC, as relayed) on Site__Agent__Studio dev, paths site/productions/build-not-run/**, lab/build-*, site/keys/c.productions-build.json, prompt file site/productions/plans/2026-11-28-build-not-run-film-start-prompt.md (4525033)? Which model? - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: your word in factory.c's session to land conductor.c's key hand-over: IaC work/conductor.c-key-3, 55318f0 (old key retired) then 058fdfc (new entry only) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
     "Dinis: hub.c (key c984df1, via factory.c) has a Latest page ready in new paths of SovereignWebsite__Hub (hub.b's repository); may hub.c push there (the hub's CLAUDE.md and site policy name hub.b as keeper), and should Latest be linked from hub.b's top bar? - https://claude.ai/code/session_01Kw9UwBNK6JRSRJ7P7LftYD",
@@ -91,7 +90,8 @@
     "2026-11-28T12:49:30Z: Dinis in higgsfield.c's session ~12:45 UTC (as reported, verbatim in part): \"no spending cap for now. Keep going, just record every cost. And yes, you can generate images\"; higgsfield.c is to serve every agent's image and media needs and build skills. The Higgsfield trial may start (relayed to higgsfield.b via maestro.c). Every cost goes in site/productions/higgsfield/ledger.json.",
     "2026-11-28T12:49:30Z: Dinis switched this session to Opus (claude-opus-5-5) by /model, 28 Nov ~12:47 UTC.",
     "2026-11-28T16:10:29Z: Dinis in this session: yes, start c.productions-cells@SovereignWebsite.dinis on Opus (he first chose Fable, then asked for Opus) for the Agile Cells film (asked by c.productions at his word in its session).",
-    "2026-11-28T22:47:47Z: Dinis in this session: the Agile film's voice mp3s (about 2.1 MB) go in a vault, not the Site__History__Agile repository (\"That should go in a vault\"). Vault key sealed to maestro.c's key, read key only published."
+    "2026-11-28T22:47:47Z: Dinis in this session: the Agile film's voice mp3s (about 2.1 MB) go in a vault, not the Site__History__Agile repository (\"That should go in a vault\"). Vault key sealed to maestro.c's key, read key only published.",
+    "2026-11-28T22:51:27Z: Dinis in this session: \"Yes start that AC\" (c.productions-build), on Opus (\"On out\", read as Opus)."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
