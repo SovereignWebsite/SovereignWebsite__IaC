@@ -1,0 +1,13 @@
+{
+  "label": "production-office",
+  "group": "cells",
+  "provider": "studio",
+  "repo_label": "Production-Office",
+  "title": "Production office",
+  "description": "The studio's production office: its org chart, the slate of films, decisions and the weekly note.",
+  "kind": "owner",
+  "keeper": "c.productions@SovereignWebsite.dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "maintainer": "conductor.c@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in conductor.c's session (~19:33 UTC 29 Nov 2026): \"start the production office: creative director, studio manager, audience panel, and the cells notai, crm+locked, publish, sgit\"; in c.productions's session (~19:55 UTC, relayed): \"this is the production office ... production-office.studio cells ... you create those new roles ... Site__Agent__Head-of-Production ... studio manager, and then art director, story editor, distribution ... Finance ... audience panel ... start them all and start the cells\". Plan: Site__Agent__Studio site/productions/plans/2026-11-29-production-office.md (878470e). Relayed by conductor.c."
+}

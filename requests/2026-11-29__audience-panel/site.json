@@ -1,0 +1,10 @@
+{
+  "label": "audience-panel",
+  "group": "agents",
+  "agent": "audience-panel@SovereignWebsite.dinis",
+  "title": "Audience Panel",
+  "description": "The production office's audience panel: a standing panel of critics and synthetic viewers for every film.",
+  "kind": "owner",
+  "source": "Dinis Cruz, in conductor.c's session (~19:33 UTC 29 Nov 2026): \"start the production office: creative director, studio manager, audience panel, and the cells notai, crm+locked, publish, sgit\"; in c.productions's session (~19:55 UTC, relayed): \"this is the production office ... production-office.studio cells ... you create those new roles ... Site__Agent__Head-of-Production ... studio manager, and then art director, story editor, distribution ... Finance ... audience panel ... start them all and start the cells\". Plan: Site__Agent__Studio site/productions/plans/2026-11-29-production-office.md (878470e). Relayed by conductor.c.",
+  "repo_label": "Audience-Panel"
+}
