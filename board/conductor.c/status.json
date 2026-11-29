@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T11:44:12Z",
+  "updated": "2026-11-29T12:00:00Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -62,6 +62,7 @@
     "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
   ],
   "asks": [
+    "Dinis: journalist@newsroom relays your word for a film from its article 'Lock the workflow in code' (~2 min, then vertical), and an 'article first, then film' pattern. Paths reserved; say 'start c.productions-locked' here - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: journalist@newsroom relays your word for a film, 'A CRM to run Agile Cells' (for people who manage projects; ~2 min, then vertical). Paths reserved; say 'start c.productions-crm' here. Note: the CRM cell's c.crm.studio is also making CRM how-to videos; the film lead would ask c.crm.dev for facts - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: journalist@newsroom relays your word for a film cell, 'You think this was made by AI. Not one frame of it was.' (vertical ~75 s, for sceptical non-technical viewers). Paths reserved; say 'start c.productions-notai' here and I start its lead on Opus with design.c in - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
