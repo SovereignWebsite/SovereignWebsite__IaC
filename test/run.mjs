@@ -774,6 +774,12 @@ console.log('OK (sport coaches)');
     if (r.home || r.aka || r.pages === false) continue; // changed on purpose by a later naming step
     assert.deepEqual({ repo: R.repoName(r), host: R.host(r), aka: now.aka || [], cname: now.cname || null, dns: dns.has(R.host(r)) }, was, `${folder} keeps its names`);
   }
+  // A cell: AgileCell__<Topic>__<Name> at <name>.<topic>.cells.sovereignweb.site, seeded from the cell template (Dinis, 29 Nov 2026).
+  { const c = { label: 'aws-debrief-01', group: 'cells', provider: 'video', repo_label: 'AWS-Debrief-01', title: 't', description: 'd', kind: 'owner', keeper: 'a.b@SovereignWebsite.dinis', design: 'design.c@SovereignWebsite.dinis' };
+    assert.deepEqual(R.validate(c, '2026-11-29__aws-debrief-01'), []);
+    assert.equal(R.repoName(c), 'AgileCell__Video__AWS-Debrief-01'); assert.equal(R.host(c), 'aws-debrief-01.video.cells.sovereignweb.site');
+    const [x] = R.repos([{ ...c, folder: '2026-11-29__aws-debrief-01' }]); assert.equal(x.seed, 'seed/cell-template'); assert.deepEqual(x.aka || [], [], 'a cell claims no old names');
+    assert.ok(R.validate({ ...c, provider: undefined }, '2026-11-29__aws-debrief-01').some((e) => e.includes('topic')), 'a cell names its topic'); }
   // An agent home.
   const home = { label: 'router-claude-8', group: 'agents', agent: 'cl-8.router@dinis', title: 't', description: 'd', kind: 'owner', home: { role: 'router', provider: 'claude', number: 8 }, pages: false };
   assert.deepEqual(R.validate(home, '2026-11-26__router-claude-8'), []);
