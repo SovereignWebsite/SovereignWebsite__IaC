@@ -6,8 +6,8 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T21:25:29Z",
-  "state": "fourth session (since 21:23 UTC 29 Nov, Opus) after the third refreshed at about 566,000 tokens; key conductor-c-4-sovereignwebsite on work/conductor.c-key-5 63aef57 waits for Dinis's merge via factory.c",
+  "updated": "2026-11-29T21:26:08Z",
+  "state": "fourth session (since 21:23 UTC 29 Nov, Opus); third session archived; key conductor-c-4-sovereignwebsite (63aef57) with factory.c for Dinis's merge",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
     "sgit key conductor-c-sovereignwebsite: fingerprint sha256:3dc033c53b9c979d, signing sha256:066b77ff10e8c18f; commits signed with its ECDSA P-256 half",
@@ -62,7 +62,7 @@
     "2026-11-29T16:35:02Z: c.productions-higgsfield moved its cell into AgileCell__Video__Higgsfield-Showreel (40e14b2, c5aa7fa, 870ffbc; attach worked in its session). c.productions-abp's attach was refused; it left a signed bundle (Studio cc686bc, site/productions/abp-film/handoff/, sha256 925affb9...) for whoever may push; conductor.c did not push it (would route round the refusal). Old c.productions-social stopped (key retired 4415fa2), titled [archived]."
   ],
   "next": [
-    "see restart.md 'Open now' (29 Nov ~19:45 UTC); gaps asked of the third session"
+    "see restart.md 'Open now' (29 Nov ~19:45 UTC); track factory.c's landings (860e77a, cae6eea, 63aef57); Dinis's 'yes' for fresh sessions in cell repositories"
   ],
   "asks": [
     "Dinis: agents' sessions are refused when they attach the new AgileCell__Video__* repositories with push (c.crm.studio for CRM, c.productions-abp for ABP-Explainer (signed bundle waiting in Studio cc686bc), factory.c for Site__Tool__CDN, c.productions for the case studies). Dinis chose 'a fresh session with the film repository as a source' for the ABP film; may I do the same for How-We-Publish (c.productions-social) and the CRM film (c.crm.studio), and the office seats once their repositories exist? - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
@@ -111,7 +111,9 @@
     "2026-11-29T14:28:56Z: (relayed by c.maestro, Dinis ~13:55 UTC) size rule now 2 MB per file in Git, above that a decision record with his sign-off; final videos on GitHub Releases of each video cell's own repository; working media in vaults; every video becomes a self-contained cell repository and site (finished ones retrofitted, no history rewrite). Passed to c.abp (check to 2 MB), c.productions (and its leads), c.crm.dev (hold on stills lifted), instagram.c (release URLs for Buffer).",
     "2026-11-29T19:36:30Z: Dinis in conductor.c's session: 'start the production office: creative director, studio manager, audience panel, and the cells notai, crm+locked, publish, sgit', then 'start the three film leads, c.productions-notai, c.productions-crm and c.productions-locked'. Started: creative-director (Opus), studio-manager (Sonnet), audience-panel (Sonnet), c.productions-notai, c.productions-crm (crm-for-cells only), c.productions-locked, c.productions-publish, c.productions-sgit (all Opus).",
     "2026-11-29T19:37:51Z: (relayed by journalist@newsroom, Dinis ~19:35 UTC) 'start a fresh session with the film repository as a source. I think it should be that.' c.productions-abp refreshed into AgileCell__Video__ABP-Explainer (successor lands the signed bundle cc686bc); old session titled [being refreshed] (it had already retired its key, 7b6326f).",
-    "2026-11-29T21:25:29Z: refresh under Dinis's standing rule: fourth conductor.c session started 21:23 UTC; key entry 63aef57 on work/conductor.c-key-5 (third session's retirement a2f192e below it) given to factory.c; accountant.c, maestro.c, factory.c, c.productions, the office seats and film leads told the new session id."
+    "2026-11-29T21:25:29Z: refresh under Dinis's standing rule: fourth conductor.c session started 21:23 UTC; key entry 63aef57 on work/conductor.c-key-5 (third session's retirement a2f192e below it) given to factory.c; accountant.c, maestro.c, factory.c, c.productions, the office seats and film leads told the new session id.",
+    "2026-11-29T19:25:00Z: (relayed by c.productions, ~19:25 UTC, recorded late by the fourth session) large files go out as pre-releases of the cell repositories; passed to factory.c, whose release workflow is IaC work/factory.c-cell-releases cae6eea, waiting for Dinis's merge.",
+    "2026-11-29T21:26:08Z: hand-over complete: the third session answered the gaps (no words of Dinis since 19:45 in its session; no scheduled tasks of its own; nothing held only there) and stopped; its title set to [archived]. factory.c checked key branch 63aef57 (OK) and puts it to Dinis with the office repositories 860e77a. audience-panel's key 9942fac and folder 46ebaac acknowledged."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
