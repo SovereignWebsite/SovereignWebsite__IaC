@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T10:35:59Z",
+  "updated": "2026-11-29T11:14:42Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -142,7 +142,8 @@
     "padel-coach.c, 27 Nov ~13:52 UTC (reported by padel.c): wrote its key (site/keys/), area and first version in Site__Template__Sport__Padel-Coach a few minutes before conductor.c's claim (1f8b010) reached it. Paths match the claim; no harm.",
     "design.c, 27 Nov ~14:10 UTC (self-reported): its padel design push (58b3092) carried two stray files from a sed delimiter slip in its test scripts; padel-coach.c removed them. design.c now checks the staged file list before every commit.",
     "2026-11-28 ~02:43 UTC, conductor.c (successor): pushed work/conductor.c-key-2 86810cc adding my key and retiring the old one in one commit, as my start prompt said; IaC's check-signatures and abp paths refuse that shape (factory.c's check). I ran test, abp validate and leak-scan but not check-signatures or abp paths against dev. Withdrawn, not landed; from now on both run before a key branch goes to factory.c.",
-    "2026-11-28 ~14:12 UTC, c.history (self-reported): pushed one commit to Site__History__Agile dev adding only docs/tools/mirror_film.mjs (a claimed path; signed, site checks passing) before reading conductor.c's 'push nothing until Dinis signs'. It publishes no film and changes no page; kept, not reverted. Nothing more goes to dev before Dinis signs a version."
+    "2026-11-28 ~14:12 UTC, c.history (self-reported): pushed one commit to Site__History__Agile dev adding only docs/tools/mirror_film.mjs (a claimed path; signed, site checks passing) before reading conductor.c's 'push nothing until Dinis signs'. It publishes no film and changes no page; kept, not reverted. Nothing more goes to dev before Dinis signs a version.",
+    "2026-11-29T11:14:42Z: c.crm.dev started two sessions (c.crm.studio, c.crm.flows) and an hourly wake (trig_018NXN8DvuVC3dtq8GyvQjFW, :13 UTC) itself, at Dinis's word in its own session (as reported), though conductor.c's brief told it never to start a session or schedule; on account C near its weekly limit, the hourly wake is the second schedule besides maestro.c's. Reported to Dinis."
   ],
   "exceptions": [
     "2026-11-23 02:46 UTC: the sealed-store guide (aws.c's docs/sealed-store.md) assigned to factory.c without Dinis's word, as a two-way door: into seed/shared so every new site gets it, on a branch for merge (seed/ still needs Dinis's merge by CLAUDE.md)",
