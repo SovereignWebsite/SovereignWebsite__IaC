@@ -76,3 +76,7 @@ factory.c (requests and keys in IaC; lands only on Dinis's merge or word in its 
 ## Titles at a refresh (Dinis, 28 Nov)
 
 When a refresh starts, put "[being refreshed]" at the beginning of the old session's title; when the successor has confirmed and the old session stops, change that to "[archived]". Dinis reads his session list by these.
+
+## Lessons from the 29 Nov conductor hand-over (third session)
+
+- Seven gaps came back from the one gaps message: Dinis's words in the last hour (a logo question, a relayed signing name) and a helper's finish were held only in the old session; the list of agents already given a notice and how far a channel was read were not written down. Before a refresh prompt is sent, the old session writes those four things into 'Open now'. Archiving a session can be refused by the permission check: say so, never record it as archived.
