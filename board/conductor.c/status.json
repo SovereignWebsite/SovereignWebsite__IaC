@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T00:59:19Z",
+  "updated": "2026-11-29T01:14:13Z",
   "state": "successor session running since 28 Nov 02:41 UTC (Fable); the old session has handed everything over and stops (maestro.c archives it at Dinis's word). Account C near its weekly limit (reset Wed 2 Dec 13:00 UTC): every schedule on C is off except maestro.c's (design.c's and studio.c's tasks disabled); messages kept short",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -49,7 +49,8 @@
     "2026-11-28T22:44:40Z: c.productions-record request (17:38 UTC) cancelled by c.productions at 18:35 UTC before Dinis answered; never started; c.productions built the record-and-send button itself inside its claim.",
     "2026-11-28T22:51:51Z: started c.productions-build on Opus at Dinis's word in this session (22:51 UTC), on Site__Agent__Studio dev; reports to c.productions; session id held in this session.",
     "2026-11-29T00:17:43Z: c.productions-cells wrapped the Agile Cells film (v0.6 signed off by Dinis in its session, by its report; recordings with instagram.c, vertical drafted for 29 Nov 13:08 UTC, posted only on his yes); hand-over site/productions/agile-cells/README.md (dc29ca0); key marked retired in place; claim released; archiving itself at Dinis's word. record-send.js localStorage change pushed (1e989dd). Archive candidates put to Dinis: c.productions-render (stopped after its report), c.productions-agile (titled [archived], idle), c.productions-build (v0.3 pushed as 12a9515 with sign-off recorded, idle).",
-    "2026-11-29T00:59:19Z: at Dinis's word: started c.productions-social on Opus (00:58 UTC); told journalist@newsroom, maestro.c and instagram.c their parts; archived c.productions-render and c.productions-agile (c.productions-cells archived itself), titles [archived]; c.productions-build kept active (still being cut). Asked c.productions to find Dinis's reaction to the refresh film v0.6 in its session. Showed Dinis the logo options (first design and three variations, bf85e53)."
+    "2026-11-29T00:59:19Z: at Dinis's word: started c.productions-social on Opus (00:58 UTC); told journalist@newsroom, maestro.c and instagram.c their parts; archived c.productions-render and c.productions-agile (c.productions-cells archived itself), titles [archived]; c.productions-build kept active (still being cut). Asked c.productions to find Dinis's reaction to the refresh film v0.6 in its session. Showed Dinis the logo options (first design and three variations, bf85e53).",
+    "2026-11-29T01:14:13Z: refreshed c.productions under Dinis's standing rule (old session at about 296,000 tokens; refresh film confirmed done: Dinis said 'version 8 is perfect' in its session). Old key moved to site/keys/retired/ first (Site__Agent__Studio 2a7bdc4); now.md hand-over section (1957e69); successor started on Opus at 01:13 UTC; old title [being refreshed]; new id sent at once to c.productions-build, c.productions-social, instagram.c, higgsfield.c, c.history, maestro.c and accountant.c. c.productions-build's auto-send with a stop button pushed (b2743e5, its report)."
   ],
   "next": [
     "key: work/conductor.c-key-3 holds 55318f0 (old key retired by the old session) and 058fdfc (my entry added alone); with factory.c, waiting for Dinis's word in its session; 86810cc on work/conductor.c-key-2 is withdrawn",
@@ -120,7 +121,8 @@
     "c.productions-render": "helper of c.productions (Agile film to MP4, SG/Send and Buffer), started by c.productions at Dinis's word in its session, 28 Nov (reported after the start); archived 29 Nov at Dinis's word",
     "c.productions-cells": "Agile Cells film wrapped 29 Nov ~00:18 UTC; key retired in place; archiving itself at Dinis's word",
     "c.productions-build": "'build, not run' film, helper of c.productions; started 28 Nov 22:51 UTC by conductor.c at Dinis's word (Opus)",
-    "c.productions-social": "social posting film lead; started 29 Nov 00:58 UTC by conductor.c at Dinis's word (Opus); cell: journalist@newsroom, instagram.c, maestro.c"
+    "c.productions-social": "social posting film lead; started 29 Nov 00:58 UTC by conductor.c at Dinis's word (Opus); cell: journalist@newsroom, instagram.c, maestro.c",
+    "c.productions": "production lead; successor session started 29 Nov 01:13 UTC (Opus); old session answers one message then stops; session ids held in this session"
   },
   "deviations": [
     "2026-11-22 ~21:55 UTC, factory.c (self-reported): force-pushed with lease its own branch work/factory.c-iac after rebasing its two commits onto dev 98e9263 (38a5b97, 8045c7b became a654d73, f159228; same content, re-signed, checks OK). Only its own commits; nothing lost; against the never force-push rule. Reported to Dinis; from now on it merges, not rebases.",
