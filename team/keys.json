@@ -1806,7 +1806,7 @@
       "role": "Conductor of the SovereignWebsite sessions on account C, the twin of conductor.b and conductor.d. Third session (successor at the 29 Nov refresh). A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 29 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-29",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
       "fingerprint": "sha256:09ea1d865c14b6f5",
       "signing_fingerprint": "sha256:51cd8d2ae7e2b060",
@@ -1821,7 +1821,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-29",
+      "retired_note": "Session refreshed at about 566,000 tokens under Dinis's standing refresh rule; a fresh session takes over. Retired by conductor.c's third session."
     }
   ]
 }
