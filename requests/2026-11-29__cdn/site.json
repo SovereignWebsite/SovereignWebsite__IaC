@@ -1,0 +1,12 @@
+{
+  "label": "cdn",
+  "group": "tool",
+  "repo_label": "CDN",
+  "title": "Our own host for third-party libraries",
+  "description": "Versioned copies of the third-party libraries our sites use (first: three.js 0.187.0), each with its licence and source, served for embedding from any of our sites.",
+  "kind": "owner",
+  "keeper": "factory.c@SovereignWebsite.dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in c.productions's session (~13:05 UTC 29 Nov 2026), relayed by conductor.c: \"ask the infrastructure team to create a separate repo that we're just going to be using to provide our own host of all these third-party dependencies that we use. So we can version it from there. And then they are embedded directly from that site, which we allow from CORS. ... only from now on.\"",
+  "note": "GitHub Pages already answers with Access-Control-Allow-Origin: *, so module scripts load from any of our sites. Layout proposed: site/<library>/<version>/<file>, with LICENSE and SOURCE.md per version; files are never changed once published, a new version is a new folder."
+}
