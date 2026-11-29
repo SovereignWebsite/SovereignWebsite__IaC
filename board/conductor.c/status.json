@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T02:32:53Z",
+  "updated": "2026-11-29T02:33:25Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -64,8 +64,7 @@
     "Dinis: chiswick-cheese-market.c finds the Factory's neutral seed share card shows a blank preview in WhatsApp, so every site still on it shares blank. Fix in seed/ (factory.d's claimed area; factory.c could take it at your word)? - https://claude.ai/code/session_01Kw9UwCvCX638VWVq9UPXsN",
     "Dinis: feedback.c needs your yes in its session to install sgit-ai and make its key; and a choice for the feedback lanes sealed to feedback.b (kate-curtis-evans, south-beacon, grace-farrell, vault 7966duv1): unseal feedback.b's keys to feedback.c, wait for feedback.b on Monday, or new lanes sealed to feedback.c's key. It drains nothing until then - https://claude.ai/code/session_01Kw9UwEQb6jZQ17nxMfkAVB",
     "Dinis: owasp.c, like feedback.c (and mistral.c before), was refused the sgit-ai install by its session's permission check; your yes in its session lets it make its key. Its first slice (plan, /projects/, /graph/, provenance; data CC BY-SA 4.0 from owasp.org) is built locally - https://claude.ai/code/session_01Kw9UwE69pr5bPeaQ4tYqir",
-    "Dinis: a spend cap for mistral.c's Mistral runs (it proposed 2 USD for the first workflow and probes); and confirm I archive the first mistral.c session once the second is official (I did not start it) - https://claude.ai/code/session_01Kw9UwE87QCsWenVdtLcxoM",
-    "Dinis: SG_SEND_ACCESS_TOKEN for c.productions: you said it could, but asked why, since you make every video yourself; c.productions asked for its reason in a few lines (29 Nov ~02:35) - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa"
+    "Dinis: a spend cap for mistral.c's Mistral runs (it proposed 2 USD for the first workflow and probes); and confirm I archive the first mistral.c session once the second is official (I did not start it) - https://claude.ai/code/session_01Kw9UwE87QCsWenVdtLcxoM"
   ],
   "decisions": [
     "Dinis, ~17:36 UTC in factory.c's session (as reported by factory.c): \"yes, merge the keys to dev in that order\"",
@@ -97,7 +96,8 @@
     "2026-11-29T01:19:47Z: Dinis in this session: the logo is the SWS mark with the underline (site/brand/variations/sws-*, SovereignWebsite__Org work/design.c-logo bf85e53), 'the one we've been using'.",
     "2026-11-29T01:19:47Z: Dinis in this session: c.productions (its successor session too) may use SG_SEND_ACCESS_TOKEN ('you can'). He will talk to instagram.c himself and fix the Agile Cells items.",
     "2026-11-29T02:28:15Z: Dinis in conductor.c's session: \"Yes, start productions heat fields\" (c.productions-higgsfield, started on Opus 02:27 UTC with c.productions' start prompt at Studio dev 16f1ac9). On the logo: \"I'm pretty sure I answered the log already, which is the SWS\": the SWS mark stands; the merge ask is dropped (c.productions already carries the SWS files byte for byte).",
-    "2026-11-29T02:32:53Z: Dinis in conductor.c's session: Angela already has access to the CRM and Gmail tool repositories; \"Can you start a CRM agent here?\" (c.crm.dev started on Opus in Site__Agent__CRM, 02:32 UTC); \"you need to archive now\" (c.productions-build archived); on the SG/Send token: c.productions could use it, but he wants to understand why, since the videos are always made by him on the iPad or the computer."
+    "2026-11-29T02:32:53Z: Dinis in conductor.c's session: Angela already has access to the CRM and Gmail tool repositories; \"Can you start a CRM agent here?\" (c.crm.dev started on Opus in Site__Agent__CRM, 02:32 UTC); \"you need to archive now\" (c.productions-build archived); on the SG/Send token: c.productions could use it, but he wants to understand why, since the videos are always made by him on the iPad or the computer.",
+    "2026-11-29T02:33:25Z: SG_SEND_ACCESS_TOKEN: c.productions answered that it would only copy Dinis's own signed recordings (from Record and send) into video vault 5q2erx8p, never create video; nothing breaks without it (c.maestro or cl-6.studio, who hold token and key, add it). It does not need it now and suggests leaving it off until a vault write is blocked. Reported to Dinis; ask closed unless he says otherwise."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
