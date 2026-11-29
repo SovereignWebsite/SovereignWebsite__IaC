@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T12:22:42Z",
+  "updated": "2026-11-29T12:24:35Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -63,6 +63,7 @@
     "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
   ],
   "asks": [
+    "Dinis: c.productions relays your word for a developer for one-click publishing (QR sign-in, record both cuts, review, sign and publish; signed manifest; auto-publish after the agent's check). Paths reserved; say 'start c.productions-publish' here - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: c.maestro asks for c.productions-sgit (SGit film series, c.sgit as expert, brief ready). Paths reserved; say 'start c.productions-sgit' here - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis (500 KB rule): (a) the Studio embed player's two build-not-run MP4s (22.5 MB, 19.5 MB): c.productions proposes the embed plays the YouTube posts and the files are deleted; (b) three.js (732 KB, every film needs it): exception or not; (c) small screenshots under 80 KB (CRM stills): vault too, or is 500 KB the line? Other old files over 500 KB in Studio (voice FLACs, drafts, decks, fonts) belong to studio.c's and account F's paths - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: journalist@newsroom relays your word for a film from its article 'Lock the workflow in code' (~2 min, then vertical), and an 'article first, then film' pattern. Paths reserved; say 'start c.productions-locked' here - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
