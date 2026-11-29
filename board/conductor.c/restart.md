@@ -65,6 +65,8 @@ factory.c (requests and keys in IaC; lands only on Dinis's merge or word in its 
 - At a refresh, tell every agent that writes to the old session the successor's id at once (not "as they next write"): on 28 Nov higgsfield.c's notice went to the archived c.productions session and was lost until it asked. The old session's last act is one line to each regular correspondent.
 - maestro.c's skills shape (28 Nov, at Dinis's word in its session, nothing to build until he names the templates): rules always loaded; procedures as skills (.claude/skills/<name>/SKILL.md, under about 150 lines, deterministic steps in scripts/); state in files (now.md, agent.json, restart.md); a procedure becomes a skill when needed twice. Candidates sent: refreshing a session, claiming paths, landing a key or board change.
 
+- The 29 Nov c.productions hand-over found eight gaps. The refresh prompt must ask the old session to write, before it stops: (a) for each vault and lane, who holds the write key now and where it is sealed; (b) every standing exception (tokens, secrets, posting rights) with the session it covers by name, since a successor is a new session; (c) any owner codes (such as an SG/Send PK1 grant) the successor needs; (d) where pending deliveries from Dinis will arrive. It must also bring now.md's state up to date (stale treatment versions and contradictory sign-off status were found), and say whether signed reviews need re-signing with the new key.
+
 ## Titles at a refresh (Dinis, 28 Nov)
 
 When a refresh starts, put "[being refreshed]" at the beginning of the old session's title; when the successor has confirmed and the old session stops, change that to "[archived]". Dinis reads his session list by these.
