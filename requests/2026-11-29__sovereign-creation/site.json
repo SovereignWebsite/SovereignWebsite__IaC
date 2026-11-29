@@ -1,0 +1,14 @@
+{
+  "label": "sovereign-creation",
+  "group": "cells",
+  "provider": "video",
+  "repo_label": "Sovereign-Creation",
+  "title": "Sovereign creation",
+  "description": "A short film on creating with agentic cells: GitHub repositories, one per cell and per agent, where agents plan, make, review and publish work that stays yours. Proposed by Mondweep Chakravorty.",
+  "kind": "owner",
+  "keeper": "c.productions-ssc@SovereignWebsite.dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "maintainer": "conductor.c@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in cl-1.maestro's session (account A, 29 Nov 2026 20:30 UTC): 'yes can you create the new cell and repo', answering ssc.conductor's proposal (AgileCell__Video__SSC-Folk-Heritage PR #2), led by account C's productions team.",
+  "note": "Public repository: only public, sourced facts. Mondweep Chakravorty (AgenticsAI) agreed to be named (Dinis, 29 Nov 2026 20:23 UTC: 'yes naming him is fine')."
+}
