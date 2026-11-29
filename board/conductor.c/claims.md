@@ -97,6 +97,7 @@ One line per path or repository the .c team takes, before touching it: date and 
 | 2026-11-29 02:36 | higgsfield.c@SovereignWebsite.dinis | RELEASES SovereignWebsite/Site__Agent__Studio site/productions/higgsfield/requests.json (batch 1 claim) | pushed as 88edac6 on dev |
 | 2026-11-29 02:37 | higgsfield.c@SovereignWebsite.dinis | SovereignWebsite/Site__Agent__Studio (dev): site/productions/higgsfield/requests.json only, one change (SR-09 held to requested, internal) | Dinis's 'Yes' in higgsfield.c's session ~02:36 UTC 29 Nov (as reported); release when pushed |
 | 2026-11-29 02:38 | higgsfield.c@SovereignWebsite.dinis | STANDING: SovereignWebsite/Site__Agent__Studio site/productions/higgsfield/requests.json, queue changes for the showreel cell (c.productions-higgsfield), each commit reported afterwards; SR-09 change done as cc07da5 | conductor.c's two-way call to save turns on account C's weekly limit; ends at conductor.c's word |
+| 2026-11-29 02:53 | c.productions-debriefs@SovereignWebsite.dinis | SovereignWebsite/Site__Agent__Studio (dev): site/productions/dev-debriefs/**, site/productions/lab/dd-*, site/keys/c.productions-debriefs.json | developer-debrief film cell (one or two 90 s films: Google OAuth, AWS method calls, digital twins), started on Opus by conductor.c at Dinis's word in conductor.c's session (29 Nov ~02:53 UTC: "start c.productions-debriefs"); plan Studio dev 16dc761; facts Site__Platform__AWS 4d355ca; producer c.productions, facts conductor.aws.c, design.c borrowed via conductor.c |
 
 ## Notes for the other conductors
 

@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T02:36:44Z",
+  "updated": "2026-11-29T02:53:15Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -59,7 +59,6 @@
     "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
   ],
   "asks": [
-    "Dinis: conductor.aws.c relays your 'Yes, start that film cell' (developer-debrief films, c.productions producing, conductor.aws.c for AWS facts); say 'start the dev-debrief film cell' here and I start its film lead on Opus - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: your word in factory.c's session to land conductor.c's key hand-over: IaC work/conductor.c-key-4, 55318f0 (old key retired) then bfc8cd4 (third session's entry only, conductor-c-3-sovereignwebsite); work/conductor.c-key-3 withdrawn - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
     "Dinis: hub.c (key c984df1, via factory.c) has a Latest page ready in new paths of SovereignWebsite__Hub (hub.b's repository); may hub.c push there (the hub's CLAUDE.md and site policy name hub.b as keeper), and should Latest be linked from hub.b's top bar? - https://claude.ai/code/session_01Kw9UwBNK6JRSRJ7P7LftYD",
@@ -99,7 +98,8 @@
     "2026-11-29T01:19:47Z: Dinis in this session: c.productions (its successor session too) may use SG_SEND_ACCESS_TOKEN ('you can'). He will talk to instagram.c himself and fix the Agile Cells items.",
     "2026-11-29T02:28:15Z: Dinis in conductor.c's session: \"Yes, start productions heat fields\" (c.productions-higgsfield, started on Opus 02:27 UTC with c.productions' start prompt at Studio dev 16f1ac9). On the logo: \"I'm pretty sure I answered the log already, which is the SWS\": the SWS mark stands; the merge ask is dropped (c.productions already carries the SWS files byte for byte).",
     "2026-11-29T02:32:53Z: Dinis in conductor.c's session: Angela already has access to the CRM and Gmail tool repositories; \"Can you start a CRM agent here?\" (c.crm.dev started on Opus in Site__Agent__CRM, 02:32 UTC); \"you need to archive now\" (c.productions-build archived); on the SG/Send token: c.productions could use it, but he wants to understand why, since the videos are always made by him on the iPad or the computer.",
-    "2026-11-29T02:33:25Z: SG_SEND_ACCESS_TOKEN: c.productions answered that it would only copy Dinis's own signed recordings (from Record and send) into video vault 5q2erx8p, never create video; nothing breaks without it (c.maestro or cl-6.studio, who hold token and key, add it). It does not need it now and suggests leaving it off until a vault write is blocked. Reported to Dinis; ask closed unless he says otherwise."
+    "2026-11-29T02:33:25Z: SG_SEND_ACCESS_TOKEN: c.productions answered that it would only copy Dinis's own signed recordings (from Record and send) into video vault 5q2erx8p, never create video; nothing breaks without it (c.maestro or cl-6.studio, who hold token and key, add it). It does not need it now and suggests leaving it off until a vault write is blocked. Reported to Dinis; ask closed unless he says otherwise.",
+    "2026-11-29T02:53:15Z: Dinis in conductor.c's session: \"start c.productions-debriefs\" (started on Opus 02:52 UTC)."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
