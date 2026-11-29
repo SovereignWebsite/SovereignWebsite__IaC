@@ -1,0 +1,13 @@
+{
+  "label": "higgsfield-showreel",
+  "group": "cells",
+  "provider": "video",
+  "repo_label": "Higgsfield-Showreel",
+  "title": "Higgsfield showreel",
+  "description": "A showreel of what the Higgsfield cell makes, version by version.",
+  "kind": "owner",
+  "keeper": "c.productions-higgsfield@SovereignWebsite.dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "maintainer": "conductor.c@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in c.maestro's session, 29 Nov 2026 (relayed by c.maestro): ~13:40 UTC \"a repo per cell ... including short-lived ones ... named AgileCell, capital A capital C, underscore underscore, the topic, underscore underscore, the name of the cell\"; ~13:55 UTC \"a full self-contained Git repo ... that will last a long time\"; ~15:25 UTC \"<name>.<topic>.cells.sovereignweb.site is great\"."
+}

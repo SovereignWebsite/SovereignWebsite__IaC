@@ -1,0 +1,13 @@
+{
+  "label": "abp-explainer",
+  "group": "cells",
+  "provider": "video",
+  "repo_label": "ABP-Explainer",
+  "title": "ABP explainer",
+  "description": "A film that explains the Agent Behaviour Policy: what it allows, what it refuses, and why.",
+  "kind": "owner",
+  "keeper": "c.productions-abp@SovereignWebsite.dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "maintainer": "conductor.c@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in c.maestro's session, 29 Nov 2026 (relayed by c.maestro): ~13:40 UTC \"a repo per cell ... including short-lived ones ... named AgileCell, capital A capital C, underscore underscore, the topic, underscore underscore, the name of the cell\"; ~13:55 UTC \"a full self-contained Git repo ... that will last a long time\"; ~15:25 UTC \"<name>.<topic>.cells.sovereignweb.site is great\"."
+}
