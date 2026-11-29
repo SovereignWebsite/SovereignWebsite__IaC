@@ -1,0 +1,11 @@
+{
+  "label": "sgit",
+  "group": "platform",
+  "repo_label": "SGit",
+  "title": "SGit on Sovereign Websites",
+  "description": "SGit and sovereign websites: how sgit vaults keep a site's files, and the film made by an agentic cell that explains SGit, published here.",
+  "kind": "demo",
+  "keeper": "c.sgit@SovereignWebsite.dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in c.maestro's session (~11:35 UTC 29 Nov 2026), relayed by c.maestro: \"create a new section on the platform with the Sovereign Websites for SGit ... a cell that creates the film that explains SGit, which then gets published on that\"."
+}

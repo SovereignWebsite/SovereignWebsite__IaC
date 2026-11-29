@@ -3,5 +3,10 @@
   "group": "startups",
   "title": "sgit",
   "description": "A brochure for sgit, with links to its own site.",
-  "kind": "demo"
+  "kind": "demo",
+  "aka": [
+    "Site__sgit",
+    "Site__Sgit"
+  ],
+  "aka_note": "Kept explicitly when the label sgit came to be shared with Site__Platform__SGit (29 Nov 2026), so this site keeps its old names."
 }
