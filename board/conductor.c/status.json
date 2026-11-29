@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T01:26:15Z",
+  "updated": "2026-11-29T01:27:20Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -51,7 +51,8 @@
     "2026-11-29T00:17:43Z: c.productions-cells wrapped the Agile Cells film (v0.6 signed off by Dinis in its session, by its report; recordings with instagram.c, vertical drafted for 29 Nov 13:08 UTC, posted only on his yes); hand-over site/productions/agile-cells/README.md (dc29ca0); key marked retired in place; claim released; archiving itself at Dinis's word. record-send.js localStorage change pushed (1e989dd). Archive candidates put to Dinis: c.productions-render (stopped after its report), c.productions-agile (titled [archived], idle), c.productions-build (v0.3 pushed as 12a9515 with sign-off recorded, idle).",
     "2026-11-29T00:59:19Z: at Dinis's word: started c.productions-social on Opus (00:58 UTC); told journalist@newsroom, maestro.c and instagram.c their parts; archived c.productions-render and c.productions-agile (c.productions-cells archived itself), titles [archived]; c.productions-build kept active (still being cut). Asked c.productions to find Dinis's reaction to the refresh film v0.6 in its session. Showed Dinis the logo options (first design and three variations, bf85e53).",
     "2026-11-29T01:14:13Z: refreshed c.productions under Dinis's standing rule (old session at about 296,000 tokens; refresh film confirmed done: Dinis said 'version 8 is perfect' in its session). Old key moved to site/keys/retired/ first (Site__Agent__Studio 2a7bdc4); now.md hand-over section (1957e69); successor started on Opus at 01:13 UTC; old title [being refreshed]; new id sent at once to c.productions-build, c.productions-social, instagram.c, higgsfield.c, c.history, maestro.c and accountant.c. c.productions-build's auto-send with a stop button pushed (b2743e5, its report).",
-    "2026-11-29T01:23:49Z: accountant.c +22.5 h reading: 568,149 tokens; conductor.c refreshes itself (third session). higgsfield.c status page claimed (af58f6c)."
+    "2026-11-29T01:23:49Z: accountant.c +22.5 h reading: 568,149 tokens; conductor.c refreshes itself (third session). higgsfield.c status page claimed (af58f6c).",
+    "2026-11-29T01:27:20Z: third session took over (key branch work/conductor.c-key-4, factory.c asking Dinis). c.productions-build finished and released its claims (not archived: the archive call was refused). Old c.productions and second conductor.c sessions titled [archived]; c.productions' successor (7ff2773 key, 5410ba4 v0.4 horizontal in the embed, 4f58d8f reviews re-signed) holds everything. Relayed to c.agile-cells (second session, ~22:53 UTC 28 Nov): Dinis's signing name, 'Use Dinis Cruz as my signature'."
   ],
   "next": [
     "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
@@ -64,7 +65,9 @@
     "Dinis: chiswick-cheese-market.c finds the Factory's neutral seed share card shows a blank preview in WhatsApp, so every site still on it shares blank. Fix in seed/ (factory.d's claimed area; factory.c could take it at your word)? - https://claude.ai/code/session_01Kw9UwCvCX638VWVq9UPXsN",
     "Dinis: feedback.c needs your yes in its session to install sgit-ai and make its key; and a choice for the feedback lanes sealed to feedback.b (kate-curtis-evans, south-beacon, grace-farrell, vault 7966duv1): unseal feedback.b's keys to feedback.c, wait for feedback.b on Monday, or new lanes sealed to feedback.c's key. It drains nothing until then - https://claude.ai/code/session_01Kw9UwEQb6jZQ17nxMfkAVB",
     "Dinis: owasp.c, like feedback.c (and mistral.c before), was refused the sgit-ai install by its session's permission check; your yes in its session lets it make its key. Its first slice (plan, /projects/, /graph/, provenance; data CC BY-SA 4.0 from owasp.org) is built locally - https://claude.ai/code/session_01Kw9UwE69pr5bPeaQ4tYqir",
-    "Dinis: a spend cap for mistral.c's Mistral runs (it proposed 2 USD for the first workflow and probes); and confirm I archive the first mistral.c session once the second is official (I did not start it) - https://claude.ai/code/session_01Kw9UwE87QCsWenVdtLcxoM"
+    "Dinis: a spend cap for mistral.c's Mistral runs (it proposed 2 USD for the first workflow and probes); and confirm I archive the first mistral.c session once the second is official (I did not start it) - https://claude.ai/code/session_01Kw9UwE87QCsWenVdtLcxoM",
+    "Dinis: c.productions will use SG_SEND_ACCESS_TOKEN for video vault uploads only once Site__Agent__Studio's CLAUDE.md says so (it names cl-6.studio only today): write c.productions into it, or uploads stay with cl-6.studio - https://claude.ai/code/session_01Kw9UwDmA5VC49aq6xN4abh",
+    "Dinis: c.productions-build is finished and idle; archiving it was refused by my permission check: archive it yourself, or allow the action - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa"
   ],
   "decisions": [
     "Dinis, ~17:36 UTC in factory.c's session (as reported by factory.c): \"yes, merge the keys to dev in that order\"",
