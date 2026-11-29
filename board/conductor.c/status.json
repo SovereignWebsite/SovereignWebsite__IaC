@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T02:24:16Z",
+  "updated": "2026-11-29T02:28:15Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -58,8 +58,6 @@
     "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
   ],
   "asks": [
-    "Dinis: c.productions relays your word (~01:40 UTC 29 Nov) for a new cell, c.productions-higgsfield, a Higgsfield features showreel. Paths reserved (higgsfield-showreel/**, lab/hf-*); say 'start c.productions-higgsfield' here and I start it on Opus with the start prompt in site/productions/plans/2026-11-29-higgsfield-showreel-cell.md (dev 16f1ac9: higgsfield.b reads requests.json, costs in Site__Platform__Higgsfield data/spend.json) - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
-    "Dinis: merge SovereignWebsite__Org work/design.c-logo with the SWS logo you chose, or name the org site's keeper (relayed to maestro.b via maestro.c) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: your word in factory.c's session to land conductor.c's key hand-over: IaC work/conductor.c-key-4, 55318f0 (old key retired) then bfc8cd4 (third session's entry only, conductor-c-3-sovereignwebsite); work/conductor.c-key-3 withdrawn - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
     "Dinis: hub.c (key c984df1, via factory.c) has a Latest page ready in new paths of SovereignWebsite__Hub (hub.b's repository); may hub.c push there (the hub's CLAUDE.md and site policy name hub.b as keeper), and should Latest be linked from hub.b's top bar? - https://claude.ai/code/session_01Kw9UwBNK6JRSRJ7P7LftYD",
@@ -98,7 +96,8 @@
     "2026-11-28T22:51:51Z: Dinis in this session: \"We don't have a Fable reset any more\". The 28 Nov rule to start new sessions and successors on Fable (because Fable had its own reset) no longer holds; start them on Opus unless he says otherwise.",
     "2026-11-29T00:58:25Z: Dinis in this session: start c.productions-social on Opus; the newsroom journalist is the session titled journalist@newsroom; archive the finished helpers but not c.productions-build (still being cut); he believes he already reacted to the refresh film v0.6.",
     "2026-11-29T01:19:47Z: Dinis in this session: the logo is the SWS mark with the underline (site/brand/variations/sws-*, SovereignWebsite__Org work/design.c-logo bf85e53), 'the one we've been using'.",
-    "2026-11-29T01:19:47Z: Dinis in this session: c.productions (its successor session too) may use SG_SEND_ACCESS_TOKEN ('you can'). He will talk to instagram.c himself and fix the Agile Cells items."
+    "2026-11-29T01:19:47Z: Dinis in this session: c.productions (its successor session too) may use SG_SEND_ACCESS_TOKEN ('you can'). He will talk to instagram.c himself and fix the Agile Cells items.",
+    "2026-11-29T02:28:15Z: Dinis in conductor.c's session: \"Yes, start productions heat fields\" (c.productions-higgsfield, started on Opus 02:27 UTC with c.productions' start prompt at Studio dev 16f1ac9). On the logo: \"I'm pretty sure I answered the log already, which is the SWS\": the SWS mark stands; the merge ask is dropped (c.productions already carries the SWS files byte for byte)."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
