@@ -1,0 +1,15 @@
+{
+  "label": "critic-claude-1",
+  "group": "agents",
+  "agent": "cl-1.critic@SovereignWebsite.dinis",
+  "title": "cl-1.critic",
+  "description": "The critic and synthetic viewers agent of Claude account 1: its own home, with its key and its area under /factory/<owner>/<account>/. First work: the Sovereign creation cell.",
+  "kind": "owner",
+  "home": {
+    "role": "critic",
+    "provider": "claude",
+    "number": 1
+  },
+  "pages": false,
+  "source": "Dinis Cruz, in cl-1.maestro's session, 29 Nov 2026 21:08 UTC: \"Can you run those other agents as full sessions, since we should be using these AC projects to also setup the repos correctly for those agents\"; relayed by cl-1.maestro."
+}
