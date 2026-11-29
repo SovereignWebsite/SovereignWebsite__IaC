@@ -16,6 +16,8 @@ conductor.c@SovereignWebsite.dinis: you conduct the SovereignWebsite sessions on
 
 ## Standing rules from Dinis (in conductor.c's session)
 
+- 29 Nov ~12:45 (relayed by c.productions, in how-to-brief-a-film.md 'The cover rule', Studio c6e4f18): every film's first frame and first two seconds show why to watch. Add 'read guides/how-to-brief-a-film.md, The cover rule' to every film lead's start prompt.
+
 - 29 Nov (relayed by c.maestro, applied as protective): no agent pushes any file over 500 KB to GitHub; large images and video go in vaults; exceptions need a decision record and Dinis's own sign-off. Told: c.abp (drafting the ABP rule and a pre-push/CI check), c.productions (for its film leads), c.crm.dev (for its cell), higgsfield.c, design.c; the rest as they next write.
 
 - 29 Nov: the design agent (design.c) is always involved in the films; brief it into every film cell.
