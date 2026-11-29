@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T21:30:06Z",
+  "updated": "2026-11-29T21:30:29Z",
   "state": "fourth session (since 21:23 UTC 29 Nov, Opus); third session archived; key conductor-c-4-sovereignwebsite (63aef57) with factory.c for Dinis's merge",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -66,7 +66,7 @@
   ],
   "asks": [
     "Dinis: agents' sessions are refused when they attach the new AgileCell__Video__* repositories with push (c.crm.studio for CRM, c.productions-abp for ABP-Explainer (signed bundle waiting in Studio cc686bc), factory.c for Site__Tool__CDN, c.productions for the case studies). Dinis chose 'a fresh session with the film repository as a source' for the ABP film; may I do the same for How-We-Publish (c.productions-social), the CRM film (c.crm.studio), SGit (c.productions-sgit, refused 29 Nov ~21:30), and the office seats once their repositories exist? - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
-    "Dinis (once design.c has answered): your word on the treatment of 'Lock the workflow in code' (c.productions-locked, v2 signed off by the journalist, 126 s, Studio 6e8d7a7, site/productions/locked-in-code/treatment.md) before scene-building starts; 'A CRM to run Agile Cells' (c.productions-crm) follows the same route at its v0.2 - https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL",
+    "Dinis: your word to build two film treatments (nothing built before it). (a) 'A CRM to run Agile Cells' (c.productions-crm), v0.3 READY: Studio 83e963d, site/productions/crm-for-cells/treatment.md and design.md; 7 beats, 2:12 horizontal then ~75 s vertical; journalist signed off, design.c's look in; 'may I build v0.1 from this, or what should change first?'. (b) 'Lock the workflow in code' (c.productions-locked), v2 signed off by the journalist, 126 s, Studio 6e8d7a7; goes to you once design.c has answered - https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
     "Dinis: hub.c (key c984df1, via factory.c) has a Latest page ready in new paths of SovereignWebsite__Hub (hub.b's repository); may hub.c push there (the hub's CLAUDE.md and site policy name hub.b as keeper), and should Latest be linked from hub.b's top bar? - https://claude.ai/code/session_01Kw9UwBNK6JRSRJ7P7LftYD",
     "Dinis: chiswick-cheese-market.c finds the Factory's neutral seed share card shows a blank preview in WhatsApp, so every site still on it shares blank. Fix in seed/ (factory.d's claimed area; factory.c could take it at your word)? - https://claude.ai/code/session_01Kw9UwCvCX638VWVq9UPXsN",
