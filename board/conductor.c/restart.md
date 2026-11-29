@@ -84,6 +84,11 @@ Logo: Dinis, 29 Nov ~02:27: 'I answered the log already, which is the SWS'. Do n
 
 - The conductor itself passed 300,000 tokens again within a day (568,149 at +22.5 h): a busy conductor should hand over daily, and keep 'Open now' current as it goes so a refresh costs minutes.
 
+## Lessons from 29 Nov (third session)
+
+- Sessions cannot attach new repositories with push when their permission check refuses it; start a cell's session with its cell repository as the source (create_session source_url) rather than expecting add_repo to work.
+- Relayed words do not start sessions; Dinis gives them in other sessions often, so keep a one-line start ask ready on the board.
+
 ## Titles at a refresh (Dinis, 28 Nov)
 
 When a refresh starts, put "[being refreshed]" at the beginning of the old session's title; when the successor has confirmed and the old session stops, change that to "[archived]". Dinis reads his session list by these.
