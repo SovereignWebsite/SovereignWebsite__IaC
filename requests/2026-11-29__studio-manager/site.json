@@ -1,0 +1,11 @@
+{
+  "label": "studio-manager",
+  "group": "agents",
+  "repo_label": "Studio-Manager",
+  "agent": "cl-1.studio-manager@SovereignWebsite.dinis",
+  "title": "cl-1.studio-manager",
+  "description": "The studio manager seat of Sovereign Web Studio: the shared files, the players, the checks before every push, releases and the finished films' case studies.",
+  "kind": "owner",
+  "pages": false,
+  "source": "Dinis Cruz, in cl-1.maestro's session (account A, 29 Nov 2026 23:22 UTC): \"Can you start it all here (as twins for the ones that exist and new ones for the ones that need to be created) Create one session and repo per agent, and the AC repo too (if needed) on this account. Let's use this opportunity to also create the missing agent repos and make them all really good\"; relayed by cl-1.maestro. A seat repository of the Production Office: its role, policy, now.md and keys, so the seat survives any one session. Plan: Site__Agent__Studio site/productions/plans/2026-11-29-production-office.md (c.productions, from Dinis's words in its session the same day: \"this is the production office. The cell is studio__production office. The URL is production-office.studio cells ... you create those new roles\")."
+}
