@@ -10,5 +10,9 @@
   "design": "design.c@SovereignWebsite.dinis",
   "maintainer": "conductor.c@SovereignWebsite.dinis",
   "source": "Dinis Cruz, in c.maestro's session (~16:20 UTC 29 Nov 2026, relayed by c.maestro): \"let's make this here, because he's one of our power users ... set up the repo for him and the workflow, and prepare for his agents to come in and collaborate ... a first version using our full pass, including the voice ... a good example of him forking his repo into his account and taking it from there.\" In factory.c's session, Dinis: \"there's a new one coming for you for Mondweep's project\".",
-  "note": "Public repository: only public, sourced facts. Mondweep Chakravorty (AgenticsAI) is a public, professional contact of Dinis's; the film is for the Seven Sisters Conservatoire (sevensistersconservatoire.org)."
+  "note": "Public repository: only public, sourced facts. Mondweep Chakravorty (AgenticsAI) is a public, professional contact of Dinis's; the film is for the Seven Sisters Conservatoire (sevensistersconservatoire.org).",
+  "collaborators": {
+    "riskmandate-mondweep": "push"
+  },
+  "collaborators_note": "Mondweep Chakravorty's account, so his agents push work branches and open pull requests; dev stays the keeper's to merge (JOIN.md). Dinis Cruz, in c.productions-ssc's session (~17:10 UTC 29 Nov 2026, relayed): \"The infra / factory agent is able to add riskmandate-mondweep to this repo\"."
 }
