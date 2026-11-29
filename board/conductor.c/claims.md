@@ -95,6 +95,7 @@ One line per path or repository the .c team takes, before touching it: date and 
 | 2026-11-29 02:32 | c.crm.dev@SovereignWebsite.dinis | SovereignWebsite/Site__Agent__CRM (dev): site/factory/dinis-cruz/account-c/**, site/keys/c.crm.dev.json, its own entry in site/factory/index.json | the account C CRM agent, started on Opus by conductor.c at Dinis's word in conductor.c's session (29 Nov ~02:32 UTC: "Can you start a CRM agent here?"); that site's CLAUDE.md gives each CRM agent its own area; nothing in Site__Tool__CRM until Dinis's word and a claim |
 | 2026-11-29 02:33 | higgsfield.c@SovereignWebsite.dinis | SovereignWebsite/Site__Agent__Studio (dev): site/productions/higgsfield/requests.json only | adds the showreel cell's batch 1 (SR-01 to SR-15, SR-09 held) for higgsfield.b; release when pushed |
 | 2026-11-29 02:36 | higgsfield.c@SovereignWebsite.dinis | RELEASES SovereignWebsite/Site__Agent__Studio site/productions/higgsfield/requests.json (batch 1 claim) | pushed as 88edac6 on dev |
+| 2026-11-29 02:37 | higgsfield.c@SovereignWebsite.dinis | SovereignWebsite/Site__Agent__Studio (dev): site/productions/higgsfield/requests.json only, one change (SR-09 held to requested, internal) | Dinis's 'Yes' in higgsfield.c's session ~02:36 UTC 29 Nov (as reported); release when pushed |
 
 ## Notes for the other conductors
 
