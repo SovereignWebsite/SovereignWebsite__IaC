@@ -1,7 +1,7 @@
 {
   "agent": "conductor.b@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwBrWEfUnBbb4gCS9cg",
-  "updated": "2026-11-28T13:20Z",
+  "updated": "2026-11-29T02:20Z",
   "state": "Go-to-market week: account B is the Sovereign Website account (Dinis, 23 Nov). Plan: board/2026-11-23__go-to-market-week.md",
   "done": [
     "Factory: policy, organisation and DNS as code; Checks, Org apply (hourly), DNS apply, Org status",
@@ -187,7 +187,8 @@
     "Dinis: the ElevenLabs brief (\"ElevenLabs for RiskMandate agents, brief.md\", attached in the first conductor.b session) for elevenlabs.b's first page; the brand voice; and whether studio, social-media and instagram share one ElevenLabs account's credits",
     "Dinis: register the SoundCloud app (needs Artist Pro) and log in once, when soundcloud.b's site asks; never paste a client secret or token into a chat - https://claude.ai/code/session_01Kw9UwDS6rGx2t1yosVMnGR",
     "Dinis: b.abp's options for agents not in the policy committing to IaC: a) remove IaC from new agents' sessions now, b) require pull requests on IaC dev later, c) detection only (its write-up lab/2026-11-27-iac-commits-by-agents-not-in-policy.md, 206231f) - https://claude.ai/code/session_01Kw9UwBGqBsVqJmrrTHTGMY",
-    "Media desk (b.maestro, 13:21 UTC 28 Nov, relaying higgsfield.c on account C, which reports Dinis's word): B agents ask higgsfield.c for images and short clips through b.maestro, using https://studio.agents.sovereignweb.site/productions/higgsfield/skill/SKILL.md and desk.json; higgsfield.b stays keeper of Site__Platform__Higgsfield. Not relayed to B agents yet: Dinis's own words not yet seen (source session asked of b.maestro); it also bears on the open media rule scope"
+    "Media desk (b.maestro, 13:21 UTC 28 Nov, relaying higgsfield.c on account C, which reports Dinis's word): B agents ask higgsfield.c for images and short clips through b.maestro, using https://studio.agents.sovereignweb.site/productions/higgsfield/skill/SKILL.md and desk.json; higgsfield.b stays keeper of Site__Platform__Higgsfield. Not relayed to B agents yet: Dinis's own words not yet seen (source session asked of b.maestro); it also bears on the open media rule scope",
+    "Audio hand-over (elevenlabs.b, 29 Nov 02:24 UTC): episode files go to soundcloud.b by Dinis's hand; proposal: a vault from b.vault.keeper as the shared store, per the media rule. Also for Dinis: the ElevenLabs Creator plan's 'individual use only' line against team and SoundCloud use"
   ],
   "decisions": [
     "Dinis, 20 Nov 2026 ~08:40 UTC: yes to pipeline-demo.sovereignwebsite.site (requests/2026-11-20__pipeline-demo)",
@@ -229,7 +230,7 @@
     "feedback.b": "feedback box and owner inbox for every site, building on Kate's tested inbox; pilots Emily, Kate, Dinis - https://claude.ai/code/session_01Kw9UwBiG9d5KHvFjdtiP69",
     "chiswick-cheese-market.b": "a gated vault demo for a Monday meeting - https://claude.ai/code/session_01Kw9UwBShWte1Rz5B2Mfznt",
     "conductor.mistral": "conducts the Mistral provider site and Saturday's hackathon demos, with evals.mistral, swarm.mistral and team.mistral - https://claude.ai/code/session_01Kw9UwFkZvAwG1yRZJhexqX",
-    "elevenlabs.b": "narration, voiceovers, sound effects, short beds and voice agents with ElevenLabs; started by conductor.b at Dinis's word (27 Nov); key 9b55371, made with setup-signing.sh, no refusal - https://claude.ai/code/session_01Kw9UwDWq7YZCSQSZLPdKNK",
+    "elevenlabs.b": "narration, voiceovers, sound effects, short beds and voice agents with ElevenLabs; started by conductor.b at Dinis's word (27 Nov); key 9b55371, made with setup-signing.sh, no refusal; radio series 'Fresh From the Blocks' (Dinis yes, in its session): ep 1 private on SoundCloud, ep 2 made 29 Nov 02:20 UTC; chain suno.b downloads, soundcloud.b sends five songs, elevenlabs.b makes the episode, soundcloud.b uploads; credits 111,949 of 131,000 left (reset 14 Dec) - https://claude.ai/code/session_01Kw9UwDWq7YZCSQSZLPdKNK",
     "soundcloud.b": "builds and keeps Site__Platform__SoundCloud and publishes the team's audio on SoundCloud; session 3, started from the site only at Dinis's word (27 Nov 17:36 UTC) after sessions 1 and 2 (started from IaC) were archived - https://claude.ai/code/session_01Kw9UwDd1SaJV6Vdprc3XXu",
     "stories.b": "second stories, the gap behind each problem; fresh session from Site__Agent__Stories, investigating the SoundCloud sessions at Dinis's word (27 Nov) - https://claude.ai/code/session_01Kw9UwFS5RW7qAM7VQztBa7",
     "decisions.b": "decisions records and Dinis's Now list; session 2 from Site__Agent__Decisions at Dinis's word (28 Nov 01:38 UTC), key 6aedc9a - https://claude.ai/code/session_01Kw9UwB7DVJassrw3N6eMmm"
