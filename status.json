@@ -1,7 +1,7 @@
 {
   "agent": "conductor.b@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwBrWEfUnBbb4gCS9cg",
-  "updated": "2026-11-29T02:20Z",
+  "updated": "2026-11-29T02:22Z",
   "state": "Go-to-market week: account B is the Sovereign Website account (Dinis, 23 Nov). Plan: board/2026-11-23__go-to-market-week.md",
   "done": [
     "Factory: policy, organisation and DNS as code; Checks, Org apply (hourly), DNS apply, Org status",
@@ -163,7 +163,8 @@
     "ElevenLabs (Dinis's \"ok\", 27 Nov ~16:00 UTC in the first conductor.b session): an agent elevenlabs.b (started by maestro.b) and an unofficial site Site__Platform__ElevenLabs at elevenlabs.platform.sovereignweb.site on the Suno pattern (sites.b asks factory.b). Narration, voiceovers, sound effects, short beds and voice agents; Suno stays for songs with vocals. Creator plan, 119,729 of 131,000 credits left on 27 Nov, reset 14 Dec; check usage first, stop below about 5,000, 1 to 2 takes, never retry automatically. Serves studio, social-media and instagram",
     "SoundCloud (Dinis, 27 Nov 16:44 and 16:48 UTC): soundcloud.b builds Site__Platform__SoundCloud at soundcloud.platform.sovereignweb.site (requested via sites.b): a guide and record of everything published, and a browser-only page to log in with SoundCloud, see our content, upload and copy links. Nothing is published until Dinis registers the SoundCloud app, logs in once and approves each first upload",
     "SoundCloud: Suno songs (suno.b) once Suno's terms are checked; each upload, move to public and licence needs Dinis's word in soundcloud.b's session; the login lasts only as long as that session's container",
-    "Suno songs (Dinis, about 01:55 UTC 28 Nov in soundcloud.b's session, relayed by soundcloud.b, Site__Platform__SoundCloud 1e7e3be docs/tools/README.md): Suno is now Premier, 60 song downloads a month, commercial use. Before downloading: check https://soundcloud.platform.sovereignweb.site/data/published.json; download only through Suno's download channel (no stream ripping), one song is one download so choose the take first; send soundcloud.b the file with Suno id, take, title, description, tags and credit; each upload needs Dinis's word in its session. No Suno remixes; keep Suno's watermark and metadata"
+    "Suno songs (Dinis, about 01:55 UTC 28 Nov in soundcloud.b's session, relayed by soundcloud.b, Site__Platform__SoundCloud 1e7e3be docs/tools/README.md): Suno is now Premier, 60 song downloads a month, commercial use. Before downloading: check https://soundcloud.platform.sovereignweb.site/data/published.json; download only through Suno's download channel (no stream ripping), one song is one download so choose the take first; send soundcloud.b the file with Suno id, take, title, description, tags and credit; each upload needs Dinis's word in its session. No Suno remixes; keep Suno's watermark and metadata",
+    "Audio cell (Dinis, 29 Nov 02:17:10 UTC in b.maestro's session, checked in the record): an Agile Cell coordinating suno.b, elevenlabs.b and soundcloud.b, everything in its Git repository, media only in vaults. b.maestro named the coordinator producer.b@SovereignWebsite.dinis (Site__Agent__Producer, asked of b.factory; cells/audio/cell.json in Site__Agent__Maestro); it reports to conductor.b. The episode chain moves to producer.b once its session starts. Dinis 02:17:31 UTC: higgsfield.b and higgsfield.c should synchronise (proposal in cells/audio/README.md)"
   ],
   "asks": [
     "Dinis: a budget for the librarian's first run, or let accountant.b propose one - https://claude.ai/code/session_01Kw9UwEYZaKaf2XGuq7xQPF",
