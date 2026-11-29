@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T13:02:20Z",
+  "updated": "2026-11-29T14:28:56Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -74,8 +74,7 @@
     "Dinis: chiswick-cheese-market.c finds the Factory's neutral seed share card shows a blank preview in WhatsApp, so every site still on it shares blank. Fix in seed/ (factory.d's claimed area; factory.c could take it at your word)? - https://claude.ai/code/session_01Kw9UwCvCX638VWVq9UPXsN",
     "Dinis: feedback.c needs your yes in its session to install sgit-ai and make its key; and a choice for the feedback lanes sealed to feedback.b (kate-curtis-evans, south-beacon, grace-farrell, vault 7966duv1): unseal feedback.b's keys to feedback.c, wait for feedback.b on Monday, or new lanes sealed to feedback.c's key. It drains nothing until then - https://claude.ai/code/session_01Kw9UwEQb6jZQ17nxMfkAVB",
     "Dinis: owasp.c, like feedback.c (and mistral.c before), was refused the sgit-ai install by its session's permission check; your yes in its session lets it make its key. Its first slice (plan, /projects/, /graph/, provenance; data CC BY-SA 4.0 from owasp.org) is built locally - https://claude.ai/code/session_01Kw9UwE69pr5bPeaQ4tYqir",
-    "Dinis: a spend cap for mistral.c's Mistral runs (it proposed 2 USD for the first workflow and probes); and confirm I archive the first mistral.c session once the second is official (I did not start it) - https://claude.ai/code/session_01Kw9UwE87QCsWenVdtLcxoM",
-    "Dinis (500 KB rule, remaining): small media: size rule only for now (recommended) or all media to vaults now (c.crm.studio has a vault-stills plan, Site__Agent__CRM 69173fc); the Instagram route to Buffer (release assets, bucket, or decision record), asked in instagram.c's session - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa"
+    "Dinis: a spend cap for mistral.c's Mistral runs (it proposed 2 USD for the first workflow and probes); and confirm I archive the first mistral.c session once the second is official (I did not start it) - https://claude.ai/code/session_01Kw9UwE87QCsWenVdtLcxoM"
   ],
   "decisions": [
     "Dinis, ~17:36 UTC in factory.c's session (as reported by factory.c): \"yes, merge the keys to dev in that order\"",
@@ -111,7 +110,8 @@
     "2026-11-29T02:33:25Z: SG_SEND_ACCESS_TOKEN: c.productions answered that it would only copy Dinis's own signed recordings (from Record and send) into video vault 5q2erx8p, never create video; nothing breaks without it (c.maestro or cl-6.studio, who hold token and key, add it). It does not need it now and suggests leaving it off until a vault write is blocked. Reported to Dinis; ask closed unless he says otherwise.",
     "2026-11-29T02:53:15Z: Dinis in conductor.c's session: \"start c.productions-debriefs\" (started on Opus 02:52 UTC).",
     "2026-11-29T10:35:59Z: Dinis in conductor.c's session: \"Yes start the productions-abp\" (started 10:35 UTC); \"Both Abp agents and the site should provide evidence (you will have to run the Abp agent here since .b doesn't have the headroom at the moment)\" (c.abp started in Site__Agent__ABP); \"the design agent should always be involved [in] these videos\" (standing: design.c joins every film cell); \"No need to clean those names in the git history\".",
-    "2026-11-29T12:58:57Z: (relayed by c.productions, Dinis ~13:05 UTC) three.js 0.187.0 is an exception to the 500 KB rule until a self-hosted dependency repository exists (recorded in Studio site/productions/agent/decisions.md); the build-not-run MP4s are removed from the site (87b2cd0), the embed shows the cover and links out; published posts stay. Infrastructure ask passed to factory.c: a repository hosting third-party dependencies, CORS-allowed, from now on."
+    "2026-11-29T12:58:57Z: (relayed by c.productions, Dinis ~13:05 UTC) three.js 0.187.0 is an exception to the 500 KB rule until a self-hosted dependency repository exists (recorded in Studio site/productions/agent/decisions.md); the build-not-run MP4s are removed from the site (87b2cd0), the embed shows the cover and links out; published posts stay. Infrastructure ask passed to factory.c: a repository hosting third-party dependencies, CORS-allowed, from now on.",
+    "2026-11-29T14:28:56Z: (relayed by c.maestro, Dinis ~13:55 UTC) size rule now 2 MB per file in Git, above that a decision record with his sign-off; final videos on GitHub Releases of each video cell's own repository; working media in vaults; every video becomes a self-contained cell repository and site (finished ones retrofitted, no history rewrite). Passed to c.abp (check to 2 MB), c.productions (and its leads), c.crm.dev (hold on stills lifted), instagram.c (release URLs for Buffer)."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
