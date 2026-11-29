@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-28T22:51:51Z",
+  "updated": "2026-11-29T00:17:43Z",
   "state": "successor session running since 28 Nov 02:41 UTC (Fable); the old session has handed everything over and stops (maestro.c archives it at Dinis's word). Account C near its weekly limit (reset Wed 2 Dec 13:00 UTC): every schedule on C is off except maestro.c's (design.c's and studio.c's tasks disabled); messages kept short",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -47,7 +47,8 @@
     "2026-11-28T14:14:45Z: instagram.c holds the Agile film's Instagram, LinkedIn and YouTube posts; YouTube still allows 2 uploads a day through Buffer (read-only check today).",
     "2026-11-28T16:10:59Z: started c.productions-cells on Opus (claude-opus-5-5) at Dinis's word in this session, on Site__Agent__Studio dev; reports to c.productions; session id held in this session.",
     "2026-11-28T22:44:40Z: c.productions-record request (17:38 UTC) cancelled by c.productions at 18:35 UTC before Dinis answered; never started; c.productions built the record-and-send button itself inside its claim.",
-    "2026-11-28T22:51:51Z: started c.productions-build on Opus at Dinis's word in this session (22:51 UTC), on Site__Agent__Studio dev; reports to c.productions; session id held in this session."
+    "2026-11-28T22:51:51Z: started c.productions-build on Opus at Dinis's word in this session (22:51 UTC), on Site__Agent__Studio dev; reports to c.productions; session id held in this session.",
+    "2026-11-29T00:17:43Z: c.productions-cells wrapped the Agile Cells film (v0.6 signed off by Dinis in its session, by its report; recordings with instagram.c, vertical drafted for 29 Nov 13:08 UTC, posted only on his yes); hand-over site/productions/agile-cells/README.md (dc29ca0); key marked retired in place; claim released; archiving itself at Dinis's word. record-send.js localStorage change pushed (1e989dd). Archive candidates put to Dinis: c.productions-render (stopped after its report), c.productions-agile (titled [archived], idle), c.productions-build (v0.3 pushed as 12a9515 with sign-off recorded, idle)."
   ],
   "next": [
     "key: work/conductor.c-key-3 holds 55318f0 (old key retired by the old session) and 058fdfc (my entry added alone); with factory.c, waiting for Dinis's word in its session; 86810cc on work/conductor.c-key-2 is withdrawn",
@@ -59,6 +60,7 @@
     "c.productions' successor waits: Dinis told it (as reported) to continue in its session to wrap the refresh film up; design.c's successor starts when its next work arrives"
   ],
   "asks": [
+    "Dinis: archive c.productions-render, c.productions-agile and c.productions-build? All three are idle with nothing pending by their own reports (build: v0.3 pushed with your sign-off; live after the next deploy) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: your word in factory.c's session to land conductor.c's key hand-over: IaC work/conductor.c-key-3, 55318f0 (old key retired) then 058fdfc (new entry only) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
     "Dinis: hub.c (key c984df1, via factory.c) has a Latest page ready in new paths of SovereignWebsite__Hub (hub.b's repository); may hub.c push there (the hub's CLAUDE.md and site policy name hub.b as keeper), and should Latest be linked from hub.b's top bar? - https://claude.ai/code/session_01Kw9UwBNK6JRSRJ7P7LftYD",
@@ -115,7 +117,7 @@
     "c.feet-fables": "Feet Fables keeper; session id held in conductor.c's session (from design.c, 28 Nov)",
     "c.productions-agile": "finished and stopped 28 Nov 13:00 UTC (Agile v0.4); title [archived], session idle",
     "c.productions-render": "helper of c.productions (Agile film to MP4, SG/Send and Buffer), started by c.productions at Dinis's word in its session, 28 Nov (reported after the start)",
-    "c.productions-cells": "Agile Cells film, helper of c.productions; started 28 Nov 16:10 UTC by conductor.c at Dinis's word (Opus)",
+    "c.productions-cells": "Agile Cells film wrapped 29 Nov ~00:18 UTC; key retired in place; archiving itself at Dinis's word",
     "c.productions-build": "'build, not run' film, helper of c.productions; started 28 Nov 22:51 UTC by conductor.c at Dinis's word (Opus)"
   },
   "deviations": [
