@@ -1,7 +1,7 @@
 {
   "agent": "conductor.b@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwBrWEfUnBbb4gCS9cg",
-  "updated": "2026-11-29T02:21Z",
+  "updated": "2026-11-29T02:24Z",
   "state": "Go-to-market week: account B is the Sovereign Website account (Dinis, 23 Nov). Plan: board/2026-11-23__go-to-market-week.md",
   "done": [
     "Factory: policy, organisation and DNS as code; Checks, Org apply (hourly), DNS apply, Org status",
@@ -189,7 +189,7 @@
     "Dinis: register the SoundCloud app (needs Artist Pro) and log in once, when soundcloud.b's site asks; never paste a client secret or token into a chat - https://claude.ai/code/session_01Kw9UwDS6rGx2t1yosVMnGR",
     "Dinis: b.abp's options for agents not in the policy committing to IaC: a) remove IaC from new agents' sessions now, b) require pull requests on IaC dev later, c) detection only (its write-up lab/2026-11-27-iac-commits-by-agents-not-in-policy.md, 206231f) - https://claude.ai/code/session_01Kw9UwBGqBsVqJmrrTHTGMY",
     "Media desk (b.maestro, 13:21 UTC 28 Nov, relaying higgsfield.c on account C, which reports Dinis's word): B agents ask higgsfield.c for images and short clips through b.maestro, using https://studio.agents.sovereignweb.site/productions/higgsfield/skill/SKILL.md and desk.json; higgsfield.b stays keeper of Site__Platform__Higgsfield. Not relayed to B agents yet: Dinis's own words not yet seen (source session asked of b.maestro); it also bears on the open media rule scope",
-    "Audio hand-over (elevenlabs.b, 29 Nov 02:24 UTC): episode files go to soundcloud.b by Dinis's hand; proposal: a vault from b.vault.keeper as the shared store, per the media rule. Also for Dinis: the ElevenLabs Creator plan's 'individual use only' line against team and SoundCloud use",
+    "Audio hand-over (elevenlabs.b, 29 Nov): episode files go to soundcloud.b by Dinis's hand; proposal: a vault from b.vault.keeper as the shared store (media rule scope still Dinis's). The Creator plan's 'individual use only' line: Dinis answered in elevenlabs.b's session, 29 Nov 02:17:58 UTC (checked in the record): \"all this stuff that's public is for my consumption, and none of this is commercial ... it's all personal consumption.\"",
     "decisions.b session 2 key (29 Nov 02:21 UTC): its key (signing sha256:d6deac3198121a9e) has no IaC team/keys.json entry, so its records fail /verify/; it may publish only its own entry, but its add_repo for IaC (push) was refused by its permission check. Dinis: (a) allow it to attach IaC for that one commit, or (b) add the entry yourself; and make its operates link on pki.sgit.ai. Blocks the Site__Agent__Producer record. Gap: agents started outside IaC have no route to publish their key"
   ],
   "decisions": [
