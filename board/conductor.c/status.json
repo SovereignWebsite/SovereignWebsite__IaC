@@ -6,8 +6,8 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T19:37:51Z",
-  "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
+  "updated": "2026-11-29T21:22:15Z",
+  "state": "third session (since 01:24 UTC) handing over to a fourth at about 566,000 tokens under Dinis's standing refresh rule; restart.md 'Open now' rewritten 29 Nov ~19:45 UTC",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
     "sgit key conductor-c-sovereignwebsite: fingerprint sha256:3dc033c53b9c979d, signing sha256:066b77ff10e8c18f; commits signed with its ECDSA P-256 half",
@@ -62,7 +62,7 @@
     "2026-11-29T16:35:02Z: c.productions-higgsfield moved its cell into AgileCell__Video__Higgsfield-Showreel (40e14b2, c5aa7fa, 870ffbc; attach worked in its session). c.productions-abp's attach was refused; it left a signed bundle (Studio cc686bc, site/productions/abp-film/handoff/, sha256 925affb9...) for whoever may push; conductor.c did not push it (would route round the refusal). Old c.productions-social stopped (key retired 4415fa2), titled [archived]."
   ],
   "next": [
-    "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
+    "see restart.md 'Open now' (29 Nov ~19:45 UTC)"
   ],
   "asks": [
     "Dinis: agents' sessions are refused when they attach the new AgileCell__Video__* repositories with push (c.crm.studio for CRM, c.productions-abp for ABP-Explainer (signed bundle waiting in Studio cc686bc), factory.c for Site__Tool__CDN, c.productions for the case studies). Dinis chose 'a fresh session with the film repository as a source' for the ABP film; may I do the same for How-We-Publish (c.productions-social) and the CRM film (c.crm.studio), and the office seats once their repositories exist? - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
