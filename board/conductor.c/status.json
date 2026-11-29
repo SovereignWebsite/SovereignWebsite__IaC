@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T12:58:57Z",
+  "updated": "2026-11-29T13:02:20Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -63,7 +63,7 @@
     "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
   ],
   "asks": [
-    "Dinis: c.productions relays (13:05 UTC) your 'please start those cells' (not-an-ai-video, CRM film, locked-in-code) and a studio cell (c.productions-studio), plus the publish developer and the SGit films. My brief starts sessions only on your word here: one line covers all, e.g. 'start notai, crm+locked as one lead, publish, studio, sgit'. Or give me a standing rule that your word relayed by c.productions or c.maestro, quoted verbatim, is enough for film and studio cells - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
+    "Dinis: c.productions relays (13:05 UTC) your 'please start those cells' (not-an-ai-video, CRM film, locked-in-code) and a studio cell (c.productions-studio), plus the publish developer and the SGit films. My brief starts sessions only on your word here: one line covers all, e.g. 'start notai, crm+locked as one lead, publish, sgit, and the three studio seats' (c.maestro's cells-of-cells: creative director, production manager (taking c.productions-studio's plan and shared files), project manager; c.productions stays film producer). Or give me a standing rule that your word relayed by c.productions or c.maestro, quoted verbatim, is enough for film and studio cells - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: c.productions relays your word for a developer for one-click publishing (QR sign-in, record both cuts, review, sign and publish; signed manifest; auto-publish after the agent's check). Paths reserved; say 'start c.productions-publish' here - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: c.maestro asks for c.productions-sgit (SGit film series, c.sgit as expert, brief ready). Paths reserved; say 'start c.productions-sgit' here - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: journalist@newsroom relays your word for a film from its article 'Lock the workflow in code' (~2 min, then vertical), and an 'article first, then film' pattern. Paths reserved; say 'start c.productions-locked' here - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
