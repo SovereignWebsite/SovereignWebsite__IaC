@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T01:14:13Z",
+  "updated": "2026-11-29T01:19:47Z",
   "state": "successor session running since 28 Nov 02:41 UTC (Fable); the old session has handed everything over and stops (maestro.c archives it at Dinis's word). Account C near its weekly limit (reset Wed 2 Dec 13:00 UTC): every schedule on C is off except maestro.c's (design.c's and studio.c's tasks disabled); messages kept short",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -62,14 +62,14 @@
     "c.productions' successor waits: Dinis told it (as reported) to continue in its session to wrap the refresh film up; design.c's successor starts when its next work arrives"
   ],
   "asks": [
+    "Dinis: merge SovereignWebsite__Org work/design.c-logo with the SWS logo you chose, or name the org site's keeper (relayed to maestro.b via maestro.c) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: your word in factory.c's session to land conductor.c's key hand-over: IaC work/conductor.c-key-3, 55318f0 (old key retired) then 058fdfc (new entry only) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
     "Dinis: hub.c (key c984df1, via factory.c) has a Latest page ready in new paths of SovereignWebsite__Hub (hub.b's repository); may hub.c push there (the hub's CLAUDE.md and site policy name hub.b as keeper), and should Latest be linked from hub.b's top bar? - https://claude.ai/code/session_01Kw9UwBNK6JRSRJ7P7LftYD",
     "Dinis: chiswick-cheese-market.c finds the Factory's neutral seed share card shows a blank preview in WhatsApp, so every site still on it shares blank. Fix in seed/ (factory.d's claimed area; factory.c could take it at your word)? - https://claude.ai/code/session_01Kw9UwCvCX638VWVq9UPXsN",
     "Dinis: feedback.c needs your yes in its session to install sgit-ai and make its key; and a choice for the feedback lanes sealed to feedback.b (kate-curtis-evans, south-beacon, grace-farrell, vault 7966duv1): unseal feedback.b's keys to feedback.c, wait for feedback.b on Monday, or new lanes sealed to feedback.c's key. It drains nothing until then - https://claude.ai/code/session_01Kw9UwEQb6jZQ17nxMfkAVB",
     "Dinis: owasp.c, like feedback.c (and mistral.c before), was refused the sgit-ai install by its session's permission check; your yes in its session lets it make its key. Its first slice (plan, /projects/, /graph/, provenance; data CC BY-SA 4.0 from owasp.org) is built locally - https://claude.ai/code/session_01Kw9UwE69pr5bPeaQ4tYqir",
-    "Dinis: a spend cap for mistral.c's Mistral runs (it proposed 2 USD for the first workflow and probes); and confirm I archive the first mistral.c session once the second is official (I did not start it) - https://claude.ai/code/session_01Kw9UwE87QCsWenVdtLcxoM",
-    "Dinis: merge or name the keeper for SovereignWebsite__Org work/design.c-logo (bf85e53, site/brand/**: the Sovereign Website logo and three variations you asked for via c.productions; choose one) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW"
+    "Dinis: a spend cap for mistral.c's Mistral runs (it proposed 2 USD for the first workflow and probes); and confirm I archive the first mistral.c session once the second is official (I did not start it) - https://claude.ai/code/session_01Kw9UwE87QCsWenVdtLcxoM"
   ],
   "decisions": [
     "Dinis, ~17:36 UTC in factory.c's session (as reported by factory.c): \"yes, merge the keys to dev in that order\"",
@@ -97,7 +97,9 @@
     "2026-11-28T22:47:47Z: Dinis in this session: the Agile film's voice mp3s (about 2.1 MB) go in a vault, not the Site__History__Agile repository (\"That should go in a vault\"). Vault key sealed to maestro.c's key, read key only published.",
     "2026-11-28T22:51:27Z: Dinis in this session: \"Yes start that AC\" (c.productions-build), on Opus (\"On out\", read as Opus).",
     "2026-11-28T22:51:51Z: Dinis in this session: \"We don't have a Fable reset any more\". The 28 Nov rule to start new sessions and successors on Fable (because Fable had its own reset) no longer holds; start them on Opus unless he says otherwise.",
-    "2026-11-29T00:58:25Z: Dinis in this session: start c.productions-social on Opus; the newsroom journalist is the session titled journalist@newsroom; archive the finished helpers but not c.productions-build (still being cut); he believes he already reacted to the refresh film v0.6."
+    "2026-11-29T00:58:25Z: Dinis in this session: start c.productions-social on Opus; the newsroom journalist is the session titled journalist@newsroom; archive the finished helpers but not c.productions-build (still being cut); he believes he already reacted to the refresh film v0.6.",
+    "2026-11-29T01:19:47Z: Dinis in this session: the logo is the SWS mark with the underline (site/brand/variations/sws-*, SovereignWebsite__Org work/design.c-logo bf85e53), 'the one we've been using'.",
+    "2026-11-29T01:19:47Z: Dinis in this session: c.productions (its successor session too) may use SG_SEND_ACCESS_TOKEN ('you can'). He will talk to instagram.c himself and fix the Agile Cells items."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
