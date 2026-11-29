@@ -23,6 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: sgit, for files that come from a vault
+        env:
+          TAG: ${{ github.ref_name }}
+        run: if grep -q '"read_key"' "releases/${TAG}.json"; then pip install -q sgit-ai==0.27.0; fi
       - name: Fetch and check the files named in the manifest
         env:
           TAG: ${{ github.ref_name }}
