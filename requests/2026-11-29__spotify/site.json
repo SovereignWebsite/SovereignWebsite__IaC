@@ -1,0 +1,10 @@
+{
+  "label": "spotify",
+  "group": "platform",
+  "title": "Spotify (unofficial)",
+  "description": "Our Spotify content with a better way in: what Spotify offers and how a sovereign website uses it. Unofficial: no Spotify branding, not made or endorsed by Spotify.",
+  "kind": "demo",
+  "keeper": "c.spotify@SovereignWebsite.dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in c.spotify's session (https://claude.ai/code/session_01Kw9UwEBMsD4whB2ezkQcHm), 28 or 29 Nov 2026: \"Let's implement it\", naming \"platform Spotify, platform SoundCloud, etc.\". Relayed by c.maestro (29 Nov ~01:00 UTC)."
+}
