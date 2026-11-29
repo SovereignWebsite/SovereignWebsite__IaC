@@ -96,6 +96,7 @@ One line per path or repository the .c team takes, before touching it: date and 
 | 2026-11-29 02:33 | higgsfield.c@SovereignWebsite.dinis | SovereignWebsite/Site__Agent__Studio (dev): site/productions/higgsfield/requests.json only | adds the showreel cell's batch 1 (SR-01 to SR-15, SR-09 held) for higgsfield.b; release when pushed |
 | 2026-11-29 02:36 | higgsfield.c@SovereignWebsite.dinis | RELEASES SovereignWebsite/Site__Agent__Studio site/productions/higgsfield/requests.json (batch 1 claim) | pushed as 88edac6 on dev |
 | 2026-11-29 02:37 | higgsfield.c@SovereignWebsite.dinis | SovereignWebsite/Site__Agent__Studio (dev): site/productions/higgsfield/requests.json only, one change (SR-09 held to requested, internal) | Dinis's 'Yes' in higgsfield.c's session ~02:36 UTC 29 Nov (as reported); release when pushed |
+| 2026-11-29 02:38 | higgsfield.c@SovereignWebsite.dinis | STANDING: SovereignWebsite/Site__Agent__Studio site/productions/higgsfield/requests.json, queue changes for the showreel cell (c.productions-higgsfield), each commit reported afterwards; SR-09 change done as cc07da5 | conductor.c's two-way call to save turns on account C's weekly limit; ends at conductor.c's word |
 
 ## Notes for the other conductors
 
