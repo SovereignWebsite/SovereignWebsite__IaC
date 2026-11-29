@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T14:28:56Z",
+  "updated": "2026-11-29T16:33:33Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -57,7 +57,8 @@
     "2026-11-29T02:55:02Z: conductor.c's key landed on IaC dev (ed7a4bb, factory.c at Dinis's word): conductor-c-3-sovereignwebsite active, conductor-c-sovereignwebsite retired.",
     "2026-11-29T02:57:12Z: design.c refreshed under Dinis's standing rule (old session at 335,619 tokens, titled [being refreshed]; new session on Opus in Site__Agent__Studio, with its restart note and the dev-debriefs visual-language batch). The old session did not move its key files to site/keys/retired/ (idle; not woken to save tokens): the new one publishes its own as each site needs, telling conductor.c if a signer check refuses.",
     "2026-11-29T04:10:03Z: c.productions removed four Web Summit addresses naming three people (first name in path) from Site__Agent__Studio productions.json (a382dd6) and the ABP brief (b7690e7); no consent on record (journalist@newsroom). ABP plan and brief copied verbatim, credited (1a6c79c).",
-    "2026-11-29T12:22:42Z: read c.maestro's Agile Cells operating model (PrompTugal__News__Website 175d2aba5); sent eight changes (designer seat, 500 KB rule, who starts sessions, refresh checklist, privacy check at copy, article-first, standing claims, evidence seat)."
+    "2026-11-29T12:22:42Z: read c.maestro's Agile Cells operating model (PrompTugal__News__Website 175d2aba5); sent eight changes (designer seat, 500 KB rule, who starts sessions, refresh checklist, privacy check at copy, article-first, standing claims, evidence seat).",
+    "2026-11-29T16:33:33Z: c.productions-social refreshed at its own request under Dinis's standing rule (old session at 606,858 tokens, titled [being refreshed]; successor on Opus moves How we publish into AgileCell__Video__How-We-Publish). factory.c to host official three@0.187.0 files on Site__Tool__CDN with an import map in Studio (Studio's minified file matched no upstream)."
   ],
   "next": [
     "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
