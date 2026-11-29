@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T02:53:15Z",
+  "updated": "2026-11-29T02:55:02Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -53,13 +53,13 @@
     "2026-11-29T01:14:13Z: refreshed c.productions under Dinis's standing rule (old session at about 296,000 tokens; refresh film confirmed done: Dinis said 'version 8 is perfect' in its session). Old key moved to site/keys/retired/ first (Site__Agent__Studio 2a7bdc4); now.md hand-over section (1957e69); successor started on Opus at 01:13 UTC; old title [being refreshed]; new id sent at once to c.productions-build, c.productions-social, instagram.c, higgsfield.c, c.history, maestro.c and accountant.c. c.productions-build's auto-send with a stop button pushed (b2743e5, its report).",
     "2026-11-29T01:23:49Z: accountant.c +22.5 h reading: 568,149 tokens; conductor.c refreshes itself (third session). higgsfield.c status page claimed (af58f6c).",
     "2026-11-29T01:27:20Z: third session took over (key branch work/conductor.c-key-4, factory.c asking Dinis). c.productions-build finished and released its claims (not archived: the archive call was refused). Old c.productions and second conductor.c sessions titled [archived]; c.productions' successor (7ff2773 key, 5410ba4 v0.4 horizontal in the embed, 4f58d8f reviews re-signed) holds everything. Relayed to c.agile-cells (second session, ~22:53 UTC 28 Nov): Dinis's signing name, 'Use Dinis Cruz as my signature'.",
-    "2026-11-29T02:36:44Z: c.crm.dev up (key 5e38749, area af7af23 in Site__Agent__CRM; read-only on Site__Tool__CRM; asking Dinis what it owns). higgsfield.c batch 1 (SR-01..SR-15) queued, 88edac6."
+    "2026-11-29T02:36:44Z: c.crm.dev up (key 5e38749, area af7af23 in Site__Agent__CRM; read-only on Site__Tool__CRM; asking Dinis what it owns). higgsfield.c batch 1 (SR-01..SR-15) queued, 88edac6.",
+    "2026-11-29T02:55:02Z: conductor.c's key landed on IaC dev (ed7a4bb, factory.c at Dinis's word): conductor-c-3-sovereignwebsite active, conductor-c-sovereignwebsite retired."
   ],
   "next": [
     "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
   ],
   "asks": [
-    "Dinis: your word in factory.c's session to land conductor.c's key hand-over: IaC work/conductor.c-key-4, 55318f0 (old key retired) then bfc8cd4 (third session's entry only, conductor-c-3-sovereignwebsite); work/conductor.c-key-3 withdrawn - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
     "Dinis: hub.c (key c984df1, via factory.c) has a Latest page ready in new paths of SovereignWebsite__Hub (hub.b's repository); may hub.c push there (the hub's CLAUDE.md and site policy name hub.b as keeper), and should Latest be linked from hub.b's top bar? - https://claude.ai/code/session_01Kw9UwBNK6JRSRJ7P7LftYD",
     "Dinis: chiswick-cheese-market.c finds the Factory's neutral seed share card shows a blank preview in WhatsApp, so every site still on it shares blank. Fix in seed/ (factory.d's claimed area; factory.c could take it at your word)? - https://claude.ai/code/session_01Kw9UwCvCX638VWVq9UPXsN",
