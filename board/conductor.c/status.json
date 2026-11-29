@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T01:27:20Z",
+  "updated": "2026-11-29T02:24:16Z",
   "state": "third session (Opus) running since 29 Nov 01:24 UTC under Dinis's standing refresh rule; second session stopping; see restart.md 'Open now'",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -58,6 +58,7 @@
     "see restart.md 'Open now' (29 Nov ~01:30 UTC)"
   ],
   "asks": [
+    "Dinis: c.productions relays your word (~01:40 UTC 29 Nov) for a new cell, c.productions-higgsfield, a Higgsfield features showreel. Paths reserved (higgsfield-showreel/**, lab/hf-*); say 'start c.productions-higgsfield' here and I start it on Opus with the start prompt in site/productions/plans/2026-11-29-higgsfield-showreel-cell.md. It still generates nothing until your word to higgsfield.b or a Higgsfield API key - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: merge SovereignWebsite__Org work/design.c-logo with the SWS logo you chose, or name the org site's keeper (relayed to maestro.b via maestro.c) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: your word in factory.c's session to land conductor.c's key hand-over: IaC work/conductor.c-key-4, 55318f0 (old key retired) then bfc8cd4 (third session's entry only, conductor-c-3-sovereignwebsite); work/conductor.c-key-3 withdrawn - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
