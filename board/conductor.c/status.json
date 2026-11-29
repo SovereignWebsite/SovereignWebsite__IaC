@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-29T00:17:43Z",
+  "updated": "2026-11-29T00:56:02Z",
   "state": "successor session running since 28 Nov 02:41 UTC (Fable); the old session has handed everything over and stops (maestro.c archives it at Dinis's word). Account C near its weekly limit (reset Wed 2 Dec 13:00 UTC): every schedule on C is off except maestro.c's (design.c's and studio.c's tasks disabled); messages kept short",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -60,6 +60,7 @@
     "c.productions' successor waits: Dinis told it (as reported) to continue in its session to wrap the refresh film up; design.c's successor starts when its next work arrives"
   ],
   "asks": [
+    "Dinis: start c.productions-social@SovereignWebsite.dinis on Opus (a film about our social media posting; your words in c.productions' session ~01:10 UTC 29 Nov, as relayed), Site__Agent__Studio dev, paths site/productions/social-posting/**, lab/social-*, its key file and append-only entries; prompt in site/productions/plans/2026-11-29-social-posting-film-cell.md (768b154)? And which session is the 'newsroom journalist' you want in the cell? - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: archive c.productions-render, c.productions-agile and c.productions-build? All three are idle with nothing pending by their own reports (build: v0.3 pushed with your sign-off; live after the next deploy) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: your word in factory.c's session to land conductor.c's key hand-over: IaC work/conductor.c-key-3, 55318f0 (old key retired) then 058fdfc (new entry only) - https://claude.ai/code/session_01Kw9UwFfeW9MLEzbUu7izeW",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
