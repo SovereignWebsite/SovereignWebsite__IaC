@@ -65,6 +65,7 @@ export function validate(req, folder = '') {
   if (req.group !== undefined && !GROUPS.includes(req.group) && !LEGACY_GROUPS.includes(req.group)) e.push(`${folder}: group must be one of ${GROUPS.join(', ')}`);
   // repo_label: the label's own capitals in the repository name, same letters (Dinis, 22 Nov 2026: "should be Site__Platform__AWS").
   if (req.repo_label !== undefined && (typeof req.repo_label !== 'string' || !/^[A-Za-z0-9-]+$/.test(req.repo_label) || req.repo_label.toLowerCase() !== req.label)) e.push(`${folder}: repo_label must be the label's own letters, only the capitals changed`);
+  if (req.signers_only !== undefined && (!Array.isArray(req.signers_only) || !req.signers_only.length || req.signers_only.some((a) => typeof a !== 'string' || !/^[a-z0-9.-]+@[A-Za-z0-9.-]+$/.test(a)))) e.push(`${folder}: signers_only is a list of one or more agent names (<role>@<Project>.<owner>)`);
   if (req.provider_label !== undefined && (typeof req.provider !== 'string' || typeof req.provider_label !== 'string' || !/^[A-Za-z0-9-]+$/.test(req.provider_label) || req.provider_label.toLowerCase() !== req.provider)) e.push(`${folder}: provider_label must be the provider's own letters, only the capitals changed`);
   if (req.group === 'cells' && typeof req.provider !== 'string') e.push(`${folder}: a cell names its topic as provider (for example "video")`);
   if (req.provider !== undefined && (!PROVIDER_GROUPS.includes(req.group) || typeof req.provider !== 'string' || !/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(req.provider) || (RESERVED.has(req.provider) && !(req.group === 'template' && GROUPS.includes(req.provider))))) e.push(`${folder}: provider is the third party's name in lower case (letters, digits, hyphens), for a tool site, the parent of an organisation's chapter, the author of an author's work, or the sport of a coach or club`);
@@ -227,6 +228,11 @@ function sites(requests) {
     ...(hasPages(r) ? { homepage: `https://${r.keep_address ? r.from.address : host(r)}`, pages: true, cname: r.keep_address ? r.from.address : host(r) } : { pages: false }),
     ...(r.from ? { transfer_from: `${r.from.owner}/${r.from.repo}` } : { seed: !hasPages(r) ? 'seed/home-template' : r.group === 'cells' ? 'seed/cell-template' : r.agent ? 'seed/agent-template' : ACCESS[r.access || 'public'] }),
     ...(r.collaborators ? { collaborators: r.collaborators } : {}),
+    // "signers_only": the agents whose keys alone may sign what this site deploys. Org apply writes
+    // .github/ci/signers-pin.json (only if missing) and limits Pages to deploy from dev. On GitHub several agents share
+    // one owner's login, so a signature is what tells them apart (security.aws.a, 30 Nov 2026, roles.aws.platform;
+    // Dinis, 30 Nov 2026 23:26 UTC in a.conductor.aws's session: "yes on 1", to isolate the admin repository).
+    ...(r.signers_only ? { signers_only: r.signers_only } : {}),
     vars: { label: r.label, repo: repoName(r), host: where(r), title: r.title, description: r.description, kind: r.kind, ...(r.agent ? { agent: r.agent } : {}), ...(r.group === 'cells' ? { provider: r.provider, keeper: r.keeper || '' } : {}) },
   }));
 }

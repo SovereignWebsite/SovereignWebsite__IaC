@@ -84,6 +84,15 @@ for (const a of p.actions) {
     const admins = [{ actor_id: 1, actor_type: 'OrganizationAdmin', bypass_mode: 'always' }];
     if (!names.has('main-locked')) must(await gh('POST', `${base}/rulesets`, { name: 'main-locked', target: 'branch', enforcement: 'active', bypass_actors: admins, conditions: { ref_name: { include: ['refs/heads/main'], exclude: [] } }, rules: [{ type: 'deletion' }, { type: 'non_fast_forward' }, { type: 'update' }] }), `ruleset main-locked on ${a.target}`, [201]);
     if (!names.has('dev-safe')) must(await gh('POST', `${base}/rulesets`, { name: 'dev-safe', target: 'branch', enforcement: 'active', bypass_actors: [], conditions: { ref_name: { include: ['refs/heads/dev'], exclude: [] } }, rules: [{ type: 'deletion' }, { type: 'non_fast_forward' }] }), `ruleset dev-safe on ${a.target}`, [201]);
+  } else if (a.action === 'repo.pin_signers') {
+    // The pin file, only if missing (as seeding: never overwrites), then Pages deploys from dev only.
+    const pinFile = '.github/ci/signers-pin.json';
+    const have = await gh('GET', `${base}/contents/${pinFile}?ref=dev`);
+    const body = JSON.stringify({ about: 'Only these agents\' keys may sign what this site deploys (.github/ci/signers.mjs). Written by SovereignWebsite__IaC Org apply from the site\'s request (signers_only); change it only with the owner\'s word, in a commit signed by a key it names.', agents: a.agents }, null, 2) + '\n';
+    if (have.status === 404) must(await gh('PUT', `${base}/contents/${pinFile}`, { message: `Pin the signer check to ${a.agents.join(', ')} (SovereignWebsite__IaC org-apply)`, content: Buffer.from(body).toString('base64'), branch: 'dev' }), `${pinFile} on ${a.target}`, [201]);
+    must(await gh('PUT', `${base}/environments/github-pages`, { deployment_branch_policy: { protected_branches: false, custom_branch_policies: true } }), `github-pages environment on ${a.target}`);
+    const pol = await gh('GET', `${base}/environments/github-pages/deployment-branch-policies`);
+    if (!(pol.data?.branch_policies || []).some((b) => b.name === 'dev')) must(await gh('POST', `${base}/environments/github-pages/deployment-branch-policies`, { name: 'dev', type: 'branch' }), `github-pages deploys from dev only on ${a.target}`);
   } else if (a.action === 'pages.enforce_https') must(await gh('PUT', `${base}/pages`, { cname: r.cname, https_enforced: true }), `HTTPS enforced on ${r.cname}`);
   else if (a.action === 'pages.nudge_certificate') {
     // Remove the custom domain and set it again: GitHub then re-checks DNS and requests the certificate.

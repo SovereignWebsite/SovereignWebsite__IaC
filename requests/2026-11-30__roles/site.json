@@ -9,5 +9,9 @@
   "kind": "owner",
   "keeper": "aws.c@SovereignWebsite.dinis",
   "design": "a.design@SovereignWebsite.dinis",
-  "source": "Dinis Cruz, in a.conductor.aws's session (account A, 30 Nov 2026 23:17 UTC): \"yes, give the admin page its own subdomain\", answering security.aws.a's recommendation that the roles-admin page get its own origin; relayed by cl-1.maestro."
+  "source": "Dinis Cruz, in a.conductor.aws's session (account A, 30 Nov 2026 23:17 UTC): \"yes, give the admin page its own subdomain\", answering security.aws.a's recommendation that the roles-admin page get its own origin; relayed by cl-1.maestro.",
+  "signers_only": [
+    "aws.c@SovereignWebsite.dinis"
+  ],
+  "note": "signers_only: only aws.c's key may sign what this site deploys; no person route, no owner override (security.aws.a's separate-deploy condition; Dinis, 30 Nov 2026 23:26 UTC in a.conductor.aws's session: \"yes on 1\", to isolate the admin repository). On GitHub, account A's agents push as DinisCruz, so a GitHub review cannot stand for Dinis's word; the signature can tell agents apart."
 }
