@@ -141,6 +141,18 @@ for (const f of files) {
 }
 add('Leak scan', leaks);
 
+// No cookies, ever: the sites are plain files, and a cookie set for the parent domain would be shared by every site
+// under it (same site, different origins). Fails on document.cookie, the Cookie Store API or a Set-Cookie meta tag
+// in any page or script (security.aws.a, 30 Nov 2026, for roles.aws.platform and every site).
+const cookies = [];
+for (const f of files.filter((x) => /\.(html?|m?js)$/.test(x))) {
+  const at = relative(dir, f).split('\\').join('/'); const s = readFileSync(f, 'utf8');
+  if (/document\s*\.\s*cookie\b/.test(s)) cookies.push(`${at}: uses document.cookie`);
+  if (/\bcookieStore\b/.test(s)) cookies.push(`${at}: uses the Cookie Store API`);
+  if (/<meta[^>]+http-equiv\s*=\s*["']?set-cookie/i.test(s)) cookies.push(`${at}: sets a cookie with a meta tag`);
+}
+add('No cookies', cookies);
+
 const failed = results.filter((r) => r.errors.length);
 const lines = ['| Check | Result |', '|---|---|', ...results.map((r) => `| ${r.name} | ${r.errors.length ? `failed (${r.errors.length})` : r.warnings.length ? `passed, ${r.warnings.length} warning(s)` : 'passed'} |`)];
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Quality checks\n\n' + lines.join('\n') + '\n\n');
