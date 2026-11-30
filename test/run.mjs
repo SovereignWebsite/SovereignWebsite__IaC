@@ -770,6 +770,24 @@ console.log('OK (sport coaches)');
 }
 console.log('OK (a platform part on its own origin)');
 
+// A site whose every change needs one person's review (review_by): planned on create and when missing, never twice.
+{
+  const R = await import('../build/requests.mjs');
+  const P = await import('../build/org-plan.mjs');
+  const r = { label: 'roles', group: 'platform', provider: 'aws', provider_label: 'AWS', title: 't', description: 'd', kind: 'owner', keeper: 'x.a@Y.z', design: 'd.a@Y.z', review_by: 'DinisCruz' };
+  assert.deepEqual(R.validate(r, '2026-11-30__roles'), []);
+  assert.ok(R.validate({ ...r, review_by: 'not a login' }, '2026-11-30__roles').length > 0);
+  const [site] = R.repos([r]);
+  assert.equal(site.review_by, 'DinisCruz');
+  const org = { org: 'O', defaults: {}, repos: [site] };
+  assert.ok(P.plan(org, {}).actions.some((a) => a.action === 'repo.require_review' && a.user === 'DinisCruz'));
+  const live = { [site.name]: { name: site.name, default_branch: 'dev', has_dev: true, has_pages: true, cname: site.cname, https_enforced: true, reviewed: true, teams: {}, collaborators: {} } };
+  assert.ok(!P.plan(org, live).actions.some((a) => a.action === 'repo.require_review'));
+  live[site.name].reviewed = false;
+  assert.ok(P.plan(org, live).actions.some((a) => a.action === 'repo.require_review'));
+}
+console.log('OK (a site held to one person\'s review)');
+
 // Naming step 1 (Dinis, 25 Nov 2026, relayed by a.maestro): agent homes Site__Agent__<Role>__<Provider>__<Number>, with
 // no website ("pages": false), and old names written in a request ("aka") so Org apply may rename from them.
 {

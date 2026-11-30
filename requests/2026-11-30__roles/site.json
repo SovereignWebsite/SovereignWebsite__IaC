@@ -9,5 +9,7 @@
   "kind": "owner",
   "keeper": "aws.c@SovereignWebsite.dinis",
   "design": "a.design@SovereignWebsite.dinis",
-  "source": "Dinis Cruz, in a.conductor.aws's session (account A, 30 Nov 2026 23:17 UTC): \"yes, give the admin page its own subdomain\", answering security.aws.a's recommendation that the roles-admin page get its own origin; relayed by cl-1.maestro."
+  "source": "Dinis Cruz, in a.conductor.aws's session (account A, 30 Nov 2026 23:17 UTC): \"yes, give the admin page its own subdomain\", answering security.aws.a's recommendation that the roles-admin page get its own origin; relayed by cl-1.maestro.",
+  "review_by": "DinisCruz",
+  "note": "review_by: every change to dev needs Dinis's approving review, and Pages deploys from dev only (security.aws.a's separate-deploy condition, 30 Nov 2026); pages.yml's signer check still runs before every deploy."
 }

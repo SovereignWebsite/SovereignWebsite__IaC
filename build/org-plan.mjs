@@ -36,6 +36,7 @@ export function plan(org, live) {
       if (r.seed) actions.push({ action: 'repo.seed', target: r.name });
       for (const [t, perm] of Object.entries(r.teams || {})) if (perm === 'push') actions.push({ action: 'team.grant_push', target: r.name, team: t });
       if (r.protect) actions.push({ action: 'repo.protect_branches', target: r.name });
+      if (r.review_by) actions.push({ action: 'repo.require_review', target: r.name, user: r.review_by });
       for (const [u, perm] of Object.entries(r.collaborators || {})) actions.push({ action: 'repo.invite_collaborator', target: r.name, user: u, permission: perm });
       continue;
     }
@@ -66,6 +67,7 @@ export function plan(org, live) {
       actions.push({ action: 'repo.invite_collaborator', target: r.name, user: u, permission: perm });
     }
     if (r.protect && !l.protected) actions.push({ action: 'repo.protect_branches', target: r.name });
+    if (r.review_by && !l.reviewed) actions.push({ action: 'repo.require_review', target: r.name, user: r.review_by });
     if (r.cname && l.cname === r.cname && !l.https_enforced) {
       const st = l.cert_state;
       if (st === 'approved' || st === 'issued') actions.push({ action: 'pages.enforce_https', target: r.name });
@@ -130,6 +132,7 @@ async function describe(org, x, spec) {
   const rs = await gh('GET', `/repos/${org}/${x.name}/rulesets`);
   const names = new Set((Array.isArray(rs.data) ? rs.data : []).map((q) => q.name));
   const isProtected = names.has('main-locked') && names.has('dev-safe');
+  const reviewed = names.has('dev-reviewed');
   const managed_shas = {};
   if (want.seed && dev.status === 200) for (const f of seedFiles(want.seed)) { const c = await gh('GET', `/repos/${org}/${x.name}/contents/${f}?ref=dev`); if (c.status === 404) seed_missing.push(f); else if (managedFor(want.seed).includes(f) && c.data?.sha) managed_shas[f] = c.data.sha; }
   const tm = await gh('GET', `/repos/${org}/${x.name}/teams`);
@@ -145,7 +148,7 @@ async function describe(org, x, spec) {
     const usr = await gh('GET', `/users/${u}`);
     if (usr.status === 404) unknown_users.push(ul);
   }
-  return { ...x, has_dev: dev.status === 200, cname, seed_missing, managed_shas, teams, https_enforced, cert_state, protected: isProtected, collaborators, unknown_users };
+  return { ...x, has_dev: dev.status === 200, cname, seed_missing, managed_shas, teams, https_enforced, cert_state, protected: isProtected, reviewed, collaborators, unknown_users };
 }
 
 export function markdown(p) {

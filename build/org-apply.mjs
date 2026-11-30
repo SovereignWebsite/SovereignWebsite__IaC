@@ -84,6 +84,18 @@ for (const a of p.actions) {
     const admins = [{ actor_id: 1, actor_type: 'OrganizationAdmin', bypass_mode: 'always' }];
     if (!names.has('main-locked')) must(await gh('POST', `${base}/rulesets`, { name: 'main-locked', target: 'branch', enforcement: 'active', bypass_actors: admins, conditions: { ref_name: { include: ['refs/heads/main'], exclude: [] } }, rules: [{ type: 'deletion' }, { type: 'non_fast_forward' }, { type: 'update' }] }), `ruleset main-locked on ${a.target}`, [201]);
     if (!names.has('dev-safe')) must(await gh('POST', `${base}/rulesets`, { name: 'dev-safe', target: 'branch', enforcement: 'active', bypass_actors: [], conditions: { ref_name: { include: ['refs/heads/dev'], exclude: [] } }, rules: [{ type: 'deletion' }, { type: 'non_fast_forward' }] }), `ruleset dev-safe on ${a.target}`, [201]);
+  } else if (a.action === 'repo.require_review') {
+    // Every change to dev needs a pull request approved by the named code owner, and Pages deploys from dev only.
+    // pages.yml already runs the signer check before it builds, so a merged change still deploys only if signed.
+    // Order: CODEOWNERS first (a missing file only, as seeding), then the ruleset, then the Pages environment.
+    const owners = `.github/CODEOWNERS`;
+    const have = await gh('GET', `${base}/contents/${owners}?ref=dev`);
+    if (have.status === 404) must(await gh('PUT', `${base}/contents/${owners}`, { message: `Add ${owners}: every change needs ${a.user}'s review (SovereignWebsite__IaC org-apply)`, content: Buffer.from(`# Every change to dev needs this owner's approving review (ruleset dev-reviewed, SovereignWebsite__IaC).\n* @${a.user}\n`).toString('base64'), branch: 'dev' }), `${owners} on ${a.target}`, [201]);
+    const rs = await gh('GET', `${base}/rulesets`);
+    if (!(Array.isArray(rs.data) ? rs.data : []).some((q) => q.name === 'dev-reviewed')) must(await gh('POST', `${base}/rulesets`, { name: 'dev-reviewed', target: 'branch', enforcement: 'active', bypass_actors: [], conditions: { ref_name: { include: ['refs/heads/dev'], exclude: [] } }, rules: [{ type: 'pull_request', parameters: { required_approving_review_count: 1, require_code_owner_review: true, dismiss_stale_reviews_on_push: true, require_last_push_approval: true, required_review_thread_resolution: false } }] }), `ruleset dev-reviewed on ${a.target}`, [201]);
+    must(await gh('PUT', `${base}/environments/github-pages`, { deployment_branch_policy: { protected_branches: false, custom_branch_policies: true } }), `github-pages environment on ${a.target}`);
+    const pol = await gh('GET', `${base}/environments/github-pages/deployment-branch-policies`);
+    if (!(pol.data?.branch_policies || []).some((b) => b.name === 'dev')) must(await gh('POST', `${base}/environments/github-pages/deployment-branch-policies`, { name: 'dev', type: 'branch' }), `github-pages deploys from dev only on ${a.target}`);
   } else if (a.action === 'pages.enforce_https') must(await gh('PUT', `${base}/pages`, { cname: r.cname, https_enforced: true }), `HTTPS enforced on ${r.cname}`);
   else if (a.action === 'pages.nudge_certificate') {
     // Remove the custom domain and set it again: GitHub then re-checks DNS and requests the certificate.
