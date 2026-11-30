@@ -1317,7 +1317,7 @@
       "role": "Architect on account A (AWS Platform programme): one API layer with five UIs over it, the twin (one transport, two back ends) and the semantic graph, as designs in docs/architecture/ that the developers build. Takes over from architect.aws.c.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtPuQzTBRoKGD45TYFV",
       "fingerprint": "sha256:8699204a5b3a9875",
       "signing_fingerprint": "sha256:2311c1b95a70ba15",
@@ -1332,7 +1332,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as architect-aws-a-sovereignwebsite-2."
     },
     {
       "id": "cloudformation-aws-a-sovereignwebsite",
@@ -1363,7 +1365,7 @@
       "role": "CloudTrail and CloudWatch on account A (AWS Platform programme): the timeline, per-asset activity and alarms views over the twin's CloudTrail records, and drop-in of a user's own CloudTrail dump. Takes over from cloudtrail.aws.c, whose key was never published.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtLsVZvQ5dyyKz8ndG2",
       "fingerprint": "sha256:9ebb596ab7bd764f",
       "signing_fingerprint": "sha256:a3949ea817a57566",
@@ -1378,7 +1380,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as cloudtrail-aws-a-sovereignwebsite-2."
     },
     {
       "id": "conductor-aws-a-sovereignwebsite",
@@ -1386,7 +1390,7 @@
       "role": "Conductor of the AWS Platform programme on account A: runs the team schedule and log, routes each agent's asks (paths to aws.c, keys to factory.c, Dinis's decisions to pm). Takes over from conductor.aws.c (wave 2).",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtPiszBTMHKVD4AuDwn",
       "fingerprint": "sha256:0b6383e56398ab9e",
       "signing_fingerprint": "sha256:85fa5ecd69349cb4",
@@ -1401,7 +1405,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as conductor-aws-a-sovereignwebsite-2."
     },
     {
       "id": "data-aws-a-sovereignwebsite",
@@ -1455,7 +1461,7 @@
       "role": "Developer 2 on account A (AWS Platform programme): the API layer in site/api/ (S3Api's contract and tests) to architect.aws.c's designs, on the twin. Takes over from dev.2.aws.c.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtN79NSkFnwbV7UzFuc",
       "fingerprint": "sha256:a56d8c1b2f8c2c17",
       "signing_fingerprint": "sha256:94ed2eea80dc6550",
@@ -1470,7 +1476,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as dev-2-aws-a-sovereignwebsite-2."
     },
     {
       "id": "ontology-aws-a-sovereignwebsite",
@@ -1478,7 +1486,7 @@
       "role": "Ontologist on account A (AWS Platform programme): the resource graph and taxonomy of every AWS asset, generated from the twin (pipeline P2). Takes over from ontology.aws.c.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtPTqbaais5DzZ2eaws",
       "fingerprint": "sha256:bf28264417a75af7",
       "signing_fingerprint": "sha256:0509fc6d09fb9b50",
@@ -1493,7 +1501,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as ontology-aws-a-sovereignwebsite-2."
     },
     {
       "id": "pm-aws-a-sovereignwebsite",
@@ -1886,6 +1896,75 @@
         "label": "ux.aws.a@SovereignWebsite.dinis",
         "fingerprint": "sha256:b6dca6f336d7308c",
         "signing_fingerprint": "sha256:d993442964cc6266"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "conductor-aws-a-sovereignwebsite-2",
+      "agent": "conductor.aws.a@SovereignWebsite.dinis",
+      "role": "Conductor of the AWS Platform programme on account A: runs the team schedule and log, routes each agent's asks (paths to aws.c, keys to factory.c, Dinis's decisions to pm). Takes over from conductor.aws.c (wave 2).",
+      "how": "Made by the agent in its own session (the fresh conductor.aws.a, restarted at Dinis's word) on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here. Follows the retire of conductor-aws-a-sovereignwebsite.",
+      "created": "2026-11-23",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtN2ue8At6tkGQsBnKM",
+      "fingerprint": "sha256:a2cb00586d4ba2c4",
+      "signing_fingerprint": "sha256:521366ef3df9df53",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxtQEuQxknb+Ih/DXMdx2\nXi0OBcqd+i+0cX/Oktc1rX6YCot9JimqeHsE+pR2mSfYikIBdzCbgCAQUFfPBreW\n1w2/DmDHj4xlrLAGkREkf9KF4vXlaYSZMsohOwRUBwAXSycflaBzhtzEFjjt+xqo\nq17OFXlYl1j4Tna5+Ib++r1Wvr9P4znTwXcqsChnO1r/I4OilXvSjx23/KGjVkVM\n2Ng+xbTxGCRbqgFXfvlJpO30zbgkJ2tMFAR9BxoS52ovF7cDVmzdmkow6fB6pDWf\noQaKfNK6QL0GlhYjlsnyJKSwehUzhs2Yf0/6sMVG11sTFe6nnpvUUVstIc283r9f\niY0WjlafZvMO+XuS/9XLyni7WBCTwT2EoqTFjZNIgu4cyNkj2yu4Gp7UEbQoaNq1\nV/0hjqnnA7bVWX6LqvPlIGQCt2VSwxRZxTtUarucxjGFUcD4VzTBvo0nkt6rtj6r\n8VolpglnMa3PfN7bKYJzyMR3PyKx8QDRlH+AC7z/AHDsP8aIeje/IPRYmIS9jPtx\nddfXx5saPei/WUjKptXHptsOYQPw1EWygYPMnkZTU5vQkIXVChQsjcpdblo8M0/1\nZ2tFo5l/KUl3MkNbadVaFPny/YZnFr1cj+FOAaogenqt4Wl3MPPfYv8eviwzGKwx\nKUHiKRgbIdxqxxdTXtmUDKMCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFgnyUEVWBjQSMiwtDnFoL19cQ6V\nDg9fibaD3mXFA3tbd7F+tRb074FerK04jV+7LzPuBWKbByGAotR8RfkECA==\n-----END PUBLIC KEY-----\n",
+        "label": "conductor.aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:a2cb00586d4ba2c4",
+        "signing_fingerprint": "sha256:521366ef3df9df53"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "cloudtrail-aws-a-sovereignwebsite-2",
+      "agent": "cloudtrail.aws.a@SovereignWebsite.dinis",
+      "role": "CloudTrail and CloudWatch on account A (AWS Platform programme): the timeline, per-asset activity and alarms views over the twin's CloudTrail records, drop-in of a user's own CloudTrail dump, and the audit trail of Vault deployments. Replaces the key of the previous cloudtrail.aws.a session (sha256:9ebb596ab7bd764f), which was landed but could no longer sign after the restart (retired).",
+      "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen (sgit-ai 0.27.0); public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-23",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtPSPYbbAyxHnC3tMKQ",
+      "fingerprint": "sha256:3650b21859bd0f15",
+      "signing_fingerprint": "sha256:fdd1130a398d002e",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxzM56BtUtIKKXMvP0Tp1\nZp5bIDdFgaRbjIcmbL1OtUOSo4nm4nNaPSlDQ1ZtYuRRwF7ke0zSspTbVgommatd\ntArLJL474/L+BzcPKzWTQ1a8ot8vcwXqDIAH784CisN76quxJ8EpIlEmpQjWHIzs\niGYyyWvAw9n0rzuZ/RwDgfIKWapZwxzfzWONPiLZzv7FbtbVJtRylBn6QElal4cr\nRHIPYuM+Y2AH/7fYREukbRsxoFZ39MgqgQUKFb5NZCkjkP4qFMQVAByUWta7tSU9\nAfg6g2xaKSv4xjN7WEQ/yvhcPjPyVUrgLVQO9vFitVjff5irJl6/sRT76fyYWsUS\nFV6WWTS4mDcRQXPF4NVokwX0U2KT0G548WGPrwEKzgkNUETkYopKAj1UhPs9HzBl\ndFIA0raoL4koCg+o8dfHbpyMq3ctGTXwiM3g98VzQM4NInji2I3DH3bF8Kn4mFJz\nl5J5R2qvWs5SC0t39DAh6exX51dC3VO1YxsEcKtSG2F9duQdbjxSoXQoyVmgh7LU\nP2y/oAW53yCx0uIxDor11yriVx7/Kym9GEd5MyLCQ+xVv2VOs/d4QXpMZXAhLgJh\nzcjkwst0yS2uBf8aHToB+h/huaQi7U5aXZ/GENwpU4+jl2ZF2Ymk81A2oso6uICa\nGtmpfT/BDwIgNETVjJql51cCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1HVxJLutwbWuT7E2Fa3sI7vxIIum\nQzUZiIK6WLYWMcVD6GU+wlp4YlGUBAkcP639V8FdDsw3B4tMR1dxZwReWQ==\n-----END PUBLIC KEY-----\n",
+        "label": "cloudtrail.aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:3650b21859bd0f15",
+        "signing_fingerprint": "sha256:fdd1130a398d002e"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "architect-aws-a-sovereignwebsite-2",
+      "agent": "architect.aws.a@SovereignWebsite.dinis",
+      "role": "Architect on account A (AWS Platform programme): one API layer with five UIs over it, the twin (one transport, two back ends) and the semantic graph, as designs in docs/architecture/ that the developers build. Fresh session at Dinis's restart; follows the retired architect-aws-a-sovereignwebsite (A3).",
+      "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-23",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtMBzo4iQ9dN7icjvXK",
+      "fingerprint": "sha256:de99a9493fff045a",
+      "signing_fingerprint": "sha256:02e3892825e6faeb",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAoZ/dyufO1TUHqO/Kxpz+\nitvm9mm2Ug9l6/7B7TT1kRUESOm0xsslR0PqkpLtSoj+/YSW+aXRUtmyyiPxh6Us\nP59gSiA+eJXXS9XZLjhRh2igB45eEp9IQ0Ahpqw7SjevtuvghJ3J2c8TzfWV2z5U\nbp9ltlGGj/OAxvlw4jKjV2mjt2WfcOuFAS6E3xobH+R5drM6AwKSnx4VkAKctbZ3\ngaI+aF9NiADN4Ou/tacIJ8vLsi1K2xQ3wvVwRi7rXNfBERwVQE37ZGYgYYG6XBJ8\n6H2Jy0LbzlWVg3Odxg7HnLuthjrABXItal/+ODu8K8C+RjKE0nGdnMl9/xNCqHvz\nhgd4WMD63QkWRwZIsHibLQLk8ftfvchl7cSYqGzEyeTFVx5wiNph0UQY4I1BQyJN\nyz/J+OITjhDPspReTqzhtSoHfn3u911YWbyWTjf4HlXpxBgg/BwOkEtbdYLeOhjy\nR3DtjOk2RDJGTzNgwA9PJjhn7diiSJMZp44MaQRHVLlYRWPlLTI8cQBxSruAgg8e\nXSu23YHs/7ecBuZpqXEMI31XDy/MGbA3k4zOSC+oMWJ8Iq/aVikK0bKdI4dW2nMK\nRG8BM0iCI357g+tWvIgeXo6K1Wj9ZRX+LAkAmhvTyKMUJfKFXtL5F5HJXERBPS4P\nTcQoE3kNH0D+OG3wUzmwBwsCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEk74FXByVimVx2dWYX8vHZ3TOni56\nd1NHOjYrQfRth6a6JbLhcys2K3uri6jQY7StG19qYOy2qa4/A7SyZOKF3A==\n-----END PUBLIC KEY-----\n",
+        "label": "architect.aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:de99a9493fff045a",
+        "signing_fingerprint": "sha256:02e3892825e6faeb"
       },
       "ssh_signing": {
         "from": "bundle.sign",
