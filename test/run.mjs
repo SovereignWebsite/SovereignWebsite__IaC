@@ -839,3 +839,43 @@ console.log('OK (agent homes and written aliases)');
   assert.ok(R.validate({ ...moved, from: undefined }, '2026-11-25__x-y').some((m) => /keep_address/.test(m)), 'only on a moved site');
 }
 console.log('OK (a moved site keeps its old address)');
+
+// A pinned repository (.github/ci/signers-pin.json) accepts only its agents' keys: no person route, no owner override,
+// no unpinning by the commit itself (security.aws.a, 30 Nov 2026, roles.aws.platform; Dinis: "yes on 1").
+{ const fs = await import('node:fs'); const { execFileSync: x } = await import('node:child_process'); const { tmpdir } = await import('node:os');
+  const S = await import('../seed/site-template/.github/ci/signers.mjs');
+  const d = fs.mkdtempSync(`${tmpdir()}/pin-`), r = `${d}/r`, git = (...a) => x('git', ['-C', r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', ...a], { encoding: 'utf8' }).trim();
+  const key = (n) => { x('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/${n}`]); return { agent: `${n}@X.y`, status: 'active', session: `https://claude.ai/code/session_${n}`, bundle: { sign: x('ssh-keygen', ['-e', '-m', 'PKCS8', '-f', `${d}/${n}.pub`], { encoding: 'utf8' }) } }; };
+  const A = key('a'), B = key('b'); x('git', ['init', '-q', r]);
+  const commit = (files, signer, msg, agent) => { for (const [f, v] of Object.entries(files)) { fs.mkdirSync(`${r}/${f.split('/').slice(0, -1).join('/') || '.'}`, { recursive: true }); v === null ? fs.rmSync(`${r}/${f}`) : fs.writeFileSync(`${r}/${f}`, v); } git('add', '-A');
+    git(...(signer ? ['-c', `user.signingkey=${d}/${signer}`] : ['-c', 'commit.gpgsign=false']), 'commit', '-q', ...(signer ? ['-S'] : []), '-m', msg, ...(agent ? ['-m', `Agent: ${agent}@X.y\nClaude-Session: https://claude.ai/code/session_${agent}`] : [])); return git('rev-parse', 'HEAD'); };
+  const base = commit({ f: '0', [S.PIN]: JSON.stringify({ agents: ['a@X.y'] }) }, null, 'pinned to a');
+  const run = (b, a, pv = async () => ({ verified: true, login: 'owner', type: 'User' })) => S.checkSigners({ cwd: r, before: b, after: a, keys: [A, B], personVerified: pv });
+  const byA = commit({ f: '1' }, 'a', 'by a', 'a');
+  assert.deepEqual((await run(base, byA)).refused, [], 'pinned: the pinned agent\'s key passes');
+  const byB = commit({ f: '2' }, 'b', 'by b, a published key but not pinned', 'b');
+  assert.equal((await run(byA, byB)).refused.length, 1, 'pinned: another published agent is refused'); git('reset', '-q', '--hard', byA);
+  const person = commit({ f: '3' }, null, 'an edit on GitHub as the owner');
+  assert.equal((await run(byA, person)).refused.length, 1, 'pinned: a person\'s verified commit is refused (agents share the owner\'s login)'); git('reset', '-q', '--hard', byA);
+  const bot = commit({ f: '4' }, null, 'Org apply seeds a file');
+  assert.deepEqual((await run(byA, bot, async () => ({ verified: true, login: S.FACTORY_BOT, type: 'Bot' }))).refused, [], 'pinned: the Factory\'s App still seeds'); git('reset', '-q', '--hard', byA);
+  const ov = commit({ f: '5' }, 'b', 'by b\n\nOwner override: "make it live", somewhere', 'b');
+  const rov = await run(byA, ov); assert.equal(rov.refused.length, 1, 'pinned: an owner override does not pass'); assert.equal(rov.overrides.length, 0); git('reset', '-q', '--hard', byA);
+  const unpin = commit({ [S.PIN]: null }, 'b', 'b removes the pin', 'b');
+  assert.equal((await run(byA, unpin)).refused.length, 1, 'pinned: a commit cannot unpin itself; the parent\'s pin applies'); git('reset', '-q', '--hard', byA);
+  const repin = commit({ [S.PIN]: JSON.stringify({ agents: ['b@X.y'] }) }, 'b', 'b pins itself', 'b');
+  assert.equal((await run(byA, repin)).refused.length, 1, 'pinned: a commit cannot re-pin to its own signer');
+  fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (a pinned repository accepts only its agents\' keys)');
+// signers_only plans the pin on create and when missing; a different pin already there is kept and reported.
+{ const R = await import('../build/requests.mjs'); const P = await import('../build/org-plan.mjs');
+  const r = { label: 'roles', group: 'platform', provider: 'aws', provider_label: 'AWS', title: 't', description: 'd', kind: 'owner', keeper: 'x.a@Y.z', design: 'd.a@Y.z', signers_only: ['aws.c@SovereignWebsite.dinis'] };
+  assert.deepEqual(R.validate(r, '2026-11-30__roles'), []); assert.ok(R.validate({ ...r, signers_only: [] }, '2026-11-30__roles').length);
+  const [site] = R.repos([r]); const org = { org: 'O', defaults: {}, repos: [site] };
+  assert.ok(P.plan(org, {}).actions.some((a) => a.action === 'repo.pin_signers'));
+  const l = { name: site.name, default_branch: 'dev', has_dev: true, has_pages: true, cname: site.cname, https_enforced: true, teams: {}, collaborators: {} };
+  assert.ok(P.plan(org, { [site.name]: { ...l, pin: null } }).actions.some((a) => a.action === 'repo.pin_signers'), 'missing: planned');
+  assert.ok(!P.plan(org, { [site.name]: { ...l, pin: ['aws.c@SovereignWebsite.dinis'] } }).actions.some((a) => a.action === 'repo.pin_signers'), 'there: not again');
+  const other = P.plan(org, { [site.name]: { ...l, pin: ['someone@X.y'] } }); assert.ok(!other.actions.some((a) => a.action === 'repo.pin_signers') && other.notes.some((n) => n.includes('kept as it is')), 'different: kept and reported'); }
+console.log('OK (signers_only plans the pin)');
+

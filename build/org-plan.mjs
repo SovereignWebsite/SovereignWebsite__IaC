@@ -36,6 +36,7 @@ export function plan(org, live) {
       if (r.seed) actions.push({ action: 'repo.seed', target: r.name });
       for (const [t, perm] of Object.entries(r.teams || {})) if (perm === 'push') actions.push({ action: 'team.grant_push', target: r.name, team: t });
       if (r.protect) actions.push({ action: 'repo.protect_branches', target: r.name });
+      if (r.signers_only) actions.push({ action: 'repo.pin_signers', target: r.name, agents: r.signers_only });
       for (const [u, perm] of Object.entries(r.collaborators || {})) actions.push({ action: 'repo.invite_collaborator', target: r.name, user: u, permission: perm });
       continue;
     }
@@ -66,6 +67,9 @@ export function plan(org, live) {
       actions.push({ action: 'repo.invite_collaborator', target: r.name, user: u, permission: perm });
     }
     if (r.protect && !l.protected) actions.push({ action: 'repo.protect_branches', target: r.name });
+    // A pin already there is never overwritten: a different list is reported for the owner to settle.
+    if (r.signers_only && l.has_dev && !l.pin) actions.push({ action: 'repo.pin_signers', target: r.name, agents: r.signers_only });
+    else if (r.signers_only && l.pin && l.pin.join(',') !== [...r.signers_only].sort().join(',')) notes.push(`${r.name}: .github/ci/signers-pin.json names ${l.pin.join(', ')}, the request ${r.signers_only.join(', ')}; kept as it is`);
     if (r.cname && l.cname === r.cname && !l.https_enforced) {
       const st = l.cert_state;
       if (st === 'approved' || st === 'issued') actions.push({ action: 'pages.enforce_https', target: r.name });
@@ -132,6 +136,8 @@ async function describe(org, x, spec) {
   const isProtected = names.has('main-locked') && names.has('dev-safe');
   const managed_shas = {};
   if (want.seed && dev.status === 200) for (const f of seedFiles(want.seed)) { const c = await gh('GET', `/repos/${org}/${x.name}/contents/${f}?ref=dev`); if (c.status === 404) seed_missing.push(f); else if (managedFor(want.seed).includes(f) && c.data?.sha) managed_shas[f] = c.data.sha; }
+  let pin = null;
+  if (want.signers_only && dev.status === 200) { const c = await gh('GET', `/repos/${org}/${x.name}/contents/.github/ci/signers-pin.json?ref=dev`); if (c.status === 200) { try { pin = (JSON.parse(Buffer.from(c.data.content, 'base64').toString('utf8')).agents || []).slice().sort(); } catch { pin = []; } } }
   const tm = await gh('GET', `/repos/${org}/${x.name}/teams`);
   const teams = Object.fromEntries((Array.isArray(tm.data) ? tm.data : []).map((t) => [t.slug, t.permission]));
   // Collaborators already there or invited, and named logins that do not exist on GitHub.
@@ -145,7 +151,7 @@ async function describe(org, x, spec) {
     const usr = await gh('GET', `/users/${u}`);
     if (usr.status === 404) unknown_users.push(ul);
   }
-  return { ...x, has_dev: dev.status === 200, cname, seed_missing, managed_shas, teams, https_enforced, cert_state, protected: isProtected, collaborators, unknown_users };
+  return { ...x, has_dev: dev.status === 200, cname, seed_missing, managed_shas, teams, https_enforced, cert_state, protected: isProtected, pin, collaborators, unknown_users };
 }
 
 export function markdown(p) {
