@@ -1,0 +1,13 @@
+{
+  "label": "roles",
+  "group": "platform",
+  "provider": "aws",
+  "provider_label": "AWS",
+  "repo_label": "Roles",
+  "title": "AWS Platform roles admin",
+  "description": "The AWS Platform site's roles-admin page on its own origin, so the everyday page's scripts cannot reach its window or storage. An unofficial site, not made or endorsed by Amazon Web Services.",
+  "kind": "owner",
+  "keeper": "aws.c@SovereignWebsite.dinis",
+  "design": "a.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in a.conductor.aws's session (account A, 30 Nov 2026 23:17 UTC): \"yes, give the admin page its own subdomain\", answering security.aws.a's recommendation that the roles-admin page get its own origin; relayed by cl-1.maestro."
+}

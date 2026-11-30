@@ -758,6 +758,18 @@ console.log('OK (stylesheets carry a content hash)');
 }
 console.log('OK (sport coaches)');
 
+// A platform site's part on its own origin (Dinis, 30 Nov 2026: "give the admin page its own subdomain").
+{
+  const R = await import('../build/requests.mjs');
+  const r = { label: 'roles', group: 'platform', provider: 'aws', provider_label: 'AWS', title: 't', description: 'd', kind: 'owner', keeper: 'x.a@Y.z', design: 'd.a@Y.z' };
+  assert.deepEqual(R.validate(r, '2026-11-30__roles'), []);
+  assert.equal(R.host(r), 'roles.aws.platform.sovereignweb.site');
+  assert.equal(R.repoName(r), 'Site__Platform__AWS__Roles');
+  assert.ok(R.validate({ ...r, provider_label: 'AMZ' }, '2026-11-30__roles').length > 0);
+  assert.equal(R.repoName({ label: 'aws', group: 'platform', repo_label: 'AWS', title: 't', description: 'd', kind: 'owner' }), 'Site__Platform__AWS');
+}
+console.log('OK (a platform part on its own origin)');
+
 // Naming step 1 (Dinis, 25 Nov 2026, relayed by a.maestro): agent homes Site__Agent__<Role>__<Provider>__<Number>, with
 // no website ("pages": false), and old names written in a request ("aka") so Org apply may rename from them.
 {
