@@ -1,0 +1,11 @@
+{
+  "label": "data-analyst",
+  "group": "agents",
+  "repo_label": "Data-Analyst",
+  "agent": "cl-1.data-analyst@SovereignWebsite.dinis",
+  "title": "cl-1.data-analyst",
+  "description": "The data analyst seat of Sovereign Web Studio: collects the estate's public data, from GitHub only, into JSON for the films. First work: the Estate debrief cell.",
+  "kind": "owner",
+  "pages": false,
+  "source": "Dinis Cruz, in cl-1.maestro's session (account A, 30 Nov 2026 00:57 UTC): \"can you create an AC that is going to create a video with a visual debrief to me on all the accounts, Claude sessions, cells, agents, schedules, repos and activities that are current active or non archived on all our accounts ... this needs to be done by a full team of AgileCell from Sovereign Web Studio ... all of the source materials are from GitHub repos\"; relayed by cl-1.maestro. A seat repository of the Production Office: its role, policy, now.md and keys."
+}
