@@ -23,6 +23,11 @@
 //     commit), never the shared "claude" login, a [bot] or any account GitHub does not call a User. It is listed as
 //     that person's commit, never as the agent's;
 //   - "Owner override: <quote>, <where>" in the message lets a commit through that would otherwise fail; it is listed.
+// A pinned repository (.github/ci/signers-pin.json, {"agents": [...]}, as at the commit's parent, so a commit cannot
+// pin or unpin itself) accepts only commits signed by the keys of the agents it names. A person's verified commit and
+// an owner override no longer pass; without an Agent: trailer only the Factory's App passes. On GitHub several agents
+// share one owner's login, so a signature is the only thing that tells them apart (security.aws.a, 30 Nov 2026, for
+// roles.aws.platform; Dinis, 30 Nov 2026 23:26 UTC in a.conductor.aws's session: "yes on 1", to isolate the admin repository).
 // Exit 1 on any refusal, so the deploy that follows does not run. Prints no secret. Needs git and ssh-keygen.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync, appendFileSync, mkdtempSync, rmSync, readFileSync } from 'node:fs';
@@ -38,6 +43,7 @@ export const PEOPLE = '.github/ci/people.json';
 // A named person: GitHub calls the account a User, and it is not Claude's shared signer or a bot.
 // The Factory's own App, which seeds and refreshes files in every site (Org apply); its commits carry no Agent: trailer.
 export const FACTORY_BOT = 'agenticcells-site-factory[bot]';
+export const PIN = '.github/ci/signers-pin.json';
 export const isPerson = (p) => !!p?.login && p.type === 'User' && p.login.toLowerCase() !== 'claude' && !/\[bot\]$/i.test(p.login);
 const keyFile = (agent) => `${SITE_KEYS}/${agent.split('@')[0]}.json`;
 const AGENT = /^[a-z0-9]+(?:[.-][a-z0-9]+)*@[a-z0-9.-]+$/i;
@@ -66,6 +72,8 @@ export async function checkSigners({ cwd = process.cwd(), before, after, keys, p
   for (const k of keys.filter(live)) { if (!factoryFps.has(k.agent)) factoryFps.set(k.agent, new Set()); factoryFps.get(k.agent).add(fp(k)); }
   // The people this repository names, as at a revision (lower case).
   const peopleAt = (rev) => { try { const d = JSON.parse(tryGit('show', `${rev}:${PEOPLE}`)); return new Set((d.people || []).filter((x) => typeof x === 'string').map((x) => x.toLowerCase())); } catch { return new Set(); } };
+  // The agents a pinned repository accepts, as at a revision; null when it is not pinned.
+  const pinAt = (rev) => { const t = tryGit('show', `${rev}:${PIN}`); if (t === null) return null; try { const d = JSON.parse(t); return new Set((Array.isArray(d.agents) ? d.agents : []).filter((a) => typeof a === 'string' && AGENT.test(a))); } catch { return new Set(); } };
   const notClaimed = (list) => list.filter((k) => !factoryFps.has(k.agent) || factoryFps.get(k.agent).has(fp(k)));
   let n = 0;
   // An allowed-signers file and the sessions published with each key, for one list of keys.
@@ -99,9 +107,11 @@ export async function checkSigners({ cwd = process.cwd(), before, after, keys, p
       const sessions = lines(git('log', '-1', '--format=%(trailers:key=Claude-Session,valueonly)', c));
       const override = (body.match(/^Owner override:\s*(.+)$/m) || [])[1];
       let why = null;
+      const pin = pinAt(`${c}^`);
+      const pinned = (list) => (pin ? list.filter((k) => pin.has(k.agent)) : list);
       if (agents.length) {
         const own = agents.length === 1 ? selfPublished(c, agents[0]) : null;
-        const { file: allowed, sessionOf } = signersFor(own ? notClaimed([own]) : [...keys, ...notClaimed(keysAt(`${c}^`))]);
+        const { file: allowed, sessionOf } = signersFor(pinned(own ? notClaimed([own]) : [...keys, ...notClaimed(keysAt(`${c}^`))]));
         const v = spawnSync('git', ['-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', '-c', `gpg.ssh.allowedSignersFile=${allowed}`, 'verify-commit', c], { cwd, encoding: 'utf8' });
         const principal = (`${v.stdout}\n${v.stderr}`.match(/Good "git" signature for (\S+)/) || [])[1];
         if (v.status !== 0) {
@@ -109,9 +119,9 @@ export async function checkSigners({ cwd = process.cwd(), before, after, keys, p
           // working under the owner's account, e.g. "Agent: Claude Code"), it is that person's commit: listed, not refused.
           // Only for names with no published key: a name with a live key still needs that key (emily.b, 24 Nov 2026).
           const published = new Set([...keys, ...keysAt(`${c}^`)].filter(live).map((k) => k.agent));
-          const p = agents.some((a) => published.has(a)) ? null : await personVerified(c);
+          const p = pin || agents.some((a) => published.has(a)) ? null : await personVerified(c);
           if (p?.verified && isPerson(p) && peopleAt(`${c}^`).has(p.login.toLowerCase())) { people.push(`${short} by ${p.login}, a person's commit GitHub verified (its Agent: ${agents.join(', ')} has no published key): ${subject}`); continue; }
-          why = `Agent: ${agents.join(', ')}, but not signed by a key published in the Factory's team/keys.json or this repository's ${SITE_KEYS}/, nor (for a name with no published key) a commit GitHub verified for a person named in ${PEOPLE}`;
+          why = pin ? `Agent: ${agents.join(', ')}, but this repository is pinned (${PIN}) to ${[...pin].join(', ') || 'no agent'}, and no key of theirs signed it` : `Agent: ${agents.join(', ')}, but not signed by a key published in the Factory's team/keys.json or this repository's ${SITE_KEYS}/, nor (for a name with no published key) a commit GitHub verified for a person named in ${PEOPLE}`;
         }
         else if (agents.length !== 1 || agents[0] !== principal) why = `signed by ${principal}, Agent: ${agents.join(', ')}`;
         else if (sessions.length !== 1 || !(sessionOf.get(principal) || new Set()).has(sessions[0])) why = `Claude-Session: missing or not the session published with ${principal}'s key`;
@@ -120,10 +130,11 @@ export async function checkSigners({ cwd = process.cwd(), before, after, keys, p
         const p = await personVerified(c);
         // GitHub verifies Claude's built-in signer as the shared login "claude": leaving out the Agent: trailer must not
         // make such a commit a person's (kate-curtis-evans.b, 24 Nov 2026). Only a GitHub User or the Factory's App counts.
-        if (p?.verified && (isPerson(p) || (p.login === FACTORY_BOT && p.type === 'Bot'))) { people.push(`${short} by ${p.login}: ${subject}`); continue; }
+        if (p?.verified && ((isPerson(p) && !pin) || (p.login === FACTORY_BOT && p.type === 'Bot'))) { people.push(`${short} by ${p.login}: ${subject}`); continue; }
+        if (pin && p?.verified) { refused.push(`${short} ${subject}: no Agent: trailer, and this repository is pinned (${PIN}): only its agents' keys or the Factory's App`); continue; }
         why = p?.verified ? `no Agent: trailer, and GitHub verifies it as ${p.login || 'an unknown account'}, which is not a person or the Factory's App` : 'no Agent: trailer and not a commit GitHub verified';
       }
-      if (override) overrides.push(`${short} (${why}); Owner override: ${override}`);
+      if (override && !pin) overrides.push(`${short} (${why}); Owner override: ${override}`);
       else refused.push(`${short} ${subject}: ${why}`);
     }
     return { checked: commits.length, ok, people, overrides, refused };

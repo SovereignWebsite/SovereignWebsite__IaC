@@ -587,7 +587,12 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.deepEqual(M.staleFiles('seed/site-template', { [f]: cur }), { stale: [], kept: [] }, 'the current version is left alone');
   assert.deepEqual(M.staleFiles('seed/site-template', { [f]: 'a'.repeat(40) }), { stale: [], kept: [f] }, 'a keeper\'s own change is kept and reported');
   const one = org.repos.find((r) => r.seed) || null;
-  if (one) { const pl2 = plan({ ...org, repos: [one] }, { [one.name]: { ...org.defaults, ...one, default_branch: 'dev', has_dev: true, has_pages: !!one.pages, cname: one.cname ?? null, https_enforced: true, teams: one.teams || {}, protected: true, seed_missing: [], managed_shas: { [f]: old } } });
+  if (one) { const liveOne = { [one.name]: { ...org.defaults, ...one, default_branch: 'dev', has_dev: true, has_pages: !!one.pages, cname: one.cname ?? null, https_enforced: true, teams: one.teams || {}, protected: true, seed_missing: [], managed_shas: { [f]: old } } };
+    assert.ok(!(org.refresh_managed || []).length, 'org/repos.json lists no site for refresh until the survey (gate off by default)');
+    const pl0 = plan({ ...org, repos: [one], refresh_managed: undefined }, liveOne);
+    assert.ok(!pl0.actions.some((a) => a.action === 'repo.refresh_managed'), 'a site not listed in refresh_managed is not refreshed');
+    assert.ok(pl0.notes.some((n) => n.includes('refresh_managed')), 'and the waiting refresh is reported');
+    const pl2 = plan({ ...org, repos: [one], refresh_managed: [one.name] }, liveOne);
     assert.ok(pl2.actions.some((a) => a.action === 'repo.refresh_managed' && a.files.includes(f) && a.from[f] === old), 'Org apply plans the refresh with the version it saw');
     assert.deepEqual(checkActions(p, pl2), [], 'the refresh is an allowed Org apply action'); } }
 await import('./decisions.test.mjs');
@@ -753,6 +758,18 @@ console.log('OK (stylesheets carry a content hash)');
 }
 console.log('OK (sport coaches)');
 
+// A platform site's part on its own origin (Dinis, 30 Nov 2026: "give the admin page its own subdomain").
+{
+  const R = await import('../build/requests.mjs');
+  const r = { label: 'roles', group: 'platform', provider: 'aws', provider_label: 'AWS', title: 't', description: 'd', kind: 'owner', keeper: 'x.a@Y.z', design: 'd.a@Y.z' };
+  assert.deepEqual(R.validate(r, '2026-11-30__roles'), []);
+  assert.equal(R.host(r), 'roles.aws.platform.sovereignweb.site');
+  assert.equal(R.repoName(r), 'Site__Platform__AWS__Roles');
+  assert.ok(R.validate({ ...r, provider_label: 'AMZ' }, '2026-11-30__roles').length > 0);
+  assert.equal(R.repoName({ label: 'aws', group: 'platform', repo_label: 'AWS', title: 't', description: 'd', kind: 'owner' }), 'Site__Platform__AWS');
+}
+console.log('OK (a platform part on its own origin)');
+
 // Naming step 1 (Dinis, 25 Nov 2026, relayed by a.maestro): agent homes Site__Agent__<Role>__<Provider>__<Number>, with
 // no website ("pages": false), and old names written in a request ("aka") so Org apply may rename from them.
 {
@@ -769,6 +786,12 @@ console.log('OK (sport coaches)');
     if (r.home || r.aka || r.pages === false) continue; // changed on purpose by a later naming step
     assert.deepEqual({ repo: R.repoName(r), host: R.host(r), aka: now.aka || [], cname: now.cname || null, dns: dns.has(R.host(r)) }, was, `${folder} keeps its names`);
   }
+  // A cell: AgileCell__<Topic>__<Name> at <name>.<topic>.cells.sovereignweb.site, seeded from the cell template (Dinis, 29 Nov 2026).
+  { const c = { label: 'aws-debrief-01', group: 'cells', provider: 'video', repo_label: 'AWS-Debrief-01', title: 't', description: 'd', kind: 'owner', keeper: 'a.b@SovereignWebsite.dinis', design: 'design.c@SovereignWebsite.dinis' };
+    assert.deepEqual(R.validate(c, '2026-11-29__aws-debrief-01'), []);
+    assert.equal(R.repoName(c), 'AgileCell__Video__AWS-Debrief-01'); assert.equal(R.host(c), 'aws-debrief-01.video.cells.sovereignweb.site');
+    const [x] = R.repos([{ ...c, folder: '2026-11-29__aws-debrief-01' }]); assert.equal(x.seed, 'seed/cell-template'); assert.deepEqual(x.aka || [], [], 'a cell claims no old names');
+    assert.ok(R.validate({ ...c, provider: undefined }, '2026-11-29__aws-debrief-01').some((e) => e.includes('topic')), 'a cell names its topic'); }
   // An agent home.
   const home = { label: 'router-claude-8', group: 'agents', agent: 'cl-8.router@dinis', title: 't', description: 'd', kind: 'owner', home: { role: 'router', provider: 'claude', number: 8 }, pages: false };
   assert.deepEqual(R.validate(home, '2026-11-26__router-claude-8'), []);
@@ -829,3 +852,43 @@ console.log('OK (plan only)');
   assert.ok(R.validate({ ...moved, from: undefined }, '2026-11-25__x-y').some((m) => /keep_address/.test(m)), 'only on a moved site');
 }
 console.log('OK (a moved site keeps its old address)');
+
+// A pinned repository (.github/ci/signers-pin.json) accepts only its agents' keys: no person route, no owner override,
+// no unpinning by the commit itself (security.aws.a, 30 Nov 2026, roles.aws.platform; Dinis: "yes on 1").
+{ const fs = await import('node:fs'); const { execFileSync: x } = await import('node:child_process'); const { tmpdir } = await import('node:os');
+  const S = await import('../seed/site-template/.github/ci/signers.mjs');
+  const d = fs.mkdtempSync(`${tmpdir()}/pin-`), r = `${d}/r`, git = (...a) => x('git', ['-C', r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', ...a], { encoding: 'utf8' }).trim();
+  const key = (n) => { x('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/${n}`]); return { agent: `${n}@X.y`, status: 'active', session: `https://claude.ai/code/session_${n}`, bundle: { sign: x('ssh-keygen', ['-e', '-m', 'PKCS8', '-f', `${d}/${n}.pub`], { encoding: 'utf8' }) } }; };
+  const A = key('a'), B = key('b'); x('git', ['init', '-q', r]);
+  const commit = (files, signer, msg, agent) => { for (const [f, v] of Object.entries(files)) { fs.mkdirSync(`${r}/${f.split('/').slice(0, -1).join('/') || '.'}`, { recursive: true }); v === null ? fs.rmSync(`${r}/${f}`) : fs.writeFileSync(`${r}/${f}`, v); } git('add', '-A');
+    git(...(signer ? ['-c', `user.signingkey=${d}/${signer}`] : ['-c', 'commit.gpgsign=false']), 'commit', '-q', ...(signer ? ['-S'] : []), '-m', msg, ...(agent ? ['-m', `Agent: ${agent}@X.y\nClaude-Session: https://claude.ai/code/session_${agent}`] : [])); return git('rev-parse', 'HEAD'); };
+  const base = commit({ f: '0', [S.PIN]: JSON.stringify({ agents: ['a@X.y'] }) }, null, 'pinned to a');
+  const run = (b, a, pv = async () => ({ verified: true, login: 'owner', type: 'User' })) => S.checkSigners({ cwd: r, before: b, after: a, keys: [A, B], personVerified: pv });
+  const byA = commit({ f: '1' }, 'a', 'by a', 'a');
+  assert.deepEqual((await run(base, byA)).refused, [], 'pinned: the pinned agent\'s key passes');
+  const byB = commit({ f: '2' }, 'b', 'by b, a published key but not pinned', 'b');
+  assert.equal((await run(byA, byB)).refused.length, 1, 'pinned: another published agent is refused'); git('reset', '-q', '--hard', byA);
+  const person = commit({ f: '3' }, null, 'an edit on GitHub as the owner');
+  assert.equal((await run(byA, person)).refused.length, 1, 'pinned: a person\'s verified commit is refused (agents share the owner\'s login)'); git('reset', '-q', '--hard', byA);
+  const bot = commit({ f: '4' }, null, 'Org apply seeds a file');
+  assert.deepEqual((await run(byA, bot, async () => ({ verified: true, login: S.FACTORY_BOT, type: 'Bot' }))).refused, [], 'pinned: the Factory\'s App still seeds'); git('reset', '-q', '--hard', byA);
+  const ov = commit({ f: '5' }, 'b', 'by b\n\nOwner override: "make it live", somewhere', 'b');
+  const rov = await run(byA, ov); assert.equal(rov.refused.length, 1, 'pinned: an owner override does not pass'); assert.equal(rov.overrides.length, 0); git('reset', '-q', '--hard', byA);
+  const unpin = commit({ [S.PIN]: null }, 'b', 'b removes the pin', 'b');
+  assert.equal((await run(byA, unpin)).refused.length, 1, 'pinned: a commit cannot unpin itself; the parent\'s pin applies'); git('reset', '-q', '--hard', byA);
+  const repin = commit({ [S.PIN]: JSON.stringify({ agents: ['b@X.y'] }) }, 'b', 'b pins itself', 'b');
+  assert.equal((await run(byA, repin)).refused.length, 1, 'pinned: a commit cannot re-pin to its own signer');
+  fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (a pinned repository accepts only its agents\' keys)');
+// signers_only plans the pin on create and when missing; a different pin already there is kept and reported.
+{ const R = await import('../build/requests.mjs'); const P = await import('../build/org-plan.mjs');
+  const r = { label: 'roles', group: 'platform', provider: 'aws', provider_label: 'AWS', title: 't', description: 'd', kind: 'owner', keeper: 'x.a@Y.z', design: 'd.a@Y.z', signers_only: ['aws.c@SovereignWebsite.dinis'] };
+  assert.deepEqual(R.validate(r, '2026-11-30__roles'), []); assert.ok(R.validate({ ...r, signers_only: [] }, '2026-11-30__roles').length);
+  const [site] = R.repos([r]); const org = { org: 'O', defaults: {}, repos: [site] };
+  assert.ok(P.plan(org, {}).actions.some((a) => a.action === 'repo.pin_signers'));
+  const l = { name: site.name, default_branch: 'dev', has_dev: true, has_pages: true, cname: site.cname, https_enforced: true, teams: {}, collaborators: {} };
+  assert.ok(P.plan(org, { [site.name]: { ...l, pin: null } }).actions.some((a) => a.action === 'repo.pin_signers'), 'missing: planned');
+  assert.ok(!P.plan(org, { [site.name]: { ...l, pin: ['aws.c@SovereignWebsite.dinis'] } }).actions.some((a) => a.action === 'repo.pin_signers'), 'there: not again');
+  const other = P.plan(org, { [site.name]: { ...l, pin: ['someone@X.y'] } }); assert.ok(!other.actions.some((a) => a.action === 'repo.pin_signers') && other.notes.some((n) => n.includes('kept as it is')), 'different: kept and reported'); }
+console.log('OK (signers_only plans the pin)');
+

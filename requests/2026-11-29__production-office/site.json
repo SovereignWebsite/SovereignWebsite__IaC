@@ -1,0 +1,13 @@
+{
+  "label": "production-office",
+  "group": "cells",
+  "provider": "studio",
+  "repo_label": "Production-Office",
+  "title": "Production Office",
+  "description": "The standing cell that runs Sovereign Web Studio: the org chart, the slate, decisions, the weekly note for Dinis and the office chronicle.",
+  "kind": "owner",
+  "keeper": "cl-1.head-of-production@SovereignWebsite.dinis",
+  "design": "cl-1.art-director@SovereignWebsite.dinis",
+  "maintainer": "conductor.c@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in cl-1.maestro's session (account A, 29 Nov 2026 23:22 UTC): \"Can you start it all here (as twins for the ones that exist and new ones for the ones that need to be created) Create one session and repo per agent, and the AC repo too (if needed) on this account. Let's use this opportunity to also create the missing agent repos and make them all really good\"; relayed by cl-1.maestro. Plan: Site__Agent__Studio site/productions/plans/2026-11-29-production-office.md (c.productions, from Dinis's words in its session the same day: \"this is the production office. The cell is studio__production office. The URL is production-office.studio cells ... you create those new roles\")."
+}

@@ -11,7 +11,7 @@ export const LABEL = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
 export const FROM_OWNERS = ['AgentiCCells'];
 // Groups of sites under their own subdomain: <label>.<group>.sovereignweb.site. The official list (requests/README.md),
 // agreed by Dinis on 20 Nov 2026 ~12:02 UTC: "I agree with, can you put that on our official guidance"; more will be added.
-export const GROUPS = ['artist', 'cv', 'company', 'organisation', 'invest', 'agents', 'designer', 'tool', 'founder', 'startups', 'demo', 'provider', 'talent', 'author', 'platform', 'frameworks', 'presentations', 'manager', 'services', 'sport', 'business'];
+export const GROUPS = ['artist', 'cv', 'company', 'organisation', 'invest', 'agents', 'designer', 'tool', 'founder', 'startups', 'demo', 'provider', 'talent', 'author', 'platform', 'frameworks', 'presentations', 'manager', 'services', 'sport', 'business', 'template', 'history', 'cells'];
 // Kept only while a live site still uses it, until that site moves.
 export const LEGACY_GROUPS = ['artists'];
 export const NO_GROUP = {
@@ -42,7 +42,12 @@ export const zoneOf = (h) => DOMAINS.find((d) => h.endsWith(`.${d}`)) || null;
 // session: "title.dinis.author.sws"), so one author can hold several books.
 // A sport's coach or club names the sport: <name>.<sport>.sport (Dinis, 25 Nov 2026 02:14 UTC, in sites.a's session:
 // "what about sport, paddle, Oscar as a category ... you can have other sports").
-export const PROVIDER_GROUPS = ['tool', 'organisation', 'author', 'sport'];
+// A cell's provider is its topic (video, ...): <name>.<topic>.cells.sovereignweb.site, AgileCell__<Topic>__<Name>.
+// A platform site's part on its own origin names its platform: <part>.<platform>.platform (Dinis, 30 Nov 2026 23:17 UTC,
+// in a.conductor.aws's session: "yes, give the admin page its own subdomain"), Site__Platform__AWS__Roles.
+export const PROVIDER_GROUPS = ['tool', 'organisation', 'author', 'sport', 'template', 'cells', 'platform'];
+// A template's provider is the area it is a template for, which is a group name (Dinis, 25 Nov 2026:
+// "Site__Template__Business__Moving-Van ... we could have templates for other types of areas and types of sites").
 export const host = (r) => `${r.label}.${r.provider ? `${r.provider}.` : ''}${r.group ? `${r.group}.` : ''}${domain(r)}`;
 
 export function validate(req, folder = '') {
@@ -60,7 +65,10 @@ export function validate(req, folder = '') {
   if (req.group !== undefined && !GROUPS.includes(req.group) && !LEGACY_GROUPS.includes(req.group)) e.push(`${folder}: group must be one of ${GROUPS.join(', ')}`);
   // repo_label: the label's own capitals in the repository name, same letters (Dinis, 22 Nov 2026: "should be Site__Platform__AWS").
   if (req.repo_label !== undefined && (typeof req.repo_label !== 'string' || !/^[A-Za-z0-9-]+$/.test(req.repo_label) || req.repo_label.toLowerCase() !== req.label)) e.push(`${folder}: repo_label must be the label's own letters, only the capitals changed`);
-  if (req.provider !== undefined && (!PROVIDER_GROUPS.includes(req.group) || typeof req.provider !== 'string' || !/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(req.provider) || RESERVED.has(req.provider))) e.push(`${folder}: provider is the third party's name in lower case (letters, digits, hyphens), for a tool site, the parent of an organisation's chapter, the author of an author's work, or the sport of a coach or club`);
+  if (req.signers_only !== undefined && (!Array.isArray(req.signers_only) || !req.signers_only.length || req.signers_only.some((a) => typeof a !== 'string' || !/^[a-z0-9.-]+@[A-Za-z0-9.-]+$/.test(a)))) e.push(`${folder}: signers_only is a list of one or more agent names (<role>@<Project>.<owner>)`);
+  if (req.provider_label !== undefined && (typeof req.provider !== 'string' || typeof req.provider_label !== 'string' || !/^[A-Za-z0-9-]+$/.test(req.provider_label) || req.provider_label.toLowerCase() !== req.provider)) e.push(`${folder}: provider_label must be the provider's own letters, only the capitals changed`);
+  if (req.group === 'cells' && typeof req.provider !== 'string') e.push(`${folder}: a cell names its topic as provider (for example "video")`);
+  if (req.provider !== undefined && (!PROVIDER_GROUPS.includes(req.group) || typeof req.provider !== 'string' || !/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(req.provider) || (RESERVED.has(req.provider) && !(req.group === 'template' && GROUPS.includes(req.provider))))) e.push(`${folder}: provider is the third party's name in lower case (letters, digits, hyphens), for a tool site, the parent of an organisation's chapter, the author of an author's work, or the sport of a coach or club`);
   if (req.domain !== undefined && !DOMAINS.includes(req.domain)) e.push(`${folder}: domain must be one of ${DOMAINS.join(', ')}`);
   // design.b's brief for the site's first build (block 2026-11-24__block-03): optional when the request lands, so the
   // repository is never held up; the keeper's first real build waits for it, and Org status lists requests without one.
@@ -157,16 +165,20 @@ export function load(dir = 'requests') {
 // Repository names are indexed by type, capitalised (Dinis, 20 Nov 2026 ~12:28 UTC: "the repo should be
 // Site__Organisation__Algarve-Evolution, Site__Artist__Emily-Cruz (note the capitalisation on the names)").
 // A site without a group is Site__<Name>. The old name, Site__<label>, is kept as aka so Org apply renames it.
-export const GROUP_NAMES = { artist: 'Artist', cv: 'CV', company: 'Company', organisation: 'Organisation', invest: 'Invest', agents: 'Agent', designer: 'Designer', tool: 'Tool', founder: 'Founder', startups: 'Startups', demo: 'Demo', provider: 'Provider', talent: 'Talent', author: 'Author', platform: 'Platform', frameworks: 'Frameworks', artists: 'Artist' , presentations: 'Presentations', manager: 'Manager', services: 'Services', sport: 'Sport', business: 'Business' };
+export const GROUP_NAMES = { artist: 'Artist', cv: 'CV', company: 'Company', organisation: 'Organisation', invest: 'Invest', agents: 'Agent', designer: 'Designer', tool: 'Tool', founder: 'Founder', startups: 'Startups', demo: 'Demo', provider: 'Provider', talent: 'Talent', author: 'Author', platform: 'Platform', frameworks: 'Frameworks', artists: 'Artist' , presentations: 'Presentations', manager: 'Manager', services: 'Services', sport: 'Sport', business: 'Business', template: 'Template', history: 'History', cells: 'Cell' };
 export const cap = (label) => label.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('-');
-const suffix = (r) => `${r.group ? `${GROUP_NAMES[r.group]}__` : ''}${r.provider ? `${cap(r.provider)}__` : ''}${r.repo_label || cap(r.label)}`;
+// provider_label: the provider's own capitals in the repository name, same letters (AWS, not Aws).
+const suffix = (r) => `${r.group ? `${GROUP_NAMES[r.group]}__` : ''}${r.provider ? `${r.provider_label || cap(r.provider)}__` : ''}${r.repo_label || cap(r.label)}`;
 // Per-account agent homes (Dinis, 25 Nov 2026, relayed by a.maestro: one repository per role per account,
 // Site__Agent__<Role>__<Provider>__<Number>, each segment one meaning, preferably no custom domain). The provider is a
 // platform from this list, written with its own capitals; its account code (cl-N, gpt-N, ...) starts the agent ids.
 export const HOME_PROVIDERS = { claude: { name: 'Claude', code: 'cl' }, chatgpt: { name: 'ChatGPT', code: 'gpt' }, mistral: { name: 'Mistral', code: 'mi' }, gemini: { name: 'Gemini', code: 'gem' } };
 const homeName = (h) => `Site__Agent__${h.role_label || cap(h.role)}__${HOME_PROVIDERS[h.provider].name}__${h.number}`;
 export const homeLabel = (h) => `${h.role}-${h.provider}-${h.number}`;
-export const repoName = (r) => (r.home ? homeName(r.home) : `Site__${suffix(r)}`);
+// A cell is one repository and website per agile cell, named AgileCell__<Topic>__<Name> (Dinis, 29 Nov 2026 ~13:40 UTC in
+// c.maestro's session: "named AgileCell, capital A capital C, underscore underscore, the topic, underscore underscore, the
+// name of the cell"; ~15:25 UTC: "<name>.<topic>.cells.sovereignweb.site is great").
+export const repoName = (r) => (r.home ? homeName(r.home) : r.group === 'cells' ? `AgileCell__${cap(r.provider)}__${r.repo_label || cap(r.label)}` : `Site__${suffix(r)}`);
 // A site with "pages": false has no website: no Pages, no custom domain, no DNS record. Its address names the repository.
 export const hasPages = (r) => r.pages !== false;
 export const where = (r) => (hasPages(r) ? host(r) : `github.com/SovereignWebsite/${repoName(r)}`);
@@ -208,15 +220,20 @@ function sites(requests) {
   return live(requests).map((r) => ({
     name: repoName(r),
     // Agent homes are singular, Site__Agent__<Name> (Dinis, 22 Nov 2026 ~17:05 UTC: "It's not agents, it's agent"); the plural is kept as aka so Org apply renames.
-    ...aka(repoName(r), ...(isShared(r.label) || r.home ? [] : [`Site__${r.label}`, `Site__${cap(r.label)}`]), ...(r.group === 'agents' && !r.home ? [`Site__Agents__${r.repo_label || cap(r.label)}`] : []), ...(r.aka || [])),
+    ...aka(repoName(r), ...(isShared(r.label) || r.home || r.group === 'cells' ? [] : [`Site__${r.label}`, `Site__${cap(r.label)}`]), ...(r.group === 'agents' && !r.home ? [`Site__Agents__${r.repo_label || cap(r.label)}`] : []), ...(r.aka || [])),
     description: `${where(r)}: ${r.description}`.slice(0, 350),
     // A moved site may keep its old address for a while ("keep_address": true): Pages stays on from.address while the new
     // address's DNS record is added ahead of time, and the domain switches when the request drops the flag (a
     // certificate slot free under Let's Encrypt's weekly limit; Mondweep's site, 25 Nov 2026).
     ...(hasPages(r) ? { homepage: `https://${r.keep_address ? r.from.address : host(r)}`, pages: true, cname: r.keep_address ? r.from.address : host(r) } : { pages: false }),
-    ...(r.from ? { transfer_from: `${r.from.owner}/${r.from.repo}` } : { seed: !hasPages(r) ? 'seed/home-template' : r.agent ? 'seed/agent-template' : ACCESS[r.access || 'public'] }),
+    ...(r.from ? { transfer_from: `${r.from.owner}/${r.from.repo}` } : { seed: !hasPages(r) ? 'seed/home-template' : r.group === 'cells' ? 'seed/cell-template' : r.agent ? 'seed/agent-template' : ACCESS[r.access || 'public'] }),
     ...(r.collaborators ? { collaborators: r.collaborators } : {}),
-    vars: { label: r.label, repo: repoName(r), host: where(r), title: r.title, description: r.description, kind: r.kind, ...(r.agent ? { agent: r.agent } : {}) },
+    // "signers_only": the agents whose keys alone may sign what this site deploys. Org apply writes
+    // .github/ci/signers-pin.json (only if missing) and limits Pages to deploy from dev. On GitHub several agents share
+    // one owner's login, so a signature is what tells them apart (security.aws.a, 30 Nov 2026, roles.aws.platform;
+    // Dinis, 30 Nov 2026 23:26 UTC in a.conductor.aws's session: "yes on 1", to isolate the admin repository).
+    ...(r.signers_only ? { signers_only: r.signers_only } : {}),
+    vars: { label: r.label, repo: repoName(r), host: where(r), title: r.title, description: r.description, kind: r.kind, ...(r.agent ? { agent: r.agent } : {}), ...(r.group === 'cells' ? { provider: r.provider, keeper: r.keeper || '' } : {}) },
   }));
 }
 

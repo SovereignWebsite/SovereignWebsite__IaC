@@ -1,0 +1,13 @@
+{
+  "label": "sgit-ios",
+  "group": "cells",
+  "provider": "app",
+  "repo_label": "SGit-iOS",
+  "title": "SGit iOS",
+  "description": "The cell that builds the SGit iOS app: its board, backlog, specs, decisions and pages. The app's code stays in VoiceDebrief/VoiceDebrief__App__iOS (Apps/SGit).",
+  "kind": "owner",
+  "keeper": "cl-1.ios.sgit@SovereignWebsite.dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "maintainer": "cl-1.maestro@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in cl-1.maestro's session (account A, 30 Nov 2026 18:06 UTC): \"Yes can you setup a cell that is going to work in the sgit iOS app (which I would also like to have oauth access to GitHub and AWS)\"; relayed by cl-1.maestro."
+}

@@ -203,7 +203,7 @@
       "role": "Design guidelines, briefs, reviews and sign-off for every site; keeps Site__Agents__Design (design.agents.sovereignweb.site). No paths in this repository. A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 20 November 2026 with sgit, at Dinis's word there; public bundle sent to the conductor. Only the public half is here.",
       "created": "2026-11-20",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_01Kw9UwCvZbGkWo3D9DEpRMv",
       "fingerprint": "sha256:97ea8c356fbf1697",
       "signing_fingerprint": "sha256:ad8a7bf35603a085",
@@ -214,7 +214,9 @@
         "label": "design.b@SovereignWebsite.dinis",
         "fingerprint": "sha256:97ea8c356fbf1697",
         "signing_fingerprint": "sha256:ad8a7bf35603a085"
-      }
+      },
+      "retired": "2026-11-25",
+      "retired_note": "Superseded on 25 November 2026: design.b handed over to a fresh session (https://claude.ai/code/session_01Kw9UwDmfLmMC1vktxw9rF1) at Dinis's word in b.maestro's session. The new key (sha256:8572d949faed1016, signing sha256:be5f90a7a8e96565) is published by the agent in its own repository, Site__Agent__Design site/keys/design.b.json (f804f93), under the own-keys principle. Retired by conductor.b under the keys rule; offboarding case 1."
     },
     {
       "id": "sarah-cruz-b-sovereignwebsite",
@@ -317,7 +319,7 @@
       "role": "Traffic for every site: the shared page piece, the aggregates per site and across all sites. No paths in this repository. A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 20 November 2026 with sgit; public bundle sent to the conductor. Only the public half is here.",
       "created": "2026-11-20",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_01Kw9UwDcJXSxNCBzPpxxXw8",
       "fingerprint": "sha256:ddfbf8335c123e5e",
       "signing_fingerprint": "sha256:0a773143f2975585",
@@ -328,7 +330,9 @@
         "label": "observability.b@SovereignWebsite.dinis",
         "fingerprint": "sha256:ddfbf8335c123e5e",
         "signing_fingerprint": "sha256:0a773143f2975585"
-      }
+      },
+      "retired": "2026-11-25",
+      "retired_note": "Superseded at 22:25 UTC on 25 November 2026: observability.b handed over to a fresh session (https://claude.ai/code/session_01Kw9UwCWpbdQcxFY1GgbC2J) at Dinis's word in b.maestro's session. The new key (sha256:dd793b83d902ea84, signing sha256:2e6140c55b5ce7ab) is published by the agent in its own repository, Site__Agent__Observability site/keys/observability.b.json (95ede5f), under the own-keys principle. Retired by conductor.b under the keys rule; offboarding case 1."
     },
     {
       "id": "feedback-b-sovereignwebsite",
@@ -878,7 +882,9 @@
       "role": "Conductor of the SovereignWebsite sessions on account C, the twin of conductor.b (account B) and conductor.d (account D); takes only work no .b or .d agent holds, each piece claimed in board/conductor.c/claims.md first. A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 22 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-22",
-      "status": "active",
+      "status": "retired",
+      "retired": "2026-11-28",
+      "retired_note": "Handed over to a fresh session at Dinis's word in conductor.c's session (28 Nov 2026 ~02:42 UTC: \"So you need to refresh yourself\"); old signatures stay valid. Retired by conductor.c itself with this key; the successor publishes its own entry.",
       "session": "https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
       "fingerprint": "sha256:3dc033c53b9c979d",
       "signing_fingerprint": "sha256:066b77ff10e8c18f",
@@ -1154,7 +1160,7 @@
       "role": "Suno agent on account B, twin of suno.c: music made with Suno's official API for the team's Instagram posts, only with Dinis's word and a spend cap he sets",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_01Kw9UwBWVj7sxLdmr1ZKwh4",
       "fingerprint": "sha256:e53baca9785b02e6",
       "signing_fingerprint": "sha256:d69db1d15770f4c6",
@@ -1169,7 +1175,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-26",
+      "retired_note": "Retired by suno.b itself at the session hand-over (Dinis, 25-26 Nov in suno.b's session: \"apply the recycle logic and then create a new one ... go ahead, start the new session\"). The new session (https://claude.ai/code/session_01Kw9UwAwZ5JHkJXJQh9Ym17) publishes its own key in its repositories."
     },
     {
       "id": "design-c-sovereignwebsite",
@@ -1265,7 +1273,7 @@
       "role": "Decisions agent on account B: records Dinis Cruz's approvals from its own session as signed decision records that agents push on. A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here. To be linked by Dinis Cruz's pki.sgit.ai record (method \"operates\").",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_01Kw9UwEVSYcMDgNqrPVfCtZ",
       "fingerprint": "sha256:a23b2dd69959b6e0",
       "signing_fingerprint": "sha256:eefbe996d9c67a7c",
@@ -1276,7 +1284,9 @@
         "label": "decisions.b@SovereignWebsite.dinis",
         "fingerprint": "sha256:a23b2dd69959b6e0",
         "signing_fingerprint": "sha256:eefbe996d9c67a7c"
-      }
+      },
+      "retired": "2026-11-28",
+      "retired_note": "Session refreshed at Dinis's word (28 Nov 2026 01:38:35 UTC, event d75893cd in this session); successor https://claude.ai/code/session_01Kw9UwB7DVJassrw3N6eMmm, key in Site__Agent__Decisions 6aedc9a. Retired by conductor.b at 01:41 UTC."
     },
     {
       "id": "pybot-d-sovereignwebsite",
@@ -1307,7 +1317,7 @@
       "role": "Architect on account A (AWS Platform programme): one API layer with five UIs over it, the twin (one transport, two back ends) and the semantic graph, as designs in docs/architecture/ that the developers build. Takes over from architect.aws.c.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtPuQzTBRoKGD45TYFV",
       "fingerprint": "sha256:8699204a5b3a9875",
       "signing_fingerprint": "sha256:2311c1b95a70ba15",
@@ -1322,7 +1332,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as architect-aws-a-sovereignwebsite-2."
     },
     {
       "id": "cloudformation-aws-a-sovereignwebsite",
@@ -1353,7 +1365,7 @@
       "role": "CloudTrail and CloudWatch on account A (AWS Platform programme): the timeline, per-asset activity and alarms views over the twin's CloudTrail records, and drop-in of a user's own CloudTrail dump. Takes over from cloudtrail.aws.c, whose key was never published.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtLsVZvQ5dyyKz8ndG2",
       "fingerprint": "sha256:9ebb596ab7bd764f",
       "signing_fingerprint": "sha256:a3949ea817a57566",
@@ -1368,7 +1380,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as cloudtrail-aws-a-sovereignwebsite-2."
     },
     {
       "id": "conductor-aws-a-sovereignwebsite",
@@ -1376,7 +1390,7 @@
       "role": "Conductor of the AWS Platform programme on account A: runs the team schedule and log, routes each agent's asks (paths to aws.c, keys to factory.c, Dinis's decisions to pm). Takes over from conductor.aws.c (wave 2).",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtPiszBTMHKVD4AuDwn",
       "fingerprint": "sha256:0b6383e56398ab9e",
       "signing_fingerprint": "sha256:85fa5ecd69349cb4",
@@ -1391,7 +1405,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as conductor-aws-a-sovereignwebsite-2."
     },
     {
       "id": "data-aws-a-sovereignwebsite",
@@ -1445,7 +1461,7 @@
       "role": "Developer 2 on account A (AWS Platform programme): the API layer in site/api/ (S3Api's contract and tests) to architect.aws.c's designs, on the twin. Takes over from dev.2.aws.c.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtN79NSkFnwbV7UzFuc",
       "fingerprint": "sha256:a56d8c1b2f8c2c17",
       "signing_fingerprint": "sha256:94ed2eea80dc6550",
@@ -1460,7 +1476,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as dev-2-aws-a-sovereignwebsite-2."
     },
     {
       "id": "ontology-aws-a-sovereignwebsite",
@@ -1468,7 +1486,7 @@
       "role": "Ontologist on account A (AWS Platform programme): the resource graph and taxonomy of every AWS asset, generated from the twin (pipeline P2). Takes over from ontology.aws.c.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtPTqbaais5DzZ2eaws",
       "fingerprint": "sha256:bf28264417a75af7",
       "signing_fingerprint": "sha256:0509fc6d09fb9b50",
@@ -1483,7 +1501,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-23",
+      "retired_note": "Replaced at restart; key held by a replaced session. Retired by conductor.d@SovereignWebsite.dinis for A3 (a.maestro via d.maestro); old signatures stay valid, no new ones. The fresh session publishes its own key as ontology-aws-a-sovereignwebsite-2."
     },
     {
       "id": "pm-aws-a-sovereignwebsite",
@@ -1652,7 +1672,7 @@
       "role": "Conductor of the Sovereign Agentic Website team on account B. A session key: it ends with its session. Takes over from https://claude.ai/code/session_01Kw9UwDCS5Px4dXRJUGP9Qu at Dinis's word, 23 November 2026 22:45 UTC.",
       "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-23",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_01Kw9UwFkKH5CkDmV8nhSfUD",
       "fingerprint": "sha256:9d6d90bac22a9b9b",
       "signing_fingerprint": "sha256:686a7e4373b70bcc",
@@ -1667,7 +1687,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-11-26",
+      "retired_note": "Retired by its own key at the hand-over to the fresh conductor session https://claude.ai/code/session_01Kw9UwBrWEfUnBbb4gCS9cg (Dinis, 01:41 UTC 26 Nov: \"start a fresh conductor session\"), whose key is sha256:a93d9189892a3310, signing sha256:4b98c871b8760850. This session's signing key exists only in its own container, which ends when the session is archived. Offboarding case 1."
     },
     {
       "id": "a-factory-sovereignwebsite",
@@ -1686,6 +1708,263 @@
         "label": "a-factory-sovereignwebsite",
         "fingerprint": "sha256:ed9a9e7c1fdd6fca",
         "signing_fingerprint": "sha256:514761d90cfb937a"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "conductor-b-3-sovereignwebsite",
+      "agent": "conductor.b@SovereignWebsite.dinis",
+      "role": "Conductor of the Sovereign Agentic Website team on account B. A session key: it ends with its session. Takes over from https://claude.ai/code/session_01Kw9UwFkKH5CkDmV8nhSfUD at Dinis's word, 26 November 2026 01:41 UTC.",
+      "how": "Made by the agent in its own session on 26 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-26",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwBrWEfUnBbb4gCS9cg",
+      "fingerprint": "sha256:a93d9189892a3310",
+      "signing_fingerprint": "sha256:4b98c871b8760850",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwtKEbPQSWw91VgqvI/gd\nK+lXfdx+Lgovk21BhJNmyhLtRlu8afo2tGjQFtwYW4kUD/O0kJg2GN5guZisL6gL\ncKYqw5XxzAcUL0srVH6Zstnab/TiYi+BpTJkXTpRTuPRZWhgG2lmizx8eE1Ca/GO\n6Fwp0sPHBzsWJJjU+MVNpoUb2tWRhWosoW+2EvDRWcox0Schnbizo1kdikOH4OOy\nhiOSY/n77Bch9aEBZgtctehYVrWHGvIqeCpshyqj+K8PGr45T7Im5ebYF6rRlU71\nOmiTPaL6NNTE1Rr0DXVbAg5PzBeEDhnjesMTqfMbswTLvJtNltaWr3l8DhDEezF2\n4b6Zk8k7IQDRfrW55GWe1HiT72CI+4QDp7ApteAr+V0LuJbx+rBIUPV0QAJ0XGT4\n4pFv+UN+maGUGI1nEp9sBaR9+BbxlX/oyZKoem9rPXvw14mspdYraZHL+U1uEdnz\nWb5CSK5esh8+Pb7mpolDhATj9QLesU8VuPrXeDLaBipNniIEkKbpIV9L/GLHjQY4\nt7xsQIAqFF3hClC28f8tZj+U185EkV/6levoa+KEHQcWUaQkpDqmf1iXrJjvtUiQ\ncaWFS+jhSGm32XG7XSNNJxE9yXM4UaKszMG+Ck9OwnuuBPmUZPH2Bo3ODdcqs8v2\nXlg/AzImAfeClcUhNWcI/WkCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEKmG/IAgvD8P3UtuZA2yioDHSP3Gp\nIUrBzk5bhLcQCtErUN6mqmtS29lfkPQHzUtveHm4ixjPCYW/L1aODbz7ow==\n-----END PUBLIC KEY-----\n",
+        "label": "conductor-b-3",
+        "fingerprint": "sha256:a93d9189892a3310",
+        "signing_fingerprint": "sha256:4b98c871b8760850"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "elevenlabs-b-sovereignwebsite",
+      "agent": "elevenlabs.b@SovereignWebsite.dinis",
+      "role": "ElevenLabs agent of the Sovereign Website team on account B: narration, voiceovers, sound effects, short beds and voice agents with the ElevenLabs connector, for studio.b, b.social and instagram.b. Reports to conductor.b.",
+      "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+      "created": "2026-11-27",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwDWq7YZCSQSZLPdKNK",
+      "fingerprint": "sha256:420b6fac7a46251f",
+      "signing_fingerprint": "sha256:703b2433facc40a8",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA4QLwG6kswfcX7VoWkqSy\nRrLroy7tZI/tHgOMZYw3hQJrqhVCfQiief9rW3xZsYOXim9hXGQRNOH1x0nThS8f\ndnOS9LhUofEAEPlve9k8RRKaxDB2Rs+nyNMRlyBTVYGv/hjk08DII3OiKbHezbqU\nMmLvHgGkHcVC8nat1eaoo8y0A2tsCQ/+QQnKLu+dP1hRqGVklUboRDfcAkRlfxf7\nMUvGDfTJWrKFsMKKR1WUJWY6BycrGz7XN7k9i8mHJOZb9zWCBXjCRgVlhznJxCZp\np0FwukhRVtQGLnmZrliF7HcWu4qWkvr/BpiaxS+VrSasF505J0tCQB4GcSOsS8IT\nyo2l4WwomZIqel8Hs9GYoN/rDHeL1SKpb5rPbopJUNo0Y5Uzls5IwwuTzaaZ/1qF\nSK3Z5P7m8AG+7mSUuUZW88entvYYpYMu3RwWmpEoj/+HpBpEGl9b+VDtR9gotZZ2\nEhHf5Ivv+dbV1mxw3q3jp02lFZSet4dALNdl5rCKpCYB3j/RXuR6rNTNLw/KqzM+\nK9qEz7Cbm4dU3l4RlG3SsszwY/MvjRWEE7ayxoZy5VtOkM3rdSxFO0bHKYqJyO4Q\nB8Ap74zZD1vSz2gjgYO7E4m9FjFjxKo9gBheO3FvmMrIhdSXfeNh9V2K8c7SuFa/\n3Y4iF/vN36hvwIDZMLpJAP0CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvMq8F6NgvZw0ouAewav84NM87Hqp\nRlZ9ZF3/X1F0wBD3MgPzRKxYfB3MSQuOYGlarfXgJnc/oOlMzxiTcClx/g==\n-----END PUBLIC KEY-----\n",
+        "label": "elevenlabs-b-sovereignwebsite",
+        "fingerprint": "sha256:420b6fac7a46251f",
+        "signing_fingerprint": "sha256:703b2433facc40a8"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "soundcloud-b-sovereignwebsite",
+      "agent": "soundcloud.b@SovereignWebsite.dinis",
+      "role": "SoundCloud agent of the Sovereign Website team on account B: builds and keeps Site__Platform__SoundCloud and publishes the team's audio on SoundCloud. Reports to conductor.b.",
+      "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+      "created": "2026-11-27",
+      "status": "retired",
+      "session": "https://claude.ai/code/session_01Kw9UwDS6rGx2t1yosVMnGR",
+      "fingerprint": "sha256:de1c4b204089d769",
+      "signing_fingerprint": "sha256:c6baf146531eb2df",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAypC0BWGR4d+dNCTGN/C5\n9Phzd+Kw4za7Ug7E/tExSLHtOJeTtAmi4AjUfvjGwBTc6wzjr7vKBzKKSJ7cuMrg\n24hUTRveBgEwj0hOxxbq5LTGIX9eyPpQvJd1skWNyguJJvfCUjFSWemCVgHlcAd7\nSbk1r9cL826D84UZTkKPfUNgiHe0kl+f89yEi1lpc5bPQ+ajfUiVxWG9hcFOZiiZ\nBBc292MIZeBtwWnU+8HNlMdkGZqcLrSvhXWpjyugOUk4NKPlSL3bP9le95LQx+vG\nOCRHsYmXKKLSGWwdtZ5T4EoMra2c5y2nYP719glvqLt2JAmbOJU+hpzpyYSNpRbp\nlma4BOFAHrONMQVontH+8ojy71lajJ+jKp6aFojg2Yt/6PMfZg3VP/qjI1P16VGp\nDI3wMOaAVgrSIhvz57GHGqdT/auSywqm5XhgnaFfm6CzH7c/Q5x9sBLAPNhK8IvZ\nehHD5Xd4E1CugPRLnuSiM+dEp6U/eQiNkEcvAGDG/xPzQKrxgS8vSM1y6BjUDaBS\n/ePPxQ8d3ny00dtnvvIWVf/+e3e9b2JwhRXknemnC/VD3vkXAbVx4fmSqDWMDLj3\npKkkZModW8lQBXHNNTxRtIXKjpp/dah8ITSBmPcWsto6yXevsyC8+nipYqh0nCRo\n7XRHlIsf0y6OORPWf//mAeUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1dJ1KfnLTpHdZVD2BuDSwmnorhRp\nKo6wVnb9WmVQQjajSMhL8iO4H00qHgrLnz5Hp/0qLLmE7QJjlOanqTbG8A==\n-----END PUBLIC KEY-----\n",
+        "label": "soundcloud-b-sovereignwebsite",
+        "fingerprint": "sha256:de1c4b204089d769",
+        "signing_fingerprint": "sha256:c6baf146531eb2df"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      },
+      "retired": "2026-11-27",
+      "retired_note": "Retired by its own key at the hand-over to the second soundcloud.b session https://claude.ai/code/session_01Kw9UwBLzDWpcN6zj1PHH2Q (Dinis, about 17:30 UTC 27 Nov: \"start a new session and those values are going to be in the env vars\"), whose key is sha256:aec592a6a28064e7, signing sha256:9b1bee1cd83f8780. This session's signing key exists only in its own container, which ends when the session is archived. Offboarding case 1."
+    },
+    {
+      "id": "soundcloud-b-2-sovereignwebsite",
+      "agent": "soundcloud.b@SovereignWebsite.dinis",
+      "role": "SoundCloud agent of the Sovereign Website team on account B: builds and keeps Site__Platform__SoundCloud and publishes the team's audio on SoundCloud. Reports to conductor.b.",
+      "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+      "created": "2026-11-27",
+      "status": "retired",
+      "session": "https://claude.ai/code/session_01Kw9UwBLzDWpcN6zj1PHH2Q",
+      "fingerprint": "sha256:aec592a6a28064e7",
+      "signing_fingerprint": "sha256:9b1bee1cd83f8780",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAszp8H09O3H1mQrd4Ogrz\nLvKLlw0yJMVAFkQ43CmJ6zz1bLVU1LYQNzhmCcECBr4W8rjYBXOKkinomzMWXO58\noc+OnwnlfyEksg82Twx/5xpL4ZODUIWtP58klPfVWl7+JxTWWpZWVcXtD/zUbkCs\nuLu08cyjiaV6LYpjUG1fT3qtSBNDz0Z3j+fJPwMHtSFR7XvNC7f0jZoJvAqFNc3B\nCYUsg7TmHMO/UJhJnYeJsB9lQGwoOr7L5nNFHzFA6A7dkySsLDOegkxe0zAErH0/\nucEaNyAWL/t690sAJI3CZz59pJ+favu9h3Ktu2Tw4nUvk4pLX+jJGd+qw5/OBWza\n+61KawFQmD5KXiho54vUWgIkHl2nr9Bv0e71u47KHsJ0Kdrr5fg2T90lbqEZgkIa\nsZEZ0J0ptLK1LORLTnL/nXGp7Aevc/YnicHybzHAfRDoTNhBSHWvjx4FePp4pkxU\nWIeOD+in84zU0STWGxtR483dCzZe/nQ37/ihOTJ5BJqXOW5327fiAy3YJa6/gWWu\n0W5WJplPC7gKQI3/+y/YRmSAcoVOlbQRH6t2puDMFzbZ3HD+exmntZxjZ1OUHlyd\ng62NQf2fGtM37+mI7Z7Ox9GrWpje11UD5cJRBGfB5FWWek3nogVJRS8JIlVafz0h\nbd7okljQ5gEgkAL6HtbD5XECAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2NTdCijC3l5brWJvQD0974r9OPuG\nooZeHeLAZtFbNv7o4KyBKh1s+J+gyTlLoDRaEwc9lZGf+auXKJzeIOrHEA==\n-----END PUBLIC KEY-----\n",
+        "label": "soundcloud-b-sovereignwebsite",
+        "fingerprint": "sha256:aec592a6a28064e7",
+        "signing_fingerprint": "sha256:9b1bee1cd83f8780"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      },
+      "retired": "2026-11-27",
+      "retired_note": "Session started with the wrong repository (IaC); archived at Dinis's word, 27 Nov 2026 17:48 UTC in conductor.b's session; a fresh session takes over. Retired by conductor.b."
+    },
+    {
+      "id": "conductor-c-3-sovereignwebsite",
+      "agent": "conductor.c@SovereignWebsite.dinis",
+      "role": "Conductor of the SovereignWebsite sessions on account C, the twin of conductor.b and conductor.d. Third session (successor at the 29 Nov refresh). A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 29 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-29",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
+      "fingerprint": "sha256:09ea1d865c14b6f5",
+      "signing_fingerprint": "sha256:51cd8d2ae7e2b060",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwGSNKTuEr1bnl+iCMnBL\n//uxEHZHwcQdp5FxUM2Yauxbgk9xbcwN77Hw/zVJSs0QAARevHIQJkC56+WcHYzz\ngaBqparzEfTW/owDQpecnGV84ydeyICVYp6mujnKRyqJpWc7OQGFrkkq9D7uNOoO\n6by+ntRb+Dv2I8TBdn8BsCwbFPbf2h8DRn8vSZ+r0xoArV4yC7bK63dHPSuwFO6O\nJAYfselqKRoMoOHbLffyX/RW5XJU7LZ914EGVS5KbAavK+oGuVJv4KvfEa/G80Wp\nqqr8eIdtmtIlg1NymvoQu7HtffKbP8WbSvUViZy9aLloZyy8of74svv1PF31I+rX\nHZXywWXeL9a2uwAmPNkBh/yVhWA0yS9PlN7xiNTKykI3Ge2oc2JdH1O9U5wnGqH9\nEJhKWy/2EdQ3W6eXDKfj0WXYPkvzXSHH2E+Zo+SH4/OlPcCb8oXP6UKbe2pMhMtl\nSRvNfGMwo/VPy0BTseak3mr5kQin4nKnUWIExD0bDDUX3Q9zNvdFCItIFIGrNY2i\nQ2dLtiaufFmOKuXaBwLf+O+b9NDcyLpTgTN87tJ680x8S9ZiKwyclOmv57i81R1A\nhenNGMW9wAEU8OhaNfJmocKeg4TVSbqRUAHgnnhYoIw6t4rd4JURl8vGVifSa3xh\no/Snd/8bshWNi7VWrCosd38CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEiswKpIlMeeVS7xgEoBBOEzBvLdSD\nLVHCg5K2r8l1YpnHduUFAR2/x6yByUblphUqPlX69PO50AFh+LodmqBgAg==\n-----END PUBLIC KEY-----\n",
+        "label": "conductor-c-sovereignwebsite",
+        "fingerprint": "sha256:09ea1d865c14b6f5",
+        "signing_fingerprint": "sha256:51cd8d2ae7e2b060"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "aws-aws-a-sovereignwebsite",
+      "agent": "aws.a@SovereignWebsite.dinis",
+      "role": "Keeper of the AWS Platform Sovereign Website (aws.platform.sovereignweb.site) on account A, taking over from aws.c, whose session on account C can no longer be found: the site's code, the /iam/ pages, the role wallet for the v3.1 roles, the roles-admin page (roles.aws.platform.sovereignweb.site) and the console guide for the v3.1 apply. Started by conductor.aws.a at Dinis Cruz's word, 30 Nov 2026. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 30 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-30",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtNWMtXwKUz3zoVdaDU",
+      "fingerprint": "sha256:8796f765700c3b88",
+      "signing_fingerprint": "sha256:2208f0a2856ec795",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAo7/0F0zs4yxdM0AJ1ilM\nCOqSrTS6cwINZMlHvLyWPza7BC0ygVe6PRgJJP9zPe2QuEI143dLjalASXPBPN3r\nCR112BlJoPuol4g00uuOyJRGyjiUuFzvBXltRPjNS8nlRUam+NciT83PsM1Id2z5\nv/6EMGXoNynZQwInTqW4McD4sXIm1bAaDYblRwqLzMowRu8ncCfu96LA3NRTJAgQ\np2M2AzGmJFnwOia8GULDl2tm9hRIvTknKGL8InA2w1Ud/VyFSMmb0dSJsm8P/tRb\noxxO+xpL9A2BFdCAw+MyHbziXcerNR4VoM0dv7bJav93yoIisiJ7jxpHD3tYQcyv\n4VwqcygLEKF7B1QXozP2yjaszJSRrG9YVXZIm7aur85CYhFYnARlpez1wVrZoSy/\n3PWawlCAEmdDStqyuneH4Kwo/ZflEYLqsPS58tMkQQZZwFtFsxpa5tiN3RnKPyow\nSNhIIrF2YL2psPTWsVrjjmYE4f1B3nzdAVU0KWWw6EPi236IADt7WWjiJqHAzboF\nRxvseArnnFZqsoxAr+BPXnRbSE5c6OwuhijDu4aytG+9F9e4dp3IJ93r7MW/eRTt\n/yWjAT20hELsIpEOAF8CMChtooi7eRx6av5Bpnyd4y38okqJSaJ+wtQpf/Qughpt\nUxIB5Xwp+zvkmvBh1CKAWxECAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMZB5izzv9haVO7kQt3iJ9t/dFnw5\nblupAnzQbU1FB+Y0VVr/rg5S/IHSgPJ0pOGrebOJeSqft3LE91tqger7jg==\n-----END PUBLIC KEY-----\n",
+        "label": "aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:8796f765700c3b88",
+        "signing_fingerprint": "sha256:2208f0a2856ec795"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "iam-aws-a-sovereignwebsite",
+      "agent": "iam.aws.a@SovereignWebsite.dinis",
+      "role": "IAM on account A (AWS Platform programme, Site__Platform__AWS docs/iam/): the platform's roles, permission boundaries and least-privilege proposals, written for Dinis to apply. Restarted by maestro.a at Dinis Cruz's word (23 Nov 2026, about 23:00 UTC); the previous session's key was never published here. Conductor conductor.aws.a. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-23",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtNPmVvCFyGifHJeMv5",
+      "fingerprint": "sha256:9c828dc09276e039",
+      "signing_fingerprint": "sha256:cf44e76deda12e0e",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAsV5Pk6gAUqX3rW1zCEFf\nPqPYRmAAuPtSgUZ6kv9adSTODdirs2VE7Gb/i4VI+bgkZneN6pIPMhiuVvP044aI\n4ua5hPrQr/3m1CS7bhWLRiOun9RAM8Y4DcHQhdu86C4vIYi3/N/4bWuws47MyOXV\nLrqlMm4j/4U8zqCfUOcctzoVUTGI6jyeTZ63JucFYVlmOmh3kMdK+OyzWyD9FNAT\n5+wRuWkE2RJqkwtCM9VR9xRneKQEa0eYs8KfNdZSe9Rqgomfa0WI3jcbvkmcicKk\nVe89V+o0aQsjXBya8jInlrGpRiRaBS3ROvOzTYh71M8Yzaap0Ld2Vr5xezZH+Gea\nZf9eicmmSnGe6EPVzirIM8kbIAMBzg6ux9/1eZLRgxD6i1I7Mjca4HGSanFIR53j\ngeNVJHn3v+u5JIyip7cjeqbrACUoQEZKakeKzunKu9rTTVylcfH64mjtqbzla+t9\nprPCMcScDD6L4JnsHgIev0D55ypGqLOYUcQnqVGkwdmxJ+Xd52bgylYjztSFuyiS\naagvVCl8hcHzX+hcxgcJtuNXsq2GjWZ/AgOe3D+APJfdeFV9lC+bnsNrwMTBfJg6\njRN4eKq61r3XL3FzK+wTS+o6iY3FqPUh7Mh6wf5ULJn45NeI5D0nrxx31GG71i+N\noDS5ayfoWpXMJMw2REumXpUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDOi5ImYv7fKl0I9Wg0fcorlo12Ql\niEaSdaZ2u9gtfnsdRpJoyyKyebWIeTphsXvY6vMbfOE74dceDlN3NY4oaw==\n-----END PUBLIC KEY-----\n",
+        "label": "iam.aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:9c828dc09276e039",
+        "signing_fingerprint": "sha256:cf44e76deda12e0e"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "ux-aws-a-sovereignwebsite",
+      "agent": "ux.aws.a@SovereignWebsite.dinis",
+      "role": "Design and UX of the AWS Platform programme on account A (Site__Platform__AWS docs/design/): the five console designs over one API layer, the S3 browser's next level and the Try the twin pattern, judged by a first-time user. Takes over from ux.aws.c; started by maestro.a at Dinis Cruz's word. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here. Replaces the key of the earlier ux.aws.a session (sha256:d749fa051c41924c), which was never landed.",
+      "created": "2026-11-23",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtPrRuTC5Gpgcnd3neb",
+      "fingerprint": "sha256:b6dca6f336d7308c",
+      "signing_fingerprint": "sha256:d993442964cc6266",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAvZSGjZx1YrK2lFufN8RV\nsIcIx/+wNZAwHI6iOgCsU4ree+QreS0akf9PugbR+chSAHqMEdwEBH51v35N5Ll7\nyagUb4KCO60YHuSjD6LL7z2w+l0B/JSZwQ9xu3reRQ6So7kDvM/rbsSweNKm7M9V\nyrvuexrAX8kG80VolOk9Xjc233Zhk12Z0cnkUwCfUgI6J22HyrPUjhhdErKoQZMt\nmJ3J+1ytxMQknwSgQ7OflkUfGFr6lOux0+HMMeowKf7rdqMSANMndxpz7lBnUnV8\ne6Lnb1IHoRQUjjSCuQlndr9eguwu2hv3sawYXxsg442ATy6ldonfXG6jcdteoSfD\nyPTwI40D2vvvLBll5oYXLQqY4i7/NZoXthSVJTRNKB5ZoDlctIvHvScoo5TrV3SH\nvawi+XHpgxIxlKX2I7OvaoudNKx6An+ZqhsML41QEhnHZcgtpxyrjbc8onZID/KU\npZE+AMrRajZuc938aYuS5Uofy8+JHNtj3OByxLCDs0v6mvPlTAH7ffDymjyzbOIx\n5VEmbYcxhxaqOsKG7d7lEmWVmDav+hrMdtBPbOwBnw2a4pPRW7bXCAghF2EXJ1Gx\nXQl/AoBS40sEabhcV/OxHydmOMcVucrfTUv+9iDRomgPIq9BUoAzf7rfqQ+Tkr7q\n6J+e7A585EGwpQ5ltoZRmPcCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAERX2nmlrww3Z4YJ2mlQjSsRy75b1n\nU+UyveH5+u2ES9hnCwX5T3icg1T2mDWOLI/Out5FonIySTMvthX7ItYd1g==\n-----END PUBLIC KEY-----\n",
+        "label": "ux.aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:b6dca6f336d7308c",
+        "signing_fingerprint": "sha256:d993442964cc6266"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "conductor-aws-a-sovereignwebsite-2",
+      "agent": "conductor.aws.a@SovereignWebsite.dinis",
+      "role": "Conductor of the AWS Platform programme on account A: runs the team schedule and log, routes each agent's asks (paths to aws.c, keys to factory.c, Dinis's decisions to pm). Takes over from conductor.aws.c (wave 2).",
+      "how": "Made by the agent in its own session (the fresh conductor.aws.a, restarted at Dinis's word) on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here. Follows the retire of conductor-aws-a-sovereignwebsite.",
+      "created": "2026-11-23",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtN2ue8At6tkGQsBnKM",
+      "fingerprint": "sha256:a2cb00586d4ba2c4",
+      "signing_fingerprint": "sha256:521366ef3df9df53",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxtQEuQxknb+Ih/DXMdx2\nXi0OBcqd+i+0cX/Oktc1rX6YCot9JimqeHsE+pR2mSfYikIBdzCbgCAQUFfPBreW\n1w2/DmDHj4xlrLAGkREkf9KF4vXlaYSZMsohOwRUBwAXSycflaBzhtzEFjjt+xqo\nq17OFXlYl1j4Tna5+Ib++r1Wvr9P4znTwXcqsChnO1r/I4OilXvSjx23/KGjVkVM\n2Ng+xbTxGCRbqgFXfvlJpO30zbgkJ2tMFAR9BxoS52ovF7cDVmzdmkow6fB6pDWf\noQaKfNK6QL0GlhYjlsnyJKSwehUzhs2Yf0/6sMVG11sTFe6nnpvUUVstIc283r9f\niY0WjlafZvMO+XuS/9XLyni7WBCTwT2EoqTFjZNIgu4cyNkj2yu4Gp7UEbQoaNq1\nV/0hjqnnA7bVWX6LqvPlIGQCt2VSwxRZxTtUarucxjGFUcD4VzTBvo0nkt6rtj6r\n8VolpglnMa3PfN7bKYJzyMR3PyKx8QDRlH+AC7z/AHDsP8aIeje/IPRYmIS9jPtx\nddfXx5saPei/WUjKptXHptsOYQPw1EWygYPMnkZTU5vQkIXVChQsjcpdblo8M0/1\nZ2tFo5l/KUl3MkNbadVaFPny/YZnFr1cj+FOAaogenqt4Wl3MPPfYv8eviwzGKwx\nKUHiKRgbIdxqxxdTXtmUDKMCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEoFgnyUEVWBjQSMiwtDnFoL19cQ6V\nDg9fibaD3mXFA3tbd7F+tRb074FerK04jV+7LzPuBWKbByGAotR8RfkECA==\n-----END PUBLIC KEY-----\n",
+        "label": "conductor.aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:a2cb00586d4ba2c4",
+        "signing_fingerprint": "sha256:521366ef3df9df53"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "cloudtrail-aws-a-sovereignwebsite-2",
+      "agent": "cloudtrail.aws.a@SovereignWebsite.dinis",
+      "role": "CloudTrail and CloudWatch on account A (AWS Platform programme): the timeline, per-asset activity and alarms views over the twin's CloudTrail records, drop-in of a user's own CloudTrail dump, and the audit trail of Vault deployments. Replaces the key of the previous cloudtrail.aws.a session (sha256:9ebb596ab7bd764f), which was landed but could no longer sign after the restart (retired).",
+      "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen (sgit-ai 0.27.0); public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-23",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtPSPYbbAyxHnC3tMKQ",
+      "fingerprint": "sha256:3650b21859bd0f15",
+      "signing_fingerprint": "sha256:fdd1130a398d002e",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxzM56BtUtIKKXMvP0Tp1\nZp5bIDdFgaRbjIcmbL1OtUOSo4nm4nNaPSlDQ1ZtYuRRwF7ke0zSspTbVgommatd\ntArLJL474/L+BzcPKzWTQ1a8ot8vcwXqDIAH784CisN76quxJ8EpIlEmpQjWHIzs\niGYyyWvAw9n0rzuZ/RwDgfIKWapZwxzfzWONPiLZzv7FbtbVJtRylBn6QElal4cr\nRHIPYuM+Y2AH/7fYREukbRsxoFZ39MgqgQUKFb5NZCkjkP4qFMQVAByUWta7tSU9\nAfg6g2xaKSv4xjN7WEQ/yvhcPjPyVUrgLVQO9vFitVjff5irJl6/sRT76fyYWsUS\nFV6WWTS4mDcRQXPF4NVokwX0U2KT0G548WGPrwEKzgkNUETkYopKAj1UhPs9HzBl\ndFIA0raoL4koCg+o8dfHbpyMq3ctGTXwiM3g98VzQM4NInji2I3DH3bF8Kn4mFJz\nl5J5R2qvWs5SC0t39DAh6exX51dC3VO1YxsEcKtSG2F9duQdbjxSoXQoyVmgh7LU\nP2y/oAW53yCx0uIxDor11yriVx7/Kym9GEd5MyLCQ+xVv2VOs/d4QXpMZXAhLgJh\nzcjkwst0yS2uBf8aHToB+h/huaQi7U5aXZ/GENwpU4+jl2ZF2Ymk81A2oso6uICa\nGtmpfT/BDwIgNETVjJql51cCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1HVxJLutwbWuT7E2Fa3sI7vxIIum\nQzUZiIK6WLYWMcVD6GU+wlp4YlGUBAkcP639V8FdDsw3B4tMR1dxZwReWQ==\n-----END PUBLIC KEY-----\n",
+        "label": "cloudtrail.aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:3650b21859bd0f15",
+        "signing_fingerprint": "sha256:fdd1130a398d002e"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
+      "id": "architect-aws-a-sovereignwebsite-2",
+      "agent": "architect.aws.a@SovereignWebsite.dinis",
+      "role": "Architect on account A (AWS Platform programme): one API layer with five UIs over it, the twin (one transport, two back ends) and the semantic graph, as designs in docs/architecture/ that the developers build. Fresh session at Dinis's restart; follows the retired architect-aws-a-sovereignwebsite (A3).",
+      "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-23",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtMBzo4iQ9dN7icjvXK",
+      "fingerprint": "sha256:de99a9493fff045a",
+      "signing_fingerprint": "sha256:02e3892825e6faeb",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAoZ/dyufO1TUHqO/Kxpz+\nitvm9mm2Ug9l6/7B7TT1kRUESOm0xsslR0PqkpLtSoj+/YSW+aXRUtmyyiPxh6Us\nP59gSiA+eJXXS9XZLjhRh2igB45eEp9IQ0Ahpqw7SjevtuvghJ3J2c8TzfWV2z5U\nbp9ltlGGj/OAxvlw4jKjV2mjt2WfcOuFAS6E3xobH+R5drM6AwKSnx4VkAKctbZ3\ngaI+aF9NiADN4Ou/tacIJ8vLsi1K2xQ3wvVwRi7rXNfBERwVQE37ZGYgYYG6XBJ8\n6H2Jy0LbzlWVg3Odxg7HnLuthjrABXItal/+ODu8K8C+RjKE0nGdnMl9/xNCqHvz\nhgd4WMD63QkWRwZIsHibLQLk8ftfvchl7cSYqGzEyeTFVx5wiNph0UQY4I1BQyJN\nyz/J+OITjhDPspReTqzhtSoHfn3u911YWbyWTjf4HlXpxBgg/BwOkEtbdYLeOhjy\nR3DtjOk2RDJGTzNgwA9PJjhn7diiSJMZp44MaQRHVLlYRWPlLTI8cQBxSruAgg8e\nXSu23YHs/7ecBuZpqXEMI31XDy/MGbA3k4zOSC+oMWJ8Iq/aVikK0bKdI4dW2nMK\nRG8BM0iCI357g+tWvIgeXo6K1Wj9ZRX+LAkAmhvTyKMUJfKFXtL5F5HJXERBPS4P\nTcQoE3kNH0D+OG3wUzmwBwsCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEk74FXByVimVx2dWYX8vHZ3TOni56\nd1NHOjYrQfRth6a6JbLhcys2K3uri6jQY7StG19qYOy2qa4/A7SyZOKF3A==\n-----END PUBLIC KEY-----\n",
+        "label": "architect.aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:de99a9493fff045a",
+        "signing_fingerprint": "sha256:02e3892825e6faeb"
       },
       "ssh_signing": {
         "from": "bundle.sign",
