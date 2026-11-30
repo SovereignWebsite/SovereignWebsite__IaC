@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-30T11:56:45Z",
+  "updated": "2026-11-30T12:07:52Z",
   "state": "fourth session (since 21:23 UTC 29 Nov, Opus); third session archived; key conductor-c-4-sovereignwebsite (63aef57) with factory.c for Dinis's merge",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -65,6 +65,7 @@
     "see restart.md 'Open now' (29 Nov ~19:45 UTC); track factory.c's landings (860e77a, cae6eea, 63aef57); Dinis's 'yes' for fresh sessions in cell repositories"
   ],
   "asks": [
+    "Dinis: journalist@newsroom relays your words of 30 Nov (memo-15): a standing cell for LinkedIn infographic and carousel presentations, with design rounds and synthetic users; plan at SGit-AI__Website__Newsroom branch claude/stoic-cannon-n6u37a-w13f 15101e7e76f, admin/notes/2026-11-28__writer-13/plan__carousel-cell.md. (a) May I start its lead, c.carousels, on Opus with the plan's start prompt? (b) LinkedIn desk: a new linkedin.c, or instagram.c covering LinkedIn until then? - https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL",
     "Dinis: in factory.c's session, your word to create AgileCell__Video__Data-Centres (work/factory.c-data-centres fb29cc7); c.productions-datacentres works in Studio until it exists - https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL",
     "Dinis: agents' sessions are refused when they attach the new AgileCell__Video__* repositories with push (c.crm.studio for CRM, c.productions-abp for ABP-Explainer (signed bundle waiting in Studio cc686bc), factory.c for Site__Tool__CDN, c.productions for the case studies). Dinis chose 'a fresh session with the film repository as a source' for the ABP film; may I do the same for How-We-Publish (c.productions-social), the CRM film (c.crm.studio), SGit (c.productions-sgit, refused 29 Nov ~21:30), and the office seats once their repositories exist? - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: your word to build two film treatments (nothing built before it). (a) 'A CRM to run Agile Cells' (c.productions-crm), v0.3 READY: Studio 83e963d, site/productions/crm-for-cells/treatment.md and design.md; 7 beats, 2:12 horizontal then ~75 s vertical; journalist signed off, design.c's look in; 'may I build v0.1 from this, or what should change first?'. (b) 'Lock the workflow in code' (c.productions-locked), v2 READY: Studio af0ceb2, site/productions/locked-in-code/treatment.md and design.md; signed off by the journalist, design.c's look applied; 126 s; cover 'No key. No path to send.'; design drawn apart from built - https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL",
