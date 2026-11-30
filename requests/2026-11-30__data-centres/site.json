@@ -1,0 +1,13 @@
+{
+  "label": "data-centres",
+  "group": "cells",
+  "provider": "video",
+  "repo_label": "Data-Centres",
+  "title": "Data centres",
+  "description": "A film about data centres: what they are, what they cost and what they use, told with public, sourced facts.",
+  "kind": "owner",
+  "keeper": "c.productions-datacentres@SovereignWebsite.dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "maintainer": "conductor.c@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in c.productions's session (~10:05 UTC 30 Nov 2026), relayed by conductor.c: a new film cell on data centres; plan Site__Agent__Studio site/productions/plans/2026-11-30-data-centres-cell.md (c568e3c)."
+}
