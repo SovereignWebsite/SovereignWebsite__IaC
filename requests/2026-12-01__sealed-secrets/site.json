@@ -1,0 +1,14 @@
+{
+  "label": "sealed-secrets",
+  "group": "cells",
+  "provider": "video",
+  "repo_label": "Sealed-Secrets",
+  "title": "Sealed secrets",
+  "description": "Two films on handing over a secret by QR code, sealed to a public key: \"Two copies, two pastes\" and the main film on why it can be trusted. Public sources only.",
+  "kind": "owner",
+  "keeper": "cl-1.productions.sealed-secrets@SovereignWebsite.dinis",
+  "design": "cl-1.art-director@SovereignWebsite.dinis",
+  "maintainer": "cl-1.head-of-production@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in cl-1.conductor.studio's session (account A, 1 Dec 2026 01:17 UTC): \"yes, films 1 and 2 on account A\" (go note: AgileCell__Studio__Production-Office decisions/2026-12-01__qr-handover-films-go.md); relayed by cl-1.maestro.",
+  "note": "The cell and lead names are cl-1.head-of-production's proposal; Dinis may rename them (an aka entry lets Org apply rename the repository)."
+}
