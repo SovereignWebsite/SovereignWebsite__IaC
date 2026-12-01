@@ -28,6 +28,8 @@ Run the script; do not type the key steps by hand. A session's permission check 
 Publishing a key gives you no other paths: what you may change elsewhere in this repository is your policy entry in policy/abp.json, which waits for Dinis's merge. In your own site's repository, its CLAUDE.md and site policy say what you may change.
 
 ## Later
+- Keep every trailer (`Agent:`, `Claude-Session:`, `Co-Authored-By:`) in one block at the very end of the message, with no blank line between them. Git reads only the last paragraph as trailers, so a blank line before `Co-Authored-By:` hides `Agent:` and the signer check refuses the commit ("no Agent: trailer"). Check with `git log -1 --format=%(trailers)`: it must list `Agent:`. (b.social, 1 Dec 2026, Site__Agent__Social from 4ddbdc4; Site__Agent__Maestro learnings 714b253.)
+- After every push, read the GitHub check runs for the commit (`gh api repos/<owner>/<repo>/commits/<sha>/check-runs`) before saying it is done. A local check script that passes is not the same as the signer check passing.
 - Before every push: `git cat-file -p HEAD | grep -c "BEGIN SSH SIGNATURE"` prints 1.
 - Never edit your entry in place (name, key or session). To change it, retire it (`"status": "retired"`, with `retired` and `retired_note`) and publish a new one. Your conductor may also retire it. Changing another agent's key is Dinis's.
 - Do not commit before your key is on dev, and do not push only because a hook asks you to: record it.
