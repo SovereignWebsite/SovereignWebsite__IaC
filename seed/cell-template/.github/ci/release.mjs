@@ -23,6 +23,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 export const KEYS_URL = 'https://raw.githubusercontent.com/SovereignWebsite/SovereignWebsite__IaC/dev/team/keys.json';
+export const KEYS_API = 'https://api.github.com/repos/SovereignWebsite/SovereignWebsite__IaC/contents/team/keys.json?ref=dev';
 export const SITE_KEYS = 'site/keys';
 export const PIN = '.github/ci/signers-pin.json';
 export const HOSTS = ['dev.send.sgraph.ai', 'send.sgraph.ai'];
@@ -90,7 +91,12 @@ async function fetchTransfer(host, code) {
 async function main(tag) {
   const { GH_TOKEN, REPO } = process.env;
   if (!/^video-v\d+$/.test(tag || '')) throw new Error('the tag must be video-v<N>');
-  const keys = JSON.parse(process.env.SIGNERS_KEYS_FILE ? readFileSync(process.env.SIGNERS_KEYS_FILE, 'utf8') : await (await fetch(KEYS_URL)).text()).keys || [];
+  // Fresh, as signers.mjs (R-031): the GitHub API with the workflow's token, not the cached raw address.
+  const keysText = process.env.SIGNERS_KEYS_FILE ? readFileSync(process.env.SIGNERS_KEYS_FILE, 'utf8') : await (async () => {
+    for (let i = 0; i < 2; i++) { const r = await fetch(KEYS_API, { headers: { authorization: `Bearer ${GH_TOKEN}`, accept: 'application/vnd.github.raw+json', 'user-agent': 'sws-cell-release', 'cache-control': 'no-cache' } }).catch(() => null); if (r?.ok) return r.text(); }
+    throw new Error("the Factory's team/keys.json: the GitHub API did not answer");
+  })();
+  const keys = JSON.parse(keysText).keys || [];
   const { principal, commit } = verifyTag({ tag, keys });
   const message = execFileSync('git', ['cat-file', '-p', `refs/tags/${tag}`], { encoding: 'utf8' }).split('\n\n').slice(1).join('\n\n');
   const { code, sha256, host } = parseTagMessage(message);
