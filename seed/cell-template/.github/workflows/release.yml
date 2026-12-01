@@ -19,6 +19,12 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # The tag names a file and goes into commands, so it must be exactly a release tag (video-vN, video-vN-pre,
+      # video-vN-preM) before anything else runs.
+      - name: Check the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: '[[ "$TAG" =~ ^video-v[0-9]+(-pre[0-9]*)?$ ]] || { echo "not a release tag: refused"; exit 1; }'
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -37,8 +43,8 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          title=$(node -p 'require("./releases/'"$TAG"'.json").title')
-          notes=$(node -p 'require("./releases/'"$TAG"'.json").notes || ""')
+          title=$(node -p 'require("./releases/" + process.env.TAG + ".json").title')
+          notes=$(node -p 'require("./releases/" + process.env.TAG + ".json").notes || ""')
           pre=""; case "$TAG" in *-pre*) pre="--prerelease";; esac
           gh release create "$TAG" release-files/* --title "$title" --notes "$notes" $pre --verify-tag
           echo "Released $TAG ${pre:+(pre-release)}: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" | tee -a "$GITHUB_STEP_SUMMARY"
