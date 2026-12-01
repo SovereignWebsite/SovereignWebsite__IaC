@@ -30,8 +30,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # On every run, pushed or started by hand: a run started by hand used to skip this and deploy dev's head unchecked
+      # (security.aws.a, 1 Dec 2026). The range is every commit since the last deployed commit (signers.mjs, R-031).
       - name: Who signed the new commits (published agent keys, or a person's verified commit)
-        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

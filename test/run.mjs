@@ -924,4 +924,25 @@ console.log('OK (signers_only plans the pin)');
   fs.rmSync(d, { recursive: true, force: true }); }
 console.log('OK (R-031: checked since the last deployed commit, from the Actions API)');
 
+// pages.yml runs the signer step on every run, pushed or started by hand (security.aws.a, 1 Dec 2026), and is a
+// managed file: an earlier seeded version is refreshed (the agent seed's filled with {{agent}}), a keeper's edit kept.
+{ const fs = await import('node:fs'); const M = await import('../build/managed.mjs'); const { execFileSync: x } = await import('node:child_process');
+  const f = '.github/workflows/pages.yml';
+  for (const t of ['site-template', 'gate-template', 'agent-template', 'cell-template']) {
+    const y = fs.readFileSync(`seed/${t}/${f}`, 'utf8'); assert.ok(y.includes('signers.mjs'), `${t} runs the signer check`);
+    assert.ok(!/event_name == 'push'/.test(y), `${t}: the signer step is not skipped on runs started by hand`); }
+  assert.ok(M.managedFor('seed/site-template').includes(f) && M.managedFor('seed/agent-template').includes(f), 'pages.yml is managed');
+  assert.ok(!M.managedFor('seed/site-template').includes('CLAUDE.md') && M.managedFor('seed/agent-template').includes('CLAUDE.md'), 'CLAUDE.md stays managed only in the agent seed');
+  const old = (seed) => x('git', ['log', '--format=%H', '-1', '--', `seed/${seed}/${f}`], { encoding: 'utf8' }).trim();
+  const blob = (b) => M.blobSha(Buffer.from(b));
+  const siteOld = x('git', ['show', `${old('site-template')}:seed/site-template/${f}`]);
+  assert.deepEqual(M.staleFiles('seed/site-template', { [f]: blob(siteOld) }).stale, [f], 'an earlier site-template pages.yml is refreshed');
+  assert.deepEqual(M.staleFiles('seed/site-template', { [f]: blob(siteOld + '# keeper edit\n') }).kept, [f], 'a keeper\'s own pages.yml is kept');
+  const vars = { agent: 'x.a@Y.z' }, agentOld = x('git', ['show', `${old('agent-template')}:seed/agent-template/${f}`], { encoding: 'utf8' });
+  const { fill } = await import('../build/fill.mjs');
+  assert.deepEqual(M.staleFiles('seed/agent-template', { [f]: blob(fill(agentOld, vars, f)) }, undefined, vars).stale, [f], 'an earlier agent-template pages.yml, filled, is refreshed');
+  assert.ok(M.seedContent('seed/agent-template', f, vars).toString().includes("AGENT: 'x.a@Y.z'"), 'and the refresh is filled with the site\'s own agent'); }
+console.log('OK (pages.yml: signer step on every run, managed)');
+
+
 
