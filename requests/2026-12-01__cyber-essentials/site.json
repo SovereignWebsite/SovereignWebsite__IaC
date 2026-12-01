@@ -1,0 +1,13 @@
+{
+  "label": "cyber-essentials",
+  "group": "cells",
+  "provider": "security",
+  "repo_label": "Cyber-Essentials",
+  "title": "Cyber Essentials, cell by cell",
+  "description": "The UK Cyber Essentials scheme as data, worked fractally: each part of an organisation runs its own cell and they roll up to one view. For end users and consultants; forkable.",
+  "kind": "owner",
+  "keeper": "b.cyber-essentials@SovereignWebsite.dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "maintainer": "maestro.b@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in maestro.b's session (https://claude.ai/code/session_01Kw9UwEbwyWMbZ7yCr81Dq9), 1 Dec 2026 at 15:19 UTC: \"let's create a cell for this ... let's put this in one of our domains, and then let's make it easy so somebody could just fork that repo ... can you do it so that that repo contains both the end user and the consultants?\". Relayed by maestro.b."
+}
