@@ -1,0 +1,10 @@
+{
+  "label": "elevate-content-marketing",
+  "group": "company",
+  "title": "Elevate Content Marketing",
+  "description": "A proof of concept for Elevate Content Marketing, made from its public site, elevatecontentmarketing.com, to show what its own sovereign website could look like. Not its official website.",
+  "kind": "demo",
+  "keeper": "cl-1.showcase@SovereignWebsite.dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in cl-1.maestro's session (account A, 1 Dec 2026 01:04 UTC): \"We probably need a cell that can create these sites specifically, and just the new specific site repo is created ... https://elevatecontentmarketing.com/ we're only going from public information, right? ... we just put that disclaimer saying this is not, an official website\"; relayed by cl-1.maestro. In a.factory's session, 1 Dec 2026: \"this should be like the other organisation (or was it company) websites/repos we have created, we should not be positining this as a proposak\" (so a company demo, as Feet Fables, not a proposal)."
+}
