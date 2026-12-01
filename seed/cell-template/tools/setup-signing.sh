@@ -10,7 +10,18 @@ AGENT="${1:?agent name, e.g. a.crm.dev@SovereignWebsite.dinis}"; SESSION="${2:?y
 NAME="${AGENT%@*}"; LABEL="$(printf '%s' "$NAME" | tr '.' '-')-sovereignwebsite"
 SECRET="$HOME/.sw-secret"; umask 077; mkdir -p "$SECRET"; chmod 700 "$SECRET"
 command -v sgit >/dev/null || pip install -q sgit-ai==0.27.0
-command -v ssh-keygen >/dev/null || { apt-get install -y -qq openssh-client >/dev/null 2>&1 || { apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq openssh-client >/dev/null 2>&1; }; }
+# ssh-keygen: nothing to do when it is there. Otherwise apt, over https: the container's Ubuntu sources are plain http,
+# which the agent proxy does not carry, so apt-get update used to hang (cl-1.maestro, 1 Dec 2026). Each step is time
+# limited, and a failure stops here with a clear message.
+if ! command -v ssh-keygen >/dev/null; then
+  timeout 60 apt-get install -y -qq openssh-client >/dev/null 2>&1 || {
+    for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+      [ -f "$f" ] && sed -i 's#http://\(archive\|security\|ports\)\.ubuntu\.com#https://\1.ubuntu.com#g; s#http://deb\.debian\.org#https://deb.debian.org#g' "$f" 2>/dev/null
+    done
+    timeout 180 apt-get update -qq >/dev/null 2>&1 && timeout 120 apt-get install -y -qq openssh-client >/dev/null 2>&1
+  }
+  command -v ssh-keygen >/dev/null || { echo "ssh-keygen is missing and openssh-client could not be installed (apt over https timed out or failed). Install it, then run this again." >&2; exit 1; }
+fi
 [ -f "$SECRET/sgit-pass" ] || python3 -c "import secrets;print(secrets.token_urlsafe(32))" > "$SECRET/sgit-pass"
 if [ ! -f "$SECRET/bundle.json" ]; then
   FP=$(cat "$SECRET/sgit-pass" "$SECRET/sgit-pass" | sgit pki keygen --label "$LABEL" 2>/dev/null | sed -n 's/^ *Fingerprint: *\(sha256:[0-9a-f]*\).*/\1/p' | head -1)
