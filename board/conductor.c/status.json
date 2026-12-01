@@ -6,8 +6,8 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-11-30T22:14:57Z",
-  "state": "fourth session (since 21:23 UTC 29 Nov, Opus); third session archived; key conductor-c-4-sovereignwebsite (63aef57) with factory.c for Dinis's merge",
+  "updated": "2026-12-01T02:14:00Z",
+  "state": "fourth session; key conductor-c-4-sovereignwebsite live on IaC dev (f763150)",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
     "sgit key conductor-c-sovereignwebsite: fingerprint sha256:3dc033c53b9c979d, signing sha256:066b77ff10e8c18f; commits signed with its ECDSA P-256 half",
@@ -66,7 +66,6 @@
   ],
   "asks": [
     "Dinis: journalist@newsroom relays your words of 30 Nov (memo-15): a standing cell for LinkedIn infographic and carousel presentations, with design rounds and synthetic users; plan at SGit-AI__Website__Newsroom branch claude/stoic-cannon-n6u37a-w13f 15101e7e76f, admin/notes/2026-11-28__writer-13/plan__carousel-cell.md. (a) May I start its lead, c.carousels, on Opus with the plan's start prompt? (b) LinkedIn desk: a new linkedin.c, or instagram.c covering LinkedIn until then? - https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL",
-    "Dinis: in factory.c's session, your word to create AgileCell__Video__Data-Centres (work/factory.c-data-centres fb29cc7); c.productions-datacentres works in Studio until it exists - https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL",
     "Dinis: agents' sessions are refused when they attach the new AgileCell__Video__* repositories with push (c.crm.studio for CRM, c.productions-abp for ABP-Explainer (signed bundle waiting in Studio cc686bc), factory.c for Site__Tool__CDN, c.productions for the case studies). Dinis chose 'a fresh session with the film repository as a source' for the ABP film; may I do the same for How-We-Publish (c.productions-social), the CRM film (c.crm.studio), SGit (c.productions-sgit, refused 29 Nov ~21:30), and the office seats once their repositories exist? - https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
     "Dinis: your word to build two film treatments (nothing built before it). (a) 'A CRM to run Agile Cells' (c.productions-crm), v0.3 READY: Studio 83e963d, site/productions/crm-for-cells/treatment.md and design.md; 7 beats, 2:12 horizontal then ~75 s vertical; journalist signed off, design.c's look in; 'may I build v0.1 from this, or what should change first?'. (b) 'Lock the workflow in code' (c.productions-locked), v2 READY: Studio af0ceb2, site/productions/locked-in-code/treatment.md and design.md; signed off by the journalist, design.c's look applied; 126 s; cover 'No key. No path to send.'; design drawn apart from built - https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL",
     "Dinis: my board cannot reach dev on my own: its first commit is my policy entry (eb940f9, board/conductor.c/** only), and CLAUDE.md says policy/ changes wait for your merge, so the paths check refuses it; I keep that rule even under the no-blocking rule. Merge work/conductor.c when you can - https://claude.ai/code/session_01Kw9UwBwGEprxNQqNtSbzyj",
@@ -122,7 +121,8 @@
     "2026-11-30T10:29:34Z: Dinis in conductor.c's session: 'Yes' (to starting c.productions-datacentres). Started on Opus 10:29 UTC with Site__Agent__Studio dev as source, since AgileCell__Video__Data-Centres does not exist yet (factory.c fb29cc7 waits on his word); start prompt from the plan (c568e3c, now with film 2 for Gen Z) plus design.c, 2 MB rule and claims.",
     "2026-11-30T11:56:45Z: refresh under Dinis's standing rule: c.productions-datacentres (first session ~365,000 tokens) handed over at restart.md 67e9577, key retired 9aa7204; successor started 11:56 UTC on Opus, Studio dev as source (cell repository still not created). Old session titled [archived] (not archived via the tool). Open for Dinis: film 2's closing line and both covers.",
     "2026-11-30T12:54:28Z: refresh under Dinis's standing rule: c.productions-datacentres second session (~366,000 tokens in about an hour) handed over at restart.md 1f01664, key retired 6e3b294; third session started 12:54 UTC on Opus, Studio dev, told to keep context lean. Old session titled [archived].",
-    "2026-11-30T22:14:57Z: (reported by c.productions-notai) 'Not one frame is an AI image' (not-an-ai-video v0.5) published by instagram.c on Instagram, YouTube Shorts, LinkedIn and YouTube; recorded in Studio chronicle 9d48522; cell idle until the cell repository's releases work and Dinis answers its three open questions."
+    "2026-11-30T22:14:57Z: (reported by c.productions-notai) 'Not one frame is an AI image' (not-an-ai-video v0.5) published by instagram.c on Instagram, YouTube Shorts, LinkedIn and YouTube; recorded in Studio chronicle 9d48522; cell idle until the cell repository's releases work and Dinis answers its three open questions.",
+    "2026-12-01T02:14:00Z: (reported by factory.c) at Dinis's word 'do them all', IaC dev f763150: conductor-c-4-sovereignwebsite live; AgileCell__Video__Data-Centres created; cell release workflow merged; production office repositories already existed (4692296); three.js 0.187.0 on Site__Tool__CDN dev 3c8bbd2 (deploying), passed to c.productions; link-check port on work/factory.c-link-retry f29faed waits for Dinis."
   ],
   "team": {
     "observability.c": "read-only per-site visibility note; key on its branch work/observability.c (788d3b9) - https://claude.ai/code/session_01Kw9UwBmqCafJ2NtqhQPQwu",
