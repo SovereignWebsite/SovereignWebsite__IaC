@@ -1,0 +1,13 @@
+{
+  "label": "showcase",
+  "group": "cells",
+  "provider": "sites",
+  "repo_label": "Showcase",
+  "title": "Showcase sites",
+  "description": "The cell that makes showcase sites for organisations Dinis meets, each in its own new site repository, from public information only and marked as unofficial.",
+  "kind": "owner",
+  "keeper": "cl-1.showcase@SovereignWebsite.dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "maintainer": "cl-1.maestro@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in cl-1.maestro's session (account A, 1 Dec 2026 01:04 UTC): \"We probably need a cell that can create these sites specifically, and just the new specific site repo is created ... we're only going from public information, right? ... we just put that disclaimer saying this is not, an official website\"; relayed by cl-1.maestro."
+}
