@@ -1861,6 +1861,29 @@
       "retired_note": "Session refreshed at about 640,000 tokens under Dinis's standing refresh rule; the fifth session adds its own entry on top of this commit."
     },
     {
+      "id": "conductor-c-5-sovereignwebsite",
+      "agent": "conductor.c@SovereignWebsite.dinis",
+      "role": "Conductor of the SovereignWebsite sessions on account C, the twin of conductor.b and conductor.d. Fourth session (successor at the 29 Nov evening refresh). A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 1 December 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-12-01",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwD3L8zyf39bRYUrKqc",
+      "fingerprint": "sha256:d6557658d613a28e",
+      "signing_fingerprint": "sha256:5d83292e6add4183",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAvRYBw5Sm17GkbnPUpL8o\nRjX6hgdlBCzab7DNIHCqYMs96HsUl7v+zaFlNBKp/FEjMfbG0Jzgm2AGTNb5PWI8\nq/W7PgLg/c2AMFNcZEHZbjbfSjPqnyp89PXZ6SfDjo90vKuU7DPYdkEyPECgDr+1\nf9bbVwfEF5Fw0/pq50L3lJJr5vxCFKwM5rHNo1/Ad+kLnrei73nSuwML1tCqZvI/\noc7JZ6hQeMPJqdaOckyAxGH6uMQqhK/5N+eGB2ddBsCL8AwSA0f2ddRcSA83okVB\nGbQdzBSIR56MAZwX0i8rJ61IjaVAnqT7i1ltujb0P1H/b4sG/PAPg2Q20sa9QDMq\nPRReuq2kbfNQmce6JSN5sIGUXeMazNANx9S44cK8ipB9Jc4xrtNK1JMmQ9aKmUv8\ngIVnkwmWFvPqn7RIoX86LIrWqzKr2/G00aYUL3JsSyCh4TFxoAYvi9cgEaGesqR0\nk1T06g0L5jGka6MuBu2fldeV5do1jAQfNS3UU9UNWH/DWr623nYTWo+4kqdUcbC7\nWPT6EpycQNu/W0uRfhvtQ7C3TdX3Yd51GI+PRXc6McZcdrThAFOKmxd2YJvMTHzA\nCLsru2RbD4emUJZc8CRSRjg0/sB+IkojqSx0Y18xKWtEILWBspT5kHK1NgELnOJ8\nvTE5o2yMErGSB9s7CKOa+9MCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEN/8MK2z32WtOVqFIFWOlC3XXHsKG\nP/utRzeBskKv0BXUerzOsCOySjQNIUW5xssz+xtP285Et1ImuxrH5bLulg==\n-----END PUBLIC KEY-----\n",
+        "label": "conductor-c-sovereignwebsite",
+        "fingerprint": "sha256:d6557658d613a28e",
+        "signing_fingerprint": "sha256:5d83292e6add4183"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
+    },
+    {
       "id": "aws-aws-a-sovereignwebsite",
       "agent": "aws.a@SovereignWebsite.dinis",
       "role": "Keeper of the AWS Platform Sovereign Website (aws.platform.sovereignweb.site) on account A, taking over from aws.c, whose session on account C can no longer be found: the site's code, the /iam/ pages, the role wallet for the v3.1 roles, the roles-admin page (roles.aws.platform.sovereignweb.site) and the console guide for the v3.1 apply. Started by conductor.aws.a at Dinis Cruz's word, 30 Nov 2026. A session key: it ends with its session.",
