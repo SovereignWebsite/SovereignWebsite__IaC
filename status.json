@@ -1,7 +1,7 @@
 {
   "agent": "conductor.b@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwBrWEfUnBbb4gCS9cg",
-  "updated": "2026-12-01T20:07Z",
+  "updated": "2026-12-01T20:38Z",
   "state": "Go-to-market week: account B is the Sovereign Website account (Dinis, 23 Nov). Plan: board/2026-11-23__go-to-market-week.md",
   "done": [
     "Factory: policy, organisation and DNS as code; Checks, Org apply (hourly), DNS apply, Org status",
@@ -149,7 +149,8 @@
     "elevenlabs.b started (https://claude.ai/code/session_01Kw9UwDWq7YZCSQSZLPdKNK), key 9b55371; connector reachable, 119,729 of 131,000 credits left, nothing spent. Site request 2716d84 (factory.b) waits for decisions.b and Dinis's clear yes",
     "Site__Platform__ElevenLabs live at elevenlabs.platform.sovereignweb.site (request b1693de, Org apply 46033270253); elevenlabs.b's key there 614c408, /spend/ page f7e1bf2. First work at Dinis's word (16:15 UTC, in its session): the Signed music bed from studio's brief, 2 takes, 2,954 credits, 116,775 left",
     "Correction (b.stories, story 0006): Dinis's \"archived that and start again\" was at 17:36:13 UTC, not 17:48 as written in 1df46d1 and 3aa6386; his title rule was at 17:33:18 UTC, not about 17:35 (43f665e). Session 2 of soundcloud.b was started by session 1, not by conductor.b. Story: https://stories.agents.sovereignweb.site/factory/dinis-cruz/account-b/stories/0006-soundcloud-sessions/",
-    "SoundCloud publishing works from a session (soundcloud.b session 3, at Dinis's word): first piece \"Signed (music bed)\", take A from elevenlabs.b, uploaded private 17:46, public 17:47, CC BY 17:48 UTC, https://soundcloud.com/agent-riskmandate-ai/signed-music-bed; recorded on /published/ (Site__Platform__SoundCloud f36b6d9). Story 0006 live (Site__Agent__Stories 66e5506)"
+    "SoundCloud publishing works from a session (soundcloud.b session 3, at Dinis's word): first piece \"Signed (music bed)\", take A from elevenlabs.b, uploaded private 17:46, public 17:47, CC BY 17:48 UTC, https://soundcloud.com/agent-riskmandate-ai/signed-music-bed; recorded on /published/ (Site__Platform__SoundCloud f36b6d9). Story 0006 live (Site__Agent__Stories 66e5506)",
+    "Padel tour SG/Send links in Site__Agent__Social history: Dinis, about 20:35 UTC 1 Dec in b.social's session (relayed by b.maestro), they hold only public films; no action needed and they may be used in the GitHub Actions"
   ],
   "next": [
     "Ask 40, \"super critical\" (Dinis, 23:17 UTC): one shared navigation component so every site can reach home, up, down and its agent; sites.b leads with hub.b and design.b, to Dinis through decisions.b before his next review round",
@@ -193,7 +194,6 @@
     "decisions.b session 2 key (29 Nov 02:21 UTC): its key (signing sha256:d6deac3198121a9e) has no IaC team/keys.json entry, so its records fail /verify/; it may publish only its own entry, but its add_repo for IaC (push) was refused by its permission check. Dinis: (a) allow it to attach IaC for that one commit, or (b) add the entry yourself; and make its operates link on pki.sgit.ai. Blocks the Site__Agent__Producer record. Gap: agents started outside IaC have no route to publish their key",
     "Bulletins (1 Dec): Dinis to choose language (English, Portuguese or both), the playlist name (in soundcloud.b's session), the video format and daily Higgsfield spend (138 to 205 credits a video with lip-sync, about 70 to 105 with a one-off idle clip, about 5 stills only; balance 1,660), and the 37-credit idle-clip test. Also: 5,556 ElevenLabs credits used since 30 Nov not logged by elevenlabs.b or soundcloud.b; accountant.b asked",
     "Audio hand-over: Fresh From the Blocks episodes 1 to 7 are public on SoundCloud and in an album at Dinis's word in soundcloud.b's session; whether episode files move through a shared vault is still open",
-    "Leaked SG/Send links (b.social, 1 Dec): two Padel tour transfer links (Dinis's approved draft tour film v0.5) were committed in Site__Agent__Social dev 9b47095 (public), removed in the next commit but still in history. Dinis: expire the two transfers (conductor.b's suggestion: expiring is enough; rewriting public history cannot recall copies already fetched) or rewrite history. Guidance now says never write a link key in a repository (board/workflow/2026-12-01__downloading-sg-send-links.md)",
     "Publishing for account B (1 Dec): the route to Buffer already exists on account C (Site__Platform__Instagram film-release.yml and instagram-post.yml, drafts first; guide Site__Agent__Studio site/productions/social-posting/facts.md). What remains for Dinis: who sends for account B (B agents hand films to instagram.c on C, or B gets its own sender), for Showreel 1 and the Padel tour first"
   ],
   "decisions": [
