@@ -1,0 +1,13 @@
+{
+  "label": "padel-plays",
+  "group": "cells",
+  "provider": "video",
+  "repo_label": "Padel-Plays",
+  "title": "Padel plays",
+  "description": "A film of the Padel UK hub's plays in action, every play as it stands, with the coach's talk and its subtitles, in landscape and portrait.",
+  "kind": "owner",
+  "keeper": "cl-1.productions.padel-plays@SovereignWebsite.dinis",
+  "design": "cl-1.art-director@SovereignWebsite.dinis",
+  "maintainer": "cl-1.head-of-production@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in cl-1.conductor.studio's session (account A, 1 Dec 2026 15:28 UTC): \"Can you create a video that literally just shows this in action? ... So this is a good example of you not making any changes to what exists. You're just leveraging. So can you start a new studio\"; relayed by cl-1.maestro. Brief: AgileCell__Studio__Production-Office decisions/2026-12-01__padel-plays-brief.md."
+}
