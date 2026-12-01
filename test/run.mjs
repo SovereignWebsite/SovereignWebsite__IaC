@@ -978,11 +978,11 @@ console.log('OK (pages.yml: signer step on every run, managed)');
   // No marker, and the tree's checker rewritten to accept anything: the pinned copy still refuses; a wrong copy refuses.
   fs.writeFileSync(`${r}/.github/ci/signers.mjs`, 'process.exit(0);\n'); fs.writeFileSync(`${r}/f`, 'evil'); const evil2 = commit('b', 'b rewrites the checker, nothing deployed');
   assert.notEqual(step(evil2, '').status, 0, 'with no marker, the tree\'s rewritten checker is not used');
-  fs.writeFileSync(`${d}/fake.mjs`, 'process.exit(0);\n'); assert.notEqual(spawnSync('bash', ['-c', script], { cwd: r, encoding: 'utf8', env: { ...process.env, SIGNERS_MARKER: '', AFTER: evil2, BEFORE: '', SIGNERS_KEYS_FILE: `${d}/keys.json`, REPO: '', GH_TOKEN: '', GITHUB_STEP_SUMMARY: '', SIGNERS_PINNED_FILE: `${d}/fake.mjs` } }).status, 0, 'a pinned copy that does not match its SHA-256 refuses');
+  fs.writeFileSync(`${d}/fake.mjs`, 'process.exit(0);\n'); assert.notEqual(spawnSync('bash', ['-c', script], { cwd: r, encoding: 'utf8', env: { ...process.env, SIGNERS_MARKER: '', AFTER: evil2, BEFORE: '', SIGNERS_KEYS_FILE: `${d}/keys.json`, REPO: '', GH_TOKEN: '', GITHUB_STEP_SUMMARY: '', SIGNERS_PINNED_FILE: `${d}/fake.mjs` } }).status, 0, 'a pinned copy that does not match its blob id refuses');
   fs.rmSync(d, { recursive: true, force: true }); }
 { const fs = await import('node:fs'); const C = await import('node:crypto');
-  const want = C.createHash('sha256').update(fs.readFileSync('seed/site-template/.github/ci/signers.mjs')).digest('hex');
-  for (const t of ['site-template', 'gate-template', 'agent-template', 'cell-template']) assert.ok(fs.readFileSync(`seed/${t}/.github/workflows/pages.yml`, 'utf8').includes(`pin_sha256=${want}`), `${t}: pages.yml pins the current signers.mjs (update pin_commit and pin_sha256 when signers.mjs changes)`); }
+  const { blobSha } = await import('../build/managed.mjs'); const want = blobSha(fs.readFileSync('seed/site-template/.github/ci/signers.mjs'));
+  for (const t of ['site-template', 'gate-template', 'agent-template', 'cell-template']) assert.ok(fs.readFileSync(`seed/${t}/.github/workflows/pages.yml`, 'utf8').includes(`pin_blob=${want}`), `${t}: pages.yml pins the current signers.mjs (update pin_commit and pin_blob when signers.mjs changes)`); }
 console.log('OK (R-031 part 3: the checker runs from the last deployed commit)');
 
 

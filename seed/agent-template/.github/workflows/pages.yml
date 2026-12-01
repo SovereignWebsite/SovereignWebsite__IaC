@@ -62,12 +62,12 @@ jobs:
             SIGNERS_TRUSTED_REV="$marker" node "$tmp/signers.mjs" "$BEFORE" "$AFTER"
           else
             # No deployed commit found (a first deploy, or the Actions API did not answer): the Factory's copy pinned to a
-            # commit and checked by its SHA-256, never this tree's own. If it cannot be fetched or does not match: refuse.
+            # commit and checked by its git blob id, never this tree's own. If it cannot be fetched or does not match: refuse.
             pin_commit=6a59478900e8e2a43b170513c2b7b067953a22d6
-            pin_sha256=789eb285587bb3a77c926c2ebb3b1c7a9690774d331034c67db97acf99725712
+            pin_blob=04c4dc80e87dc0dfba3901ebfdd6ef3fb4460f0a
             if [ -n "${SIGNERS_PINNED_FILE:-}" ]; then cp "$SIGNERS_PINNED_FILE" "$tmp/signers.mjs"
             else curl -fsSL --retry 2 "https://raw.githubusercontent.com/SovereignWebsite/SovereignWebsite__IaC/$pin_commit/seed/site-template/.github/ci/signers.mjs" -o "$tmp/signers.mjs" || true; fi
-            if [ ! -s "$tmp/signers.mjs" ] || [ "$(sha256sum "$tmp/signers.mjs" | cut -d' ' -f1)" != "$pin_sha256" ]; then
+            if [ ! -s "$tmp/signers.mjs" ] || [ "$(git hash-object "$tmp/signers.mjs")" != "$pin_blob" ]; then
               echo "Checker: no deployed commit found and the Factory's pinned checker could not be fetched or did not match. Not deployed." | tee -a "$summary"; exit 1
             fi
             echo "Checker: no deployed commit found, so the Factory's pinned copy (SovereignWebsite__IaC ${pin_commit:0:12}), over the whole history" | tee -a "$summary"
