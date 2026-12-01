@@ -895,3 +895,25 @@ console.log('OK (a pinned repository accepts only its agents\' keys)');
   const other = P.plan(org, { [site.name]: { ...l, pin: ['someone@X.y'] } }); assert.ok(!other.actions.some((a) => a.action === 'repo.pin_signers') && other.notes.some((n) => n.includes('kept as it is')), 'different: kept and reported'); }
 console.log('OK (signers_only plans the pin)');
 
+// R-031 (security.aws.a, 1 Dec 2026): a commit refused in one push must not deploy with the next push that passes;
+// the check covers every commit since the last deployed version tag, and a force push in full.
+{ const fs = await import('node:fs'); const { execFileSync: x } = await import('node:child_process'); const { tmpdir } = await import('node:os');
+  const S = await import('../seed/site-template/.github/ci/signers.mjs');
+  const d = fs.mkdtempSync(`${tmpdir()}/range-`), r = `${d}/r`, git = (...a) => x('git', ['-C', r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', ...a], { encoding: 'utf8' }).trim();
+  const key = (n) => { x('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/${n}`]); return { agent: `${n}@X.y`, status: 'active', session: `https://claude.ai/code/session_${n}`, bundle: { sign: x('ssh-keygen', ['-e', '-m', 'PKCS8', '-f', `${d}/${n}.pub`], { encoding: 'utf8' }) } }; };
+  const A = key('a'); key('b'); x('git', ['init', '-q', r]);
+  const c = (signer, msg, agent) => { fs.writeFileSync(`${r}/f`, msg); git('add', '-A'); git('-c', `user.signingkey=${d}/${signer}`, 'commit', '-q', '-S', '-m', msg, '-m', `Agent: ${agent}@X.y\nClaude-Session: https://claude.ai/code/session_${agent}`); return git('rev-parse', 'HEAD'); };
+  const none = async () => null, run = (before, after, since) => S.checkSigners({ cwd: r, before, after, keys: [A], personVerified: none, since });
+  const base = c('a', 'deployed', 'a'); git('tag', 'v0.1.0'); git('tag', 'v0.1.9'); git('tag', 'v0.1.10'); git('tag', 'not-a-version');
+  assert.equal(S.lastDeployed(r), 'v0.1.10', 'the newest version tag, by version order');
+  const bad = c('b', 'by b, key not published', 'b');
+  assert.equal((await run(base, bad, S.lastDeployed(r))).refused.length, 1, 'the push with an unknown signer is refused');
+  const good = c('a', 'by a, the next push', 'a');
+  assert.deepEqual((await run(bad, good, null)).refused, [], 'before the fix: the next push checked only itself and deployed the refused commit');
+  assert.equal((await run(bad, good, S.lastDeployed(r))).refused.length, 1, 'with the fix: the refused commit is still refused in the next push');
+  git('reset', '-q', '--hard', base); const forced = c('b', 'force pushed over', 'b'); const tip = c('a', 'tip by a', 'a');
+  assert.equal((await run('f'.repeat(40), tip, S.lastDeployed(r))).refused.length, 1, 'a force push is checked in full since the last deploy');
+  fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (R-031: checked since the last deployed version)');
+
+
