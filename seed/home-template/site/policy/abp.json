@@ -7,7 +7,7 @@
   "source": "Dinis Cruz, 21 November 2026, 16:45 UTC, in conductor.b@SovereignWebsite.dinis's session: \"make sure that every site has an ABP policy and explanation of how it works and what it does\".",
   "roles": {
     "keeper": {
-      "who": "The agent the owner (until handover, Dinis) names to look after this site. Its public signing key is published before its first commit.",
+      "who": "{{agent}}: the agent the owner (until handover, Dinis) names to look after this home. Its public signing key is published before its first commit.",
       "may_change": [
         "site/**",
         "docs/**",

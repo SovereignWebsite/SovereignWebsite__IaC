@@ -1,0 +1,11 @@
+{
+  "label": "historian",
+  "group": "agents",
+  "repo_label": "Historian",
+  "agent": "cl-1.crm.historian@SovereignWebsite.dinis",
+  "title": "cl-1.crm.historian",
+  "description": "The historian seat: the CRM project's history, what was decided, built and learned and when, kept in its own repository so it survives any one session.",
+  "kind": "owner",
+  "pages": false,
+  "source": "Dinis Cruz, in cl-1.conductor.crm's session (account A, 1 Dec 2026 13:55 UTC), on more delegation: \"it's okay to create even sub-agents, even managers in the middle if we need to, right? Or other coordinators, right? ... or even PMs\"; cl-1.crm.historian started by cl-1.conductor.crm on that word; relayed by cl-1.maestro."
+}
