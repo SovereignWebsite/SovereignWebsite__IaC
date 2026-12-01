@@ -856,6 +856,25 @@ console.log('OK (plan only)');
 }
 console.log('OK (a moved site keeps its old address)');
 
+// tools/ssh-sign.mjs, the Node stand-in for ssh-keygen -y and -Y sign (1 Dec 2026): its signatures verify with the real
+// ssh-keygen, a changed message or another namespace does not, and every seed with setup-signing.sh carries it.
+{ const fs = await import('node:fs'); const { execFileSync: x, spawnSync } = await import('node:child_process'); const { tmpdir } = await import('node:os'); const C = await import('node:crypto');
+  const T = await import('../seed/site-template/tools/ssh-sign.mjs'); const one = fs.readFileSync('seed/site-template/tools/ssh-sign.mjs', 'utf8');
+  for (const t of fs.readdirSync('seed')) if (fs.existsSync(`seed/${t}/tools/setup-signing.sh`)) { assert.equal(fs.readFileSync(`seed/${t}/tools/ssh-sign.mjs`, 'utf8'), one, `${t} carries the same ssh-sign.mjs`); assert.ok(fs.readFileSync(`seed/${t}/tools/setup-signing.sh`, 'utf8').includes('tools/ssh-sign.mjs'), `${t}: setup-signing.sh falls back to it`); }
+  const d = fs.mkdtempSync(`${tmpdir()}/sshsign-`); const { privateKey, publicKey } = C.generateKeyPairSync('ec', { namedCurve: 'P-256' });
+  fs.writeFileSync(`${d}/k.pem`, privateKey.export({ type: 'pkcs8', format: 'pem' })); fs.writeFileSync(`${d}/k`, ''); fs.writeFileSync(`${d}/pub.pem`, publicKey.export({ type: 'spki', format: 'pem' }));
+  const want = x('ssh-keygen', ['-i', '-m', 'PKCS8', '-f', `${d}/pub.pem`], { encoding: 'utf8' }).trim().split(' ').slice(0, 2).join(' ');
+  assert.equal(T.publicLine(`${d}/k`), want, 'the public line is what ssh-keygen gives');
+  fs.writeFileSync(`${d}/allowed`, `x@Y.z namespaces="git" ${want}\n`);
+  const verify = (msg, sig, ns = 'git') => spawnSync('ssh-keygen', ['-Y', 'verify', '-f', `${d}/allowed`, '-I', 'x@Y.z', '-n', ns, '-s', sig], { input: msg }).status;
+  for (let i = 0; i < 12; i++) { const m = C.randomBytes(1 + i * 97); fs.writeFileSync(`${d}/s${i}`, T.sshsig(`${d}/k`, 'git', m)); assert.equal(verify(m, `${d}/s${i}`), 0, 'the real ssh-keygen verifies it'); }
+  const m = Buffer.from('a commit'); fs.writeFileSync(`${d}/s`, T.sshsig(`${d}/k`, 'git', m));
+  assert.notEqual(verify(Buffer.from('a commit, changed'), `${d}/s`), 0, 'a changed message is refused');
+  fs.writeFileSync(`${d}/o`, T.sshsig(`${d}/k`, 'file', m)); assert.notEqual(verify(m, `${d}/o`), 0, 'another namespace is refused');
+  fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (ssh-sign.mjs verifies with the real ssh-keygen)');
+
+
 // A pinned repository (.github/ci/signers-pin.json) accepts only its agents' keys: no person route, no owner override,
 // no unpinning by the commit itself (security.aws.a, 30 Nov 2026, roles.aws.platform; Dinis: "yes on 1").
 { const fs = await import('node:fs'); const { execFileSync: x } = await import('node:child_process'); const { tmpdir } = await import('node:os');
