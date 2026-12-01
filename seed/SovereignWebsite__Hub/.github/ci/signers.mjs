@@ -2,7 +2,7 @@
 // a site went live from commits signed by a key not yet published; nothing refused it).
 // Dinis Cruz, 22 Nov 2026, in factory.d's session: "Yes to the sign check. Yes to the org apply to the sites already there."
 //
-// Usage: node .github/ci/signers.mjs <before> <after>     (a push's range; before all zeros: just <after>)
+// Usage: node .github/ci/signers.mjs <before> <after>     (in CI the range is set by the last deploy, R-031; <before> is unused there)
 // For each new commit (merges skipped):
 //   - with an Agent: trailer: it must carry a git SSH signature by that agent's live key, and its Claude-Session:
 //     must be the session published with that key. A key counts if it is live in the Factory's team/keys.json
@@ -28,6 +28,12 @@
 // an owner override no longer pass; without an Agent: trailer only the Factory's App passes. On GitHub several agents
 // share one owner's login, so a signature is the only thing that tells them apart (security.aws.a, 30 Nov 2026, for
 // roles.aws.platform; Dinis, 30 Nov 2026 23:26 UTC in a.conductor.aws's session: "yes on 1", to isolate the admin repository).
+// Range (R-031, security.aws.a, 1 Dec 2026): every commit reachable from the new head and not from the last deployed
+// commit: the head of the newest successful pages.yml run on dev started by a push (so its signer check ran), read
+// from the Actions API, which agents cannot write, and only if it is an ancestor of the new head. Tags are not used:
+// anyone who can push can make one. With no such run, the whole history from the head. Never only the push's range.
+// Keys are read fresh from the GitHub API at the Factory's dev head (raw.githubusercontent.com is cached for minutes),
+// and that commit is named in the summary; without a token (a local run), from the raw address.
 // Exit 1 on any refusal, so the deploy that follows does not run. Prints no secret. Needs git and ssh-keygen.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync, appendFileSync, mkdtempSync, rmSync, readFileSync } from 'node:fs';
@@ -37,6 +43,40 @@ import { fileURLToPath } from 'node:url';
 import { createHash, createPublicKey } from 'node:crypto';
 
 export const KEYS_URL = 'https://raw.githubusercontent.com/SovereignWebsite/SovereignWebsite__IaC/dev/team/keys.json';
+export const KEYS_API = 'https://api.github.com/repos/SovereignWebsite/SovereignWebsite__IaC/contents/team/keys.json?ref=dev';
+export const KEYS_HEAD = 'https://api.github.com/repos/SovereignWebsite/SovereignWebsite__IaC/commits/dev';
+// The last deployed commit: the head of the newest successful push-started run of the workflow on dev that is an
+// ancestor of head and present here. runs(): the Actions API's list (with the token, else unauthenticated: the
+// repositories are public). null when there is none: then the whole history is checked.
+export async function lastDeployed({ cwd = process.cwd(), head = 'HEAD', runs }) {
+  const ok = (sha) => spawnSync('git', ['merge-base', '--is-ancestor', sha, head], { cwd }).status === 0;
+  for (const r of (await runs().catch(() => [])) || []) if (r?.head_sha && /^[0-9a-f]{40}$/.test(r.head_sha) && r.event === 'push' && r.conclusion === 'success' && ok(r.head_sha)) return r.head_sha;
+  return null;
+}
+export const actionsRuns = (repo, token, workflow = 'pages.yml') => async () => {
+  const url = `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/runs?branch=dev&event=push&status=success&per_page=30`;
+  for (const auth of token ? [true, false] : [false]) {
+    const r = await fetch(url, { headers: { ...(auth ? { authorization: `Bearer ${token}` } : {}), accept: 'application/vnd.github+json', 'user-agent': 'sws-signers' } }).catch(() => null);
+    if (r?.ok) return (await r.json()).workflow_runs || [];
+  }
+  return [];
+};
+// The Factory's team/keys.json, fresh: the GitHub API with the workflow's token (tried twice), else the raw address.
+export async function readKeys() {
+  if (process.env.SIGNERS_KEYS_FILE) return { text: readFileSync(process.env.SIGNERS_KEYS_FILE, 'utf8'), at: 'a local file' };
+  if (process.env.GH_TOKEN) {
+    const h = { authorization: `Bearer ${process.env.GH_TOKEN}`, 'user-agent': 'sws-signers', 'cache-control': 'no-cache' };
+    for (let i = 0; i < 2; i++) {
+      const c = await fetch(KEYS_HEAD, { headers: { ...h, accept: 'application/vnd.github+json' } }).catch(() => null);
+      const sha = c?.ok ? (await c.json()).sha : null;
+      if (!sha) continue;
+      const r = await fetch(`${KEYS_API.split('?')[0]}?ref=${sha}`, { headers: { ...h, accept: 'application/vnd.github.raw+json' } }).catch(() => null);
+      if (r?.ok) return { text: await r.text(), at: `SovereignWebsite__IaC ${sha.slice(0, 12)}` };
+    }
+    throw new Error("the Factory's team/keys.json: the GitHub API did not answer");
+  }
+  const r = await fetch(KEYS_URL); if (!r.ok) throw new Error(`the Factory's team/keys.json: HTTP ${r.status}`); return { text: await r.text(), at: 'raw.githubusercontent.com (cached)' };
+}
 export const SITE_KEYS = 'site/keys';
 // The people whose own GitHub-verified commits may carry an assistant's Agent: trailer: {"people": ["<github login>"]}.
 export const PEOPLE = '.github/ci/people.json';
@@ -53,12 +93,13 @@ const fp = (k) => { try { return `sha256:${createHash('sha256').update(createPub
 const lines = (s) => (s ? s.split('\n').map((x) => x.trim()).filter(Boolean) : []);
 
 // keys: the Factory's team/keys.json entries. personVerified(sha): { verified, login } from GitHub, for commits with no Agent:.
-export async function checkSigners({ cwd = process.cwd(), before, after, keys, personVerified }) {
+export async function checkSigners({ cwd = process.cwd(), before, after, keys, personVerified, since = null }) {
   const git = (...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
   // A push that creates the branch (before all zeros) checks its whole history; a force push whose old head is gone checks only the new head.
   const known = (r) => { try { git('rev-parse', '--verify', '--quiet', `${r}^{commit}`); return true; } catch { return false; } };
   const range = before && !/^0+$/.test(before) ? (known(before) ? `${before}..${after}` : `${after}^!`) : after;
-  const commits = lines(git('rev-list', '--no-merges', range));
+  // Since the last deploy: every commit reachable from the head and not from that tag (a force push included).
+  const commits = since && known(since) ? lines(git('rev-list', '--no-merges', after, '--not', since)) : lines(git('rev-list', '--no-merges', range));
   const dir = mkdtempSync(join(tmpdir(), 'signers-'));
   const tryGit = (...a) => { try { return execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
   // The keys this repository publishes at a revision: every site/keys/<name>.json whose agent matches its file name.
@@ -155,7 +196,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [before, after = 'HEAD'] = process.argv.slice(2);
   const out = (s) => { console.log(s); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + '\n'); };
   try {
-    const text = process.env.SIGNERS_KEYS_FILE ? readFileSync(process.env.SIGNERS_KEYS_FILE, 'utf8') : await (async () => { const r = await fetch(KEYS_URL); if (!r.ok) throw new Error(`the Factory's team/keys.json: HTTP ${r.status}`); return r.text(); })();
+    const { text, at } = await readKeys();
     const doc = JSON.parse(text), keys = Array.isArray(doc) ? doc : doc.keys || [];
     const personVerified = async (sha) => {
       if (!process.env.GH_TOKEN || !process.env.REPO) return null;
@@ -164,7 +205,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       const j = await r.json();
       return { verified: j.commit?.verification?.verified === true, login: j.author?.login || j.commit?.author?.name, type: j.author?.type };
     };
-    const r = await checkSigners({ before, after, keys, personVerified });
+    const since = process.env.REPO ? await lastDeployed({ head: after, runs: actionsRuns(process.env.REPO, process.env.GH_TOKEN) }) : null;
+    // No deployed ancestor: the whole history from the head, never only this push's range (R-031).
+    const r = await checkSigners({ before: since ? null : undefined, after, keys, personVerified, since });
+    out(`Keys: the Factory's team/keys.json at ${at}. Range: ${since ? `every commit since the last deployed commit ${since.slice(0, 12)}` : 'the whole history (no earlier deploy found)'}.`);
     out(summary(r));
     process.exit(r.refused.length ? 1 : 0);
   } catch (err) {

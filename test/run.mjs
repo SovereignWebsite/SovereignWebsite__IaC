@@ -895,3 +895,33 @@ console.log('OK (a pinned repository accepts only its agents\' keys)');
   const other = P.plan(org, { [site.name]: { ...l, pin: ['someone@X.y'] } }); assert.ok(!other.actions.some((a) => a.action === 'repo.pin_signers') && other.notes.some((n) => n.includes('kept as it is')), 'different: kept and reported'); }
 console.log('OK (signers_only plans the pin)');
 
+// R-031 (security.aws.a, 1 Dec 2026): a commit refused in one push must not deploy with the next push that passes.
+// The marker is the head of the last successful push-started pages.yml run (Actions API), an ancestor of the head;
+// a v* tag means nothing (anyone who can push can make one); with no marker, the whole history.
+{ const fs = await import('node:fs'); const { execFileSync: x } = await import('node:child_process'); const { tmpdir } = await import('node:os');
+  const S = await import('../seed/site-template/.github/ci/signers.mjs');
+  const d = fs.mkdtempSync(`${tmpdir()}/range-`), r = `${d}/r`, git = (...a) => x('git', ['-C', r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', ...a], { encoding: 'utf8' }).trim();
+  const key = (n) => { x('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/${n}`]); return { agent: `${n}@X.y`, status: 'active', session: `https://claude.ai/code/session_${n}`, bundle: { sign: x('ssh-keygen', ['-e', '-m', 'PKCS8', '-f', `${d}/${n}.pub`], { encoding: 'utf8' }) } }; };
+  const A = key('a'); key('b'); x('git', ['init', '-q', r]);
+  const c = (signer, msg, agent) => { fs.writeFileSync(`${r}/f`, msg); git('add', '-A'); git(...(signer ? ['-c', `user.signingkey=${d}/${signer}`] : ['-c', 'commit.gpgsign=false']), 'commit', '-q', ...(signer ? ['-S'] : []), '-m', msg, ...(agent ? ['-m', `Agent: ${agent}@X.y\nClaude-Session: https://claude.ai/code/session_${agent}`] : [])); return git('rev-parse', 'HEAD'); };
+  const none = async () => null, check = async (head, runs) => { const since = await S.lastDeployed({ cwd: r, head, runs: async () => runs }); return { since, res: await S.checkSigners({ cwd: r, before: since ? null : undefined, after: head, keys: [A], personVerified: none, since }) }; };
+  const run = (sha, event = 'push', conclusion = 'success') => ({ head_sha: sha, event, conclusion });
+  const base = c('a', 'deployed', 'a');
+  const bad = c('b', 'by b, key not published', 'b');
+  assert.equal((await check(bad, [run(base)])).res.refused.length, 1, 'the push with an unknown signer is refused');
+  const good = c('a', 'by a, the next push', 'a');
+  assert.deepEqual((await S.checkSigners({ cwd: r, before: bad, after: good, keys: [A], personVerified: none })).refused, [], 'before the fix: the next push checked only itself');
+  const fixed = await check(good, [run(base)]); assert.equal(fixed.since, base); assert.equal(fixed.res.refused.length, 1, 'with the fix: the refused commit is still refused in the next push');
+  // A forged marker: an unsigned commit tagged v99.0 under a good head. Tags are ignored; with no deploy run: whole history.
+  git('reset', '-q', '--hard', base); const unsigned = c(null, 'unsigned, tagged as if deployed'); git('tag', 'v99.0'); const top = c('a', 'by a on top', 'a');
+  const forged = await check(top, []); assert.equal(forged.since, null, 'a v* tag is not a marker'); assert.ok(forged.res.refused.some((x) => x.startsWith(unsigned.slice(0, 7))), 'the unsigned commit under a forged tag is refused');
+  assert.equal((await check(top, [run(unsigned, 'workflow_dispatch')])).since, null, 'a run started by hand (no signer check) is not a marker');
+  assert.equal((await check(top, [run(unsigned, 'push', 'failure')])).since, null, 'a failed run is not a marker');
+  // A force push: the marker is no longer an ancestor, so it is skipped and the whole history is checked.
+  git('reset', '-q', '--hard', base); c('a', 'other line', 'a'); const other = git('rev-parse', 'HEAD');
+  git('reset', '-q', '--hard', base); const forced = c('b', 'force pushed by b', 'b'); const tip = c('a', 'tip by a', 'a');
+  const f = await check(tip, [run(other), run(base)]); assert.equal(f.since, base, 'a marker that is not an ancestor is skipped for one that is'); assert.equal(f.res.refused.length, 1, 'a force push is checked in full since the last deployed ancestor');
+  fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (R-031: checked since the last deployed commit, from the Actions API)');
+
+
