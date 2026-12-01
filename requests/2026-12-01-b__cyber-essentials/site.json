@@ -1,0 +1,11 @@
+{
+  "label": "cyber-essentials",
+  "group": "standards",
+  "repo_label": "Cyber-Essentials",
+  "title": "Cyber Essentials, as data",
+  "description": "The UK Cyber Essentials scheme as data, with tools for end users and consultants and five designs, worked fractally and forkable. Not an official IASME or NCSC site.",
+  "kind": "owner",
+  "keeper": "b.cyber-essentials@SovereignWebsite.dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in b.cyber-essentials's session (https://claude.ai/code/session_01Kw9UwFHAPqhPxFKNShwLpz), 1 Dec 2026: \"option 1, use cyber-essentials.standards.sovereignweb.site\"; 21:07 UTC \"yes the factory needs to created it\"; 21:08 UTC \"the site for the AgileCell__Security__Cyber-Essentials should also exist since that is the site that covers the work done by this cell\". Relayed by b.cyber-essentials."
+}
