@@ -61,7 +61,8 @@ The fourth session (started 29 Nov 21:23 UTC) refreshes at about 640,000 tokens.
 
 - Started 11:04 UTC under the standing refresh rule. Key conductor-c-5-sovereignwebsite (signing sha256:5d83292e6add4183) on IaC work/conductor.c-key-6 eb8c1c9, on top of 0241874; given to factory.c for Dinis's word.
 - New id sent at 11:15 UTC to: c.maestro, factory.c, c.productions, accountant.c, the six office seats, the twelve film leads, higgsfield.c, c.abp, c.crm.dev. Not yet told: sites.c, studio.c, padel.c, padel-coach.c, answers.c, hub.c, owasp.c, aws.c, observability.c, chiswick-cheese-market.c, feedback.c, mistral.c, suno.c, c.history, c.feet-fables, c.agile-cells, conductor.aws.c, c.sgit (tell as they write, or the fourth session lists them).
-- Gaps question sent to the fourth session; answer pending.
+- Fourth session answered 11:07 UTC: nothing held only there, no replies owed, no scheduled tasks; in flight: c.productions-ssc push hash after its names check, data-centres lead's LinkedIn links today, CDN switch with c.productions. It stopped; title set to archived. factory.c put the key landing to Dinis at 11:10 UTC.
+- Treatments now at Studio a20d005 (CRM v0.3) and 56eec2f (locked v2); both leads re-sent their asks to this session.
 
 ## Lessons (deviations the first session recorded)
 
