@@ -1816,7 +1816,7 @@
       "role": "Conductor of the SovereignWebsite sessions on account C, the twin of conductor.b and conductor.d. Third session (successor at the 29 Nov refresh). A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 29 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-11-29",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
       "fingerprint": "sha256:09ea1d865c14b6f5",
       "signing_fingerprint": "sha256:51cd8d2ae7e2b060",
@@ -1827,6 +1827,31 @@
         "label": "conductor-c-sovereignwebsite",
         "fingerprint": "sha256:09ea1d865c14b6f5",
         "signing_fingerprint": "sha256:51cd8d2ae7e2b060"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      },
+      "retired": "2026-11-29",
+      "retired_note": "Session refreshed at about 566,000 tokens under Dinis's standing refresh rule; a fresh session takes over. Retired by conductor.c's third session."
+    },
+    {
+      "id": "conductor-c-4-sovereignwebsite",
+      "agent": "conductor.c@SovereignWebsite.dinis",
+      "role": "Conductor of the SovereignWebsite sessions on account C, the twin of conductor.b and conductor.d. Fourth session (successor at the 29 Nov evening refresh). A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 29 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-29",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwBmtg1sRfbRHgRvpLL",
+      "fingerprint": "sha256:62f2fd6617b392df",
+      "signing_fingerprint": "sha256:06115c7f82ec16d3",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAm9aj3FDpaAkL8JZYWv55\n1b3qPIE9/vClBdy5yS8CTvUmTUIJrYenkXsmGo6Gp8BhBr4aWnyMFCWNsdus2XDz\nNVQXUhWU3mNU4Sc2Ahrc/QNJx2wV9fUWRXPzwu+RUKTfMbEpMiRiU9oc4M7jXqGm\nrJEXF2OGemChXqbMhJcAQHJGEHO7GMWJpjnJJXRDbjHzDv1mxpWUpw2NLuNiROx7\nCTqK/KjVGOUHiI3oPQ+ZWNkD2Dw0AXTPUwfmbpke64cGjNT50u5iaVz/wLffkZXz\nnsabw1+AAlGwptN+Ob2kfu0Asrp9ItTJGPY/dauhwqodEtLg3MXg0R+SkPmAdo0o\nmJxv2QnFkS7v5YyYXBmwD/0G/dGCoPYc1spquDskk/yBZ0M7cTzqdtWJ05sKKHES\nfT30LLw1PzVmZc1XigNobYTjNHgpuNoZD0sV7iA5V6hprOJOiCLooGqjHnibJx+L\n30O0qp/tUo6ZAc9VYNwFIAzEpsMf88NBN71cpqZdVMgTxVCIAH2kWTjdHUePBE6H\nYnEskkLp9VCkUUoMyCjUjtZepBlaX0f3GzeS6KE+sRMizhA+kqmXDav1FFQIV0Ua\nyQWvUvT8A3hO18/48nD+AGsv6azQ5KgIGdro2ly3BrCg2LLzygzIng3u1clkwRkh\nscwg5ajrC1Cg8FE2hBIBMLsCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnXnZ7alM3d7BJwgaUL5i9Eaz7qlC\nXHhhqmekYoHt+k0ei2hUiNcOq0tRXI0DgH7TnRWqwt7oCFk1m3OGfg5Wsw==\n-----END PUBLIC KEY-----\n",
+        "label": "conductor-c-sovereignwebsite",
+        "fingerprint": "sha256:62f2fd6617b392df",
+        "signing_fingerprint": "sha256:06115c7f82ec16d3"
       },
       "ssh_signing": {
         "from": "bundle.sign",
