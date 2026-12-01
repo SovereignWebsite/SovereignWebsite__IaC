@@ -1,0 +1,11 @@
+{
+  "label": "decisions-crm",
+  "group": "agents",
+  "repo_label": "Decisions-CRM",
+  "agent": "cl-1.crm.decisions@SovereignWebsite.dinis",
+  "title": "cl-1.crm.decisions",
+  "description": "The CRM's decisions seat: the decisions the CRM team asks of Dinis, built on the thinking in Site__Agent__Decisions, which it reads as a guest.",
+  "kind": "owner",
+  "pages": false,
+  "source": "Dinis Cruz, in cl-1.conductor.crm's session (account A, 1 Dec 2026 14:18 UTC): \"one of the agents that we might also need to add here is to this team is the decision agents. And this is a good example of you can have a CRM decision agents that is actually also leveraging the site _ agent _ decisions, because fundamentally it just was like having a dev, almost as a guest\"; relayed by cl-1.maestro."
+}
