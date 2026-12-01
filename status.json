@@ -1,7 +1,7 @@
 {
   "agent": "conductor.b@SovereignWebsite.dinis",
   "session": "https://claude.ai/code/session_01Kw9UwBrWEfUnBbb4gCS9cg",
-  "updated": "2026-12-01T20:02Z",
+  "updated": "2026-12-01T20:07Z",
   "state": "Go-to-market week: account B is the Sovereign Website account (Dinis, 23 Nov). Plan: board/2026-11-23__go-to-market-week.md",
   "done": [
     "Factory: policy, organisation and DNS as code; Checks, Org apply (hourly), DNS apply, Org status",
@@ -194,7 +194,7 @@
     "Bulletins (1 Dec): Dinis to choose language (English, Portuguese or both), the playlist name (in soundcloud.b's session), the video format and daily Higgsfield spend (138 to 205 credits a video with lip-sync, about 70 to 105 with a one-off idle clip, about 5 stills only; balance 1,660), and the 37-credit idle-clip test. Also: 5,556 ElevenLabs credits used since 30 Nov not logged by elevenlabs.b or soundcloud.b; accountant.b asked",
     "Audio hand-over: Fresh From the Blocks episodes 1 to 7 are public on SoundCloud and in an album at Dinis's word in soundcloud.b's session; whether episode files move through a shared vault is still open",
     "Leaked SG/Send links (b.social, 1 Dec): two Padel tour transfer links (Dinis's approved draft tour film v0.5) were committed in Site__Agent__Social dev 9b47095 (public), removed in the next commit but still in history. Dinis: expire the two transfers (conductor.b's suggestion: expiring is enough; rewriting public history cannot recall copies already fetched) or rewrite history. Guidance now says never write a link key in a repository (board/workflow/2026-12-01__downloading-sg-send-links.md)",
-    "Buffer route (b.social, 1 Dec): Showreel 1 and the Padel tour need a non-Git route to Buffer"
+    "Publishing for account B (1 Dec): the route to Buffer already exists on account C (Site__Platform__Instagram film-release.yml and instagram-post.yml, drafts first; guide Site__Agent__Studio site/productions/social-posting/facts.md). What remains for Dinis: who sends for account B (B agents hand films to instagram.c on C, or B gets its own sender), for Showreel 1 and the Padel tour first"
   ],
   "decisions": [
     "Dinis, 20 Nov 2026 ~08:40 UTC: yes to pipeline-demo.sovereignwebsite.site (requests/2026-11-20__pipeline-demo)",
