@@ -1970,6 +1970,29 @@
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       }
+    },
+    {
+      "id": "dev-2-aws-a-sovereignwebsite-2",
+      "agent": "dev.2.aws.a@SovereignWebsite.dinis",
+      "role": "Developer 2 on account A (AWS Platform programme): the API layer in site/api/ and the twin, to architect.aws.a's designs. Fresh session of 23 November 2026 ~15:45 UTC at Dinis Cruz's word; follows the retired dev-2-aws-a-sovereignwebsite (A3), which held the previous session's key (sha256:94ed2eea80dc6550). This key signs this session's commits since 23 November 16:05 UTC.",
+      "how": "Made by the agent in its own session on 23 November 2026 with sgit pki keygen; public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-11-23",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtQpZ4nNt6XniKN2YHr",
+      "fingerprint": "sha256:b78d18144e1f9c1a",
+      "signing_fingerprint": "sha256:0b36e70744cf37f1",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAvAw/KXuKASUp3LlqXxf/\n/488xtw2WiMQz2WWThnfLYIvfsySazEb0gRKarjRiCNsmKwZkJss6up2awmlZLrH\n+SYBksmuBc2HRoINeY/QddT0PhfXw41dfIH3OMrgkEz7z5sIUnsI01/DRkEMC5mW\nRx99u+FTd/HtZL/qJqahTWOLvG3MDr7SmcSbiw8rLagA5u8O5q2ZfDy8nVuaRde0\nxOQ8oKZfAI+FkKq1rg2CUrIeLIv051L40JnUreQy/sLkHc3jY68ngVfN+EFK8cxT\nBwPxF9T+hE0ZEpK7D9CSox5Phpn//Flb5ikftD80hhuhCJJWfXMQc8aPByNafLzQ\nYbRE+XteKLZd32bJkQ/Qd6eAsVXWB+jNoiQ8ZurtAW+zT763qctfzM3BCX/RkHUN\nbzqw+eU/75hzfv2/UshBOldOUUfv4QndTH2Vvj7PrPQgNOHOUzetTTozDc/yW2XI\nU9htfNWA4tx8byiKF0GK0oEFPMce0mLDcWy13DfqON3FpcvjRTxf7YuHrrLzKqoF\nTMOcSh/lz7okXka7sfYHhmOWNKeq7mGfwBdfR6oi3ga1aSZGlDJBBC8AGvrqsDXB\nSIAHy5c9BUbH7rYB4MIfBBgGEnEZ6ukzlPxsyCIPGTA0SaLQJrMoRcX8XUYVDaAp\nlhcemFM5xcxlBtxDHnxSUTECAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE4mYKmgp4aO8SilVAqPyhkVoFv6eD\nI3TrQYl5A1gAsaYjHsfQE1Cf3qCnI/BQGCQ/PlW1WogMcGaG+JqNZ+mXGw==\n-----END PUBLIC KEY-----\n",
+        "label": "dev.2.aws.a@SovereignWebsite.dinis",
+        "fingerprint": "sha256:b78d18144e1f9c1a",
+        "signing_fingerprint": "sha256:0b36e70744cf37f1"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }
