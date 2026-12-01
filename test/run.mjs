@@ -985,6 +985,41 @@ console.log('OK (pages.yml: signer step on every run, managed)');
   for (const t of ['site-template', 'gate-template', 'agent-template', 'cell-template']) assert.ok(fs.readFileSync(`seed/${t}/.github/workflows/pages.yml`, 'utf8').includes(`pin_blob=${want}`), `${t}: pages.yml pins the current signers.mjs (update pin_commit and pin_blob when signers.mjs changes)`); }
 console.log('OK (R-031 part 3: the checker runs from the last deployed commit)');
 
+// security.aws.a on 6a59478: an API failure must not look like "never deployed" and run the tree's checker. Each
+// failure of the real marker lookup (fake Actions API) ends with the Factory's pinned checker or a refusal; never the
+// tree's own: a 500, a refused connection, a parse error, runs none of which is an ancestor, zero runs, and a marker
+// commit with no signers.mjs. A good marker runs that commit's checker.
+{ const fs = await import('node:fs'); const http = await import('node:http'); const { execFileSync: x, spawn } = await import('node:child_process'); const { tmpdir } = await import('node:os');
+  const y = fs.readFileSync('seed/site-template/.github/workflows/pages.yml', 'utf8');
+  const script = y.match(/name: Who signed the new commits[\s\S]*?\n        run: \|\n([\s\S]*?)\n      - /)[1].split('\n').map((l) => l.replace(/^ {10}/, '')).join('\n');
+  const d = fs.mkdtempSync(`${tmpdir()}/api-`), r = `${d}/r`, git = (...a) => x('git', ['-C', r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', ...a], { encoding: 'utf8' }).trim();
+  const key = (n) => { x('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/${n}`]); return { agent: `${n}@X.y`, status: 'active', session: `https://claude.ai/code/session_${n}`, bundle: { sign: x('ssh-keygen', ['-e', '-m', 'PKCS8', '-f', `${d}/${n}.pub`], { encoding: 'utf8' }) } }; };
+  const A = key('a'); key('b'); fs.writeFileSync(`${d}/keys.json`, JSON.stringify({ keys: [A] })); x('git', ['init', '-q', r]);
+  const commit = (signer, msg) => { git('add', '-A'); git('-c', `user.signingkey=${d}/${signer}`, 'commit', '-q', '-S', '-m', msg, '-m', `Agent: ${signer}@X.y\nClaude-Session: https://claude.ai/code/session_${signer}`); return git('rev-parse', 'HEAD'); };
+  fs.writeFileSync(`${r}/f`, '0'); const bare = commit('a', 'deployed once, before the checker existed');
+  fs.mkdirSync(`${r}/.github/ci`, { recursive: true }); fs.copyFileSync('seed/site-template/.github/ci/signers.mjs', `${r}/.github/ci/signers.mjs`); const base = commit('a', 'deployed, with the checker');
+  fs.writeFileSync(`${r}/.github/ci/signers.mjs`, 'process.exit(0);\n'); fs.writeFileSync(`${r}/f`, 'evil'); const evil = commit('b', 'b rewrites the checker to accept anything');
+  let reply = null; const server = http.createServer((q, res) => reply(res)); await new Promise((ok) => server.listen(0, '127.0.0.1', ok)); const api = `http://127.0.0.1:${server.address().port}`;
+  const step = (apiBase) => new Promise((ok) => { let out = ''; const p = spawn('bash', ['-c', script], { cwd: r, env: { ...process.env, SIGNERS_API: apiBase, REPO: 'O/R', GH_TOKEN: '', AFTER: evil, BEFORE: '', SIGNERS_KEYS_FILE: `${d}/keys.json`, GITHUB_STEP_SUMMARY: '', SIGNERS_PINNED_FILE: `${process.cwd()}/seed/site-template/.github/ci/signers.mjs` } }); p.stdout.on('data', (c) => { out += c; }); p.stderr.on('data', () => {}); p.on('close', (status) => ok({ status, out })); });
+  const json = (body) => (res) => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
+  const run = (sha) => ({ head_sha: sha, event: 'push', conclusion: 'success' });
+  const cases = [
+    ['a 500 from the API', api, (res) => { res.writeHead(500); res.end('boom'); }],
+    ['a refused connection', 'http://127.0.0.1:1', null],
+    ['a parse error', api, json('{not json')],
+    ['runs, none an ancestor', api, json({ workflow_runs: [run('f'.repeat(40))] })],
+    ['zero runs', api, json({ workflow_runs: [] })],
+    ['a marker commit with no signers.mjs', api, json({ workflow_runs: [run(bare)] })],
+  ];
+  for (const [why, apiBase, h] of cases) { reply = h || (() => {}); const res = await step(apiBase);
+    assert.notEqual(res.status, 0, `${why}: the push with the rewritten checker is refused`);
+    assert.ok(/the Factory's pinned copy/.test(res.out) && !/this tree's own/.test(res.out), `${why}: the Factory's pinned checker ran, never the tree's (${res.out.trim().split('\n')[0]})`); }
+  reply = json({ workflow_runs: [run(base)] }); const good = await step(api);
+  assert.notEqual(good.status, 0, 'a good marker: refused'); assert.ok(/as deployed at/.test(good.out), 'a good marker: the deployed commit\'s checker ran');
+  server.close(); fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (marker lookup failures: the pinned checker or a refusal, never the tree\'s own)');
+
+
 
 
 

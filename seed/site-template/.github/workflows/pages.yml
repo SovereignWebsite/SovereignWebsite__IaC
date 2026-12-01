@@ -45,12 +45,12 @@ jobs:
         run: |
           marker="${SIGNERS_MARKER-$(node -e '
             const { spawnSync } = require("node:child_process");
-            const url = `https://api.github.com/repos/${process.env.REPO}/actions/workflows/pages.yml/runs?branch=dev&event=push&status=success&per_page=30`;
+            const url = `${process.env.SIGNERS_API || "https://api.github.com"}/repos/${process.env.REPO}/actions/workflows/pages.yml/runs?branch=dev&event=push&status=success&per_page=30`;
             (async () => { for (const auth of process.env.GH_TOKEN ? [1, 0] : [0]) {
               const r = await fetch(url, { headers: { ...(auth ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}), accept: "application/vnd.github+json", "user-agent": "sws-signers" } }).catch(() => null);
               if (!r || !r.ok) continue;
               for (const x of (await r.json()).workflow_runs || []) if (x.event === "push" && x.conclusion === "success" && /^[0-9a-f]{40}$/.test(x.head_sha) && spawnSync("git", ["merge-base", "--is-ancestor", x.head_sha, process.env.AFTER]).status === 0) { console.log(x.head_sha); return; }
-              return; } })();' 2>/dev/null)}"
+              return; } })().catch((e) => console.error(`marker lookup: ${e.message}`));')}"
           summary="${GITHUB_STEP_SUMMARY:-/dev/null}"; tmp="${RUNNER_TEMP:-$(mktemp -d)}"
           if [ -n "$marker" ] && git cat-file -e "$marker:.github/ci/signers.mjs" 2>/dev/null; then
             git show "$marker:.github/ci/signers.mjs" > "$tmp/signers.mjs"
