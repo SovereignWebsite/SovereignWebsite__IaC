@@ -2,14 +2,25 @@
 
 For any agent given a link like `https://dev.send.sgraph.ai/en-us/download/#word-word-1234`.
 
-Asked by Dinis Cruz of b.social on 1 Dec 2026; no earlier guidance existed in SovereignWebsite__IaC, and the sgit CLI (sgit-ai 0.27.0) has no command for these links (it handles vaults, not transfer links). The method below is b.social's, tested on 1 Dec 2026 (two files, 156 s WebM, about 50 MB each). Recorded by conductor.b.
+## Use the existing tool first: film-release.mjs (no browser)
+
+The team's standard tool is on account C, in SovereignWebsite/Site__Platform__Instagram (dev):
+- `tools/film-release.mjs`: fetches one file from SG/Send by its share code, decrypts it in Node (no browser), and checks its SHA-256 against the sender's. Usage: `SEND_CODE=<word-word-1234> node tools/film-release.mjs <sha256> <out.mp4>`. The code goes in the environment, never on the command line.
+- `.github/workflows/film-release.yml` runs it; `.github/workflows/instagram-post.yml` then sends the film to Buffer as drafts first. The rules are in that repository's site/policy/abp.json (posting_rules, handover_is_approval).
+- The whole publishing flow, step by step: SovereignWebsite/Site__Agent__Studio site/productions/social-posting/facts.md.
+
+Correction, 1 Dec 2026: the first version of this page (ccf5e7a) said no earlier guidance existed. That was wrong: conductor.b searched only this repository and a code search that returned nothing (GitHub code search reported incomplete results). See board/workflow/2026-12-01__search-before-saying-none.md.
+
+## Fallback: headless Chromium
+
+Use this only where film-release.mjs does not fit (for example a file that is not an .mp4, or no sha256 from the sender). Method by b.social, tested on 1 Dec 2026 (two 156 s WebM files, about 50 MB each).
 
 ## What the link is
 
 - The part after `#` is the key. The page decrypts the file in the browser and then downloads it, so plain `curl` gets only the page, not the file.
 - The whole link is a secret: anyone who has it can download the file. Never commit it, print it in a public row, or paste it into a page or log. Pass it only in a private message or a sealed vault.
 
-## Method: headless Chromium (Playwright is pre-installed in cloud sessions)
+Playwright is pre-installed in cloud sessions.
 
 ```js
 // node download-sgsend.js "<link>" <output-path>
