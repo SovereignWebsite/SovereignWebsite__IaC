@@ -588,7 +588,10 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.deepEqual(M.staleFiles('seed/site-template', { [f]: 'a'.repeat(40) }), { stale: [], kept: [f] }, 'a keeper\'s own change is kept and reported');
   const one = org.repos.find((r) => r.seed) || null;
   if (one) { const liveOne = { [one.name]: { ...org.defaults, ...one, default_branch: 'dev', has_dev: true, has_pages: !!one.pages, cname: one.cname ?? null, https_enforced: true, teams: one.teams || {}, protected: true, seed_missing: [], managed_shas: { [f]: old } } };
-    assert.ok(!(org.refresh_managed || []).length, 'org/repos.json lists no site for refresh until the survey (gate off by default)');
+    // Sites are listed for refresh one by one, by Dinis (first: Site__Platform__AWS__Roles, 2782dc2, for the signer pin).
+    const { load: loadReqs, repos: reqRepos } = await import('../build/requests.mjs');
+    const named = new Set([...org.repos, ...reqRepos(loadReqs('requests').requests)].map((r) => r.name));
+    assert.ok((org.refresh_managed || []).every((n) => named.has(n)), 'org/repos.json refresh_managed names only repositories it knows');
     const pl0 = plan({ ...org, repos: [one], refresh_managed: undefined }, liveOne);
     assert.ok(!pl0.actions.some((a) => a.action === 'repo.refresh_managed'), 'a site not listed in refresh_managed is not refreshed');
     assert.ok(pl0.notes.some((n) => n.includes('refresh_managed')), 'and the waiting refresh is reported');
