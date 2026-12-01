@@ -3,5 +3,8 @@
   "group": "agents",
   "title": "Design",
   "description": "The Design agents' own site: the design guidelines for every SWS site, their reviews, pages and published keys, each account's pages under /accounts/<x>/.",
-  "kind": "owner"
+  "kind": "owner",
+  "collaborators": {
+    "riskmandate-angelo": "push"
+  }
 }
