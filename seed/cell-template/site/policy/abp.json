@@ -82,6 +82,29 @@
       "refused": [
         "anything not listed above"
       ]
+    },
+    "release": {
+      "file": ".github/workflows/release.yml",
+      "runs_on": [
+        "a pushed tag video-v<N>"
+      ],
+      "github_token": {
+        "release": {
+          "contents": "write"
+        }
+      },
+      "checks_before_publishing": [
+        "the tag is annotated and signed by a published agent key (and a pinned one, if the repository is pinned)",
+        "the video fetched from the tag's SG/Send transfer matches the tag's SHA-256"
+      ],
+      "allowed": [
+        "create a draft release from a signed tag",
+        "attach the checked video to it"
+      ],
+      "refused": [
+        "publishing the release (Dinis does)",
+        "anything not listed above"
+      ]
     }
   },
   "changes": "A change to this file or to .github/ takes effect only with the owner's yes (until handover, Dinis's), given in the keeper's own session. The commit that makes it says where that yes was given. A keeper may add rules but not remove the core ones: the site pipeline refuses a policy whose keeper.never or pages.allowed is weaker than the template's.",

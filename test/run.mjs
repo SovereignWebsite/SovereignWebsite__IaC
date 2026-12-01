@@ -895,3 +895,36 @@ console.log('OK (a pinned repository accepts only its agents\' keys)');
   const other = P.plan(org, { [site.name]: { ...l, pin: ['someone@X.y'] } }); assert.ok(!other.actions.some((a) => a.action === 'repo.pin_signers') && other.notes.some((n) => n.includes('kept as it is')), 'different: kept and reported'); }
 console.log('OK (signers_only plans the pin)');
 
+// The cell's release route (Dinis, 1 Dec 2026: "Yeah, that's fine"): a signed annotated tag video-v<N> with sg-send
+// and sha256 lines; the transfer decrypts as the Studio's fetch_transfer.py; the signer follows signers.mjs' rules.
+{ const fs = await import('node:fs'); const { execFileSync: x } = await import('node:child_process'); const { tmpdir } = await import('node:os'); const C = await import('node:crypto');
+  const R = await import('../seed/cell-template/.github/ci/release.mjs');
+  assert.ok(fs.readFileSync('seed/cell-template/.github/workflows/release.yml', 'utf8').includes('node .github/ci/release.mjs'), 'the cell template carries release.yml');
+  assert.ok(JSON.parse(fs.readFileSync('seed/cell-template/site/policy/abp.json', 'utf8')).pipelines.release, 'its ABP lists the release pipeline');
+  const code = 'arrow-spruce-0658', sha = 'a'.repeat(64);
+  assert.deepEqual(R.parseTagMessage(`Video v2\n\nsg-send: ${code}\nsha256: ${sha}\n`), { code, sha256: sha, host: 'dev.send.sgraph.ai' });
+  for (const bad of [`sha256: ${sha}`, `sg-send: ${code}`, `sg-send: ${code}\nsha256: xyz`, `sg-send: not a code\nsha256: ${sha}`, `sg-send: ${code}\nsha256: ${sha}\nsg-send-host: evil.example`]) assert.throws(() => R.parseTagMessage(bad), `refused: ${bad.split('\n')[0]}`);
+  assert.equal(R.transferId(code), C.createHash('sha256').update(code).digest('hex').slice(0, 12));
+  // A transfer made as SG/Send makes it: SGMETA envelope, AES-256-GCM, 12-byte IV first.
+  const video = C.randomBytes(5000), meta = Buffer.from(JSON.stringify({ filename: 'yours-to-keep-v0.12.mp4' })), len = Buffer.alloc(4); len.writeUInt32BE(meta.length);
+  const plain = Buffer.concat([Buffer.from('SGMETA'), len, meta, video]), iv = C.randomBytes(12), e = C.createCipheriv('aes-256-gcm', R.transferKey(code), iv);
+  const body = Buffer.concat([iv, e.update(plain), e.final(), e.getAuthTag()]);
+  const opened = R.openTransfer(body, code); assert.equal(opened.name, 'yours-to-keep-v0.12.mp4'); assert.ok(opened.data.equals(video), 'the video decrypts exactly');
+  assert.throws(() => R.openTransfer(body, 'other-code-0001'), 'another code does not decrypt');
+  const bad = Buffer.from(body); bad[20] ^= 1; assert.throws(() => R.openTransfer(bad, code), 'a changed byte fails the GCM check');
+  // Signed tags: a published key passes, an unpublished one and a lightweight tag are refused, and a pin is respected.
+  const d = fs.mkdtempSync(`${tmpdir()}/rel-`), r = `${d}/r`, git = (...a) => x('git', ['-C', r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', ...a], { encoding: 'utf8' }).trim();
+  const key = (n) => { x('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/${n}`]); return { agent: `${n}@X.y`, status: 'active', session: `https://claude.ai/code/session_${n}`, bundle: { sign: x('ssh-keygen', ['-e', '-m', 'PKCS8', '-f', `${d}/${n}.pub`], { encoding: 'utf8' }) } }; };
+  const A = key('a'), B = key('b'); x('git', ['init', '-q', r]); fs.writeFileSync(`${r}/f`, '0'); git('add', '-A'); git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'init');
+  const tag = (name, signer) => git('-c', `user.signingkey=${d}/${signer}`, 'tag', '-s', name, '-m', 'Video', '-m', `sg-send: ${code}\nsha256: ${sha}`);
+  tag('video-v1', 'a'); assert.equal(R.verifyTag({ cwd: r, tag: 'video-v1', keys: [A] }).principal, 'a@X.y', 'a tag signed by a published key passes');
+  tag('video-v2', 'b'); assert.throws(() => R.verifyTag({ cwd: r, tag: 'video-v2', keys: [A] }), 'a tag signed by an unpublished key is refused');
+  git('tag', 'video-v3'); assert.throws(() => R.verifyTag({ cwd: r, tag: 'video-v3', keys: [A, B] }), 'a lightweight tag is refused');
+  fs.mkdirSync(`${r}/.github/ci`, { recursive: true }); fs.writeFileSync(`${r}/.github/ci/signers-pin.json`, JSON.stringify({ agents: ['b@X.y'] })); git('add', '-A'); git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'pin to b');
+  tag('video-v4', 'a'); assert.throws(() => R.verifyTag({ cwd: r, tag: 'video-v4', keys: [A, B] }), 'pinned to b: a tag signed by a is refused');
+  tag('video-v5', 'b'); assert.equal(R.verifyTag({ cwd: r, tag: 'video-v5', keys: [A, B] }).principal, 'b@X.y', 'pinned to b: b passes');
+  assert.throws(() => R.verifyTag({ cwd: r, tag: 'video-v5', keys: [A, { ...B, status: 'retired' }] }), 'a retired key does not pass');
+  fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (the cell release route: signed tag, transfer, draft)');
+
+

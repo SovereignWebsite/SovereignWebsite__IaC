@@ -1,0 +1,29 @@
+name: Release
+# A DRAFT GitHub Release for an approved video, from a signed tag video-v<N> (see RELEASES.md and .github/ci/release.mjs).
+# The tag's message carries the SG/Send code and the video's SHA-256; the signer must be a published agent key (and a
+# pinned one, if this repository is pinned). Dinis publishes the draft. Seeded by SovereignWebsite__IaC.
+# Dinis Cruz, 1 Dec 2026 01:07 UTC in cl-1.maestro's session: "Yeah, that's fine. Everything is public here."
+on:
+  push:
+    tags: ['video-v*']
+permissions:
+  contents: write
+concurrency: release-${{ github.ref_name }}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the annotated tag itself
+        run: git fetch --force --no-tags origin "+refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the tag, fetch and check the video, make a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: node .github/ci/release.mjs "$GITHUB_REF_NAME"
