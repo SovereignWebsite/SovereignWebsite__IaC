@@ -933,7 +933,7 @@ console.log('OK (R-031: checked since the last deployed commit, from the Actions
     assert.ok(!/event_name == 'push'/.test(y), `${t}: the signer step is not skipped on runs started by hand`); }
   assert.ok(M.managedFor('seed/site-template').includes(f) && M.managedFor('seed/agent-template').includes(f), 'pages.yml is managed');
   assert.ok(!M.managedFor('seed/site-template').includes('CLAUDE.md') && M.managedFor('seed/agent-template').includes('CLAUDE.md'), 'CLAUDE.md stays managed only in the agent seed');
-  const old = (seed) => x('git', ['log', '--format=%H', '-1', '--', `seed/${seed}/${f}`], { encoding: 'utf8' }).trim();
+  const old = (seed) => x('git', ['log', '--format=%H', '--reverse', '--', `seed/${seed}/${f}`], { encoding: 'utf8' }).trim().split('\n')[0];
   const blob = (b) => M.blobSha(Buffer.from(b));
   const siteOld = x('git', ['show', `${old('site-template')}:seed/site-template/${f}`]);
   assert.deepEqual(M.staleFiles('seed/site-template', { [f]: blob(siteOld) }).stale, [f], 'an earlier site-template pages.yml is refreshed');
@@ -943,6 +943,33 @@ console.log('OK (R-031: checked since the last deployed commit, from the Actions
   assert.deepEqual(M.staleFiles('seed/agent-template', { [f]: blob(fill(agentOld, vars, f)) }, undefined, vars).stale, [f], 'an earlier agent-template pages.yml, filled, is refreshed');
   assert.ok(M.seedContent('seed/agent-template', f, vars).toString().includes("AGENT: 'x.a@Y.z'"), 'and the refresh is filled with the site\'s own agent'); }
 console.log('OK (pages.yml: signer step on every run, managed)');
+
+// R-031 part 3 (R-009): the checker runs from the last deployed commit, not the tree under test. The real shell block
+// from pages.yml is run: a push that rewrites signers.mjs to accept anything, or removes the pin, is still refused.
+{ const fs = await import('node:fs'); const { execFileSync: x, spawnSync } = await import('node:child_process'); const { tmpdir } = await import('node:os');
+  const y = fs.readFileSync('seed/site-template/.github/workflows/pages.yml', 'utf8');
+  const m = y.match(/name: Who signed the new commits[\s\S]*?\n        run: \|\n([\s\S]*?)\n      - /); assert.ok(m, 'pages.yml has the signer step');
+  const script = m[1].split('\n').map((l) => l.replace(/^ {10}/, '')).join('\n');
+  const d = fs.mkdtempSync(`${tmpdir()}/trusted-`), r = `${d}/r`, git = (...a) => x('git', ['-C', r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', ...a], { encoding: 'utf8' }).trim();
+  const key = (n) => { x('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/${n}`]); return { agent: `${n}@X.y`, status: 'active', session: `https://claude.ai/code/session_${n}`, bundle: { sign: x('ssh-keygen', ['-e', '-m', 'PKCS8', '-f', `${d}/${n}.pub`], { encoding: 'utf8' }) } }; };
+  const A = key('a'), B = key('b'); fs.writeFileSync(`${d}/keys.json`, JSON.stringify({ keys: [A, B] }));
+  x('git', ['init', '-q', r]); fs.mkdirSync(`${r}/.github/ci`, { recursive: true });
+  fs.copyFileSync('seed/site-template/.github/ci/signers.mjs', `${r}/.github/ci/signers.mjs`);
+  fs.writeFileSync(`${r}/.github/ci/signers-pin.json`, JSON.stringify({ agents: ['a@X.y'] }));
+  const commit = (signer, msg) => { git('add', '-A'); git('-c', `user.signingkey=${d}/${signer}`, 'commit', '-q', '-S', '-m', msg, '-m', `Agent: ${signer}@X.y\nClaude-Session: https://claude.ai/code/session_${signer}`); return git('rev-parse', 'HEAD'); };
+  const base = commit('a', 'deployed, pinned to a');
+  const step = (head, marker) => spawnSync('bash', ['-c', script], { cwd: r, encoding: 'utf8', env: { ...process.env, SIGNERS_MARKER: marker, AFTER: head, BEFORE: '', SIGNERS_KEYS_FILE: `${d}/keys.json`, REPO: '', GH_TOKEN: '', GITHUB_STEP_SUMMARY: '' } });
+  fs.writeFileSync(`${r}/.github/ci/signers.mjs`, 'process.exit(0);\n'); fs.rmSync(`${r}/.github/ci/signers-pin.json`); fs.writeFileSync(`${r}/f`, 'x');
+  const evil = commit('b', 'b rewrites the checker to accept anything and drops the pin');
+  const own = spawnSync('node', ['.github/ci/signers.mjs', '', evil], { cwd: r, encoding: 'utf8', env: { ...process.env, SIGNERS_KEYS_FILE: `${d}/keys.json` } });
+  assert.equal(own.status, 0, 'the tree\'s own checker, rewritten, lets it through (the hole)');
+  const res = step(evil, base); assert.notEqual(res.status, 0, 'run from the deployed commit, the rewritten checker and the dropped pin do not count');
+  assert.ok(/as deployed at/.test(res.stdout), 'and the summary says which checker ran');
+  git('reset', '-q', '--hard', base); fs.writeFileSync(`${r}/f`, 'ok'); const fine = commit('a', 'an ordinary change by a');
+  assert.equal(step(fine, base).status, 0, 'an ordinary signed change by the pinned agent passes');
+  fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (R-031 part 3: the checker runs from the last deployed commit)');
+
 
 
 

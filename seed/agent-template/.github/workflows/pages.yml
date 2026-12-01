@@ -42,7 +42,28 @@ jobs:
           REPO: ${{ github.repository }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
-        run: node .github/ci/signers.mjs "$BEFORE" "$AFTER"
+        # The checker runs from the last deployed commit (the head of the newest successful push-started run of this
+        # workflow that is an ancestor of this one), never from the tree under test, so a push that edits signers.mjs
+        # or the signer pin is judged by the code already live (R-031 part 3, R-009; security.aws.a, 1 Dec 2026).
+        # Only a site never deployed uses its own tree's checker.
+        run: |
+          marker="${SIGNERS_MARKER-$(node -e '
+            const { spawnSync } = require("node:child_process");
+            const url = `https://api.github.com/repos/${process.env.REPO}/actions/workflows/pages.yml/runs?branch=dev&event=push&status=success&per_page=30`;
+            (async () => { for (const auth of process.env.GH_TOKEN ? [1, 0] : [0]) {
+              const r = await fetch(url, { headers: { ...(auth ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}), accept: "application/vnd.github+json", "user-agent": "sws-signers" } }).catch(() => null);
+              if (!r || !r.ok) continue;
+              for (const x of (await r.json()).workflow_runs || []) if (x.event === "push" && x.conclusion === "success" && /^[0-9a-f]{40}$/.test(x.head_sha) && spawnSync("git", ["merge-base", "--is-ancestor", x.head_sha, process.env.AFTER]).status === 0) { console.log(x.head_sha); return; }
+              return; } })();' 2>/dev/null)}"
+          summary="${GITHUB_STEP_SUMMARY:-/dev/null}"; tmp="${RUNNER_TEMP:-$(mktemp -d)}"
+          if [ -n "$marker" ] && git cat-file -e "$marker:.github/ci/signers.mjs" 2>/dev/null; then
+            git show "$marker:.github/ci/signers.mjs" > "$tmp/signers.mjs"
+            echo "Checker: .github/ci/signers.mjs as deployed at ${marker:0:12}" | tee -a "$summary"
+            SIGNERS_TRUSTED_REV="$marker" node "$tmp/signers.mjs" "$BEFORE" "$AFTER"
+          else
+            echo "Checker: no deployed commit found, so this tree's own .github/ci/signers.mjs" | tee -a "$summary"
+            node .github/ci/signers.mjs "$BEFORE" "$AFTER"
+          fi
       - id: version
         name: Work out the next version from the tags
         run: |

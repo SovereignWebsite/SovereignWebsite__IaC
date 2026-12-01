@@ -93,7 +93,7 @@ const fp = (k) => { try { return `sha256:${createHash('sha256').update(createPub
 const lines = (s) => (s ? s.split('\n').map((x) => x.trim()).filter(Boolean) : []);
 
 // keys: the Factory's team/keys.json entries. personVerified(sha): { verified, login } from GitHub, for commits with no Agent:.
-export async function checkSigners({ cwd = process.cwd(), before, after, keys, personVerified, since = null }) {
+export async function checkSigners({ cwd = process.cwd(), before, after, keys, personVerified, since = null, trusted = null }) {
   const git = (...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
   // A push that creates the branch (before all zeros) checks its whole history; a force push whose old head is gone checks only the new head.
   const known = (r) => { try { git('rev-parse', '--verify', '--quiet', `${r}^{commit}`); return true; } catch { return false; } };
@@ -148,7 +148,9 @@ export async function checkSigners({ cwd = process.cwd(), before, after, keys, p
       const sessions = lines(git('log', '-1', '--format=%(trailers:key=Claude-Session,valueonly)', c));
       const override = (body.match(/^Owner override:\s*(.+)$/m) || [])[1];
       let why = null;
-      const pin = pinAt(`${c}^`);
+      // From the trusted commit (the last deployed one) when the checker runs from it: a pin changed in this push counts
+      // only once that push has deployed (R-031 part 3, R-009); otherwise as at each commit's parent.
+      const pin = trusted ? pinAt(trusted) : pinAt(`${c}^`);
       const pinned = (list) => (pin ? list.filter((k) => pin.has(k.agent)) : list);
       if (agents.length) {
         const own = agents.length === 1 ? selfPublished(c, agents[0]) : null;
@@ -207,7 +209,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     };
     const since = process.env.REPO ? await lastDeployed({ head: after, runs: actionsRuns(process.env.REPO, process.env.GH_TOKEN) }) : null;
     // No deployed ancestor: the whole history from the head, never only this push's range (R-031).
-    const r = await checkSigners({ before: since ? null : undefined, after, keys, personVerified, since });
+    const trusted = process.env.SIGNERS_TRUSTED_REV || null;
+    const r = await checkSigners({ before: since ? null : undefined, after, keys, personVerified, since, trusted });
     out(`Keys: the Factory's team/keys.json at ${at}. Range: ${since ? `every commit since the last deployed commit ${since.slice(0, 12)}` : 'the whole history (no earlier deploy found)'}.`);
     out(summary(r));
     process.exit(r.refused.length ? 1 : 0);
