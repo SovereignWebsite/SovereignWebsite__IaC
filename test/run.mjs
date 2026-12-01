@@ -455,10 +455,10 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   const A = key('a'); key('b'); x('git', ['init', '-q', r]); fs.writeFileSync(`${r}/f`, '0'); git('add', '-A'); git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'init'); const base = git('rev-parse', 'HEAD');
   const c = (signer, msg, agent) => { fs.writeFileSync(`${r}/f`, msg); git('add', '-A'); git(...(signer ? ['-c', `user.signingkey=${d}/${signer}`] : ['-c', 'commit.gpgsign=false']), 'commit', '-q', ...(signer ? ['-S'] : []), '-m', msg, ...(agent ? ['-m', `Agent: ${agent}@X.y\nClaude-Session: https://claude.ai/code/session_${agent}`] : [])); return git('rev-parse', 'HEAD'); };
   const good = c('a', 'by a, published', 'a'), early = c('b', 'by b, key not published', 'b'), person = c(null, 'an owner edits on GitHub'), anon = c(null, 'unsigned, no trailer'), ov = c('b', 'by b\n\nOwner override: "make this live", the owner\'s session', 'b');
-  const res = await checkSigners({ cwd: r, before: base, after: ov, keys: [A], personVerified: async (sha) => ({ verified: sha === person, login: 'owner', type: 'User' }) });
+  const res = await checkSigners({ cwd: r, since: base, after: ov, keys: [A], personVerified: async (sha) => ({ verified: sha === person, login: 'owner', type: 'User' }) });
   // No Agent: trailer: only a GitHub User or the Factory's App, never Claude's shared "claude" login (kate-curtis-evans.b).
   { const S = await import('../seed/site-template/.github/ci/signers.mjs');
-    const only = async (p) => (await checkSigners({ cwd: r, before: `${person}^`, after: person, keys: [A], personVerified: async () => p })).refused.length;
+    const only = async (p) => (await checkSigners({ cwd: r, since: `${person}^`, after: person, keys: [A], personVerified: async () => p })).refused.length;
     assert.equal(await only({ verified: true, login: 'claude', type: 'User' }), 1, 'no trailer, verified as the shared "claude" login: refused');
     assert.equal(await only({ verified: true, login: 'some-app[bot]', type: 'Bot' }), 1, 'no trailer, verified as another bot: refused');
     assert.equal(await only({ verified: true, login: 'owner', type: 'Organization' }), 1, 'no trailer, verified as a non-User account: refused');
@@ -467,24 +467,24 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.equal(res.checked, 5); assert.deepEqual(res.ok.map((s) => s.slice(0, 7)), [good.slice(0, 7)], 'a published key passes');
   assert.deepEqual(res.refused.map((s) => s.slice(0, 7)).sort(), [early.slice(0, 7), anon.slice(0, 7)].sort(), 'an unpublished key and an unverified commit are refused');
   assert.equal(res.people.length, 1, "a person's verified commit is listed"); assert.equal(res.overrides.length, 1, 'an owner override is listed, not refused');
-  assert.equal((await checkSigners({ cwd: r, before: 'f'.repeat(40), after: good, keys: [A], personVerified: async () => null })).checked, 1, 'an unknown old head (a force push) checks only the new head');
+  assert.equal((await checkSigners({ cwd: r, since: 'f'.repeat(40), after: good, keys: [A], personVerified: async () => null })).checked, 2, 'an unknown marker checks every commit reachable from the head, never only the tip (R-031)');
   { fs.mkdirSync(`${r}/.github/ci`, { recursive: true }); fs.writeFileSync(`${r}/.github/ci/people.json`, JSON.stringify({ people: ['Owner'] })); git('add', '-A'); git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'the site names its owner');
     const head0 = git('rev-parse', 'HEAD'); const own = c(null, 'the owner\'s own Claude, under the owner\'s account', 'claude');
     const as = (login, type = 'User') => async (sha) => ({ verified: sha === own, login, type });
-    const r2 = await checkSigners({ cwd: r, before: head0, after: own, keys: [A], personVerified: as('owner') });
+    const r2 = await checkSigners({ cwd: r, since: head0, after: own, keys: [A], personVerified: as('owner') });
     assert.deepEqual(r2.refused, [], 'an Agent: commit with no published key that GitHub verifies is the owner\'s commit');
     assert.equal(r2.people.length, 1, 'and it is listed as a person\'s commit');
-    const r3 = await checkSigners({ cwd: r, before: head0, after: own, keys: [A], personVerified: async () => ({ verified: false }) });
+    const r3 = await checkSigners({ cwd: r, since: head0, after: own, keys: [A], personVerified: async () => ({ verified: false }) });
     assert.equal(r3.refused.length, 1, 'unverified and unpublished is still refused'); git('reset', '-q', '--hard', head0);
     assert.ok(r2.people[0].includes('by owner') && !r2.ok.length, 'listed as the person\'s commit, never as the agent\'s');
     for (const [login, type, why] of [['claude', 'User', 'Claude\'s shared signer'], ['someone-else', 'User', 'a person the site does not name'], ['owner', 'Bot', 'an account GitHub does not call a User'], ['owner', null, 'an author with no GitHub account'], ['dependabot[bot]', 'User', 'a bot']])
-      assert.equal((await checkSigners({ cwd: r, before: head0, after: own, keys: [A], personVerified: as(login, type) })).refused.length, 1, `GitHub verified as ${why}: refused (kate-curtis-evans.b, block-05)`);
+      assert.equal((await checkSigners({ cwd: r, since: head0, after: own, keys: [A], personVerified: as(login, type) })).refused.length, 1, `GitHub verified as ${why}: refused (kate-curtis-evans.b, block-05)`);
     git('reset', '-q', '--hard', head0);
     const posing = c('b', 'signed with another key, names a team agent with a published key', 'a');
-    const r4 = await checkSigners({ cwd: r, before: head0, after: posing, keys: [A], personVerified: async () => ({ verified: true, login: 'owner', type: 'User' }) });
+    const r4 = await checkSigners({ cwd: r, since: head0, after: posing, keys: [A], personVerified: async () => ({ verified: true, login: 'owner', type: 'User' }) });
     assert.equal(r4.refused.length, 1, 'a name with a published key still needs that key, GitHub verified or not (emily.b, security.b, block-05)'); git('reset', '-q', '--hard', head0); }
   // Keys the site publishes itself, one file per agent at site/keys/<name>.json (Dinis, 23 Nov 2026, record 2026-11-23__asks-2-8-31-revised).
-  const G = key('g'), H = key('h'), none = async () => null, run = (b, a) => checkSigners({ cwd: r, before: b, after: a, keys: [A], personVerified: none });
+  const G = key('g'), H = key('h'), none = async () => null, run = (b, a) => checkSigners({ cwd: r, since: b, after: a, keys: [A], personVerified: none });
   const put = (files, signer, agent, extra) => { fs.mkdirSync(`${r}/site/keys`, { recursive: true }); for (const [n, k] of Object.entries(files)) fs.writeFileSync(`${r}/site/keys/${n}.json`, JSON.stringify(k)); if (extra) fs.writeFileSync(`${r}/f`, extra); git('add', '-A'); git('-c', `user.signingkey=${d}/${signer}`, 'commit', '-q', '-S', '-m', 'keys', '-m', `Agent: ${agent}@X.y\nClaude-Session: https://claude.ai/code/session_${agent}`); return git('rev-parse', 'HEAD'); };
   const top = git('rev-parse', 'HEAD');
   const pub = put({ g: G }, 'g', 'g');
@@ -866,7 +866,7 @@ console.log('OK (a moved site keeps its old address)');
   const commit = (files, signer, msg, agent) => { for (const [f, v] of Object.entries(files)) { fs.mkdirSync(`${r}/${f.split('/').slice(0, -1).join('/') || '.'}`, { recursive: true }); v === null ? fs.rmSync(`${r}/${f}`) : fs.writeFileSync(`${r}/${f}`, v); } git('add', '-A');
     git(...(signer ? ['-c', `user.signingkey=${d}/${signer}`] : ['-c', 'commit.gpgsign=false']), 'commit', '-q', ...(signer ? ['-S'] : []), '-m', msg, ...(agent ? ['-m', `Agent: ${agent}@X.y\nClaude-Session: https://claude.ai/code/session_${agent}`] : [])); return git('rev-parse', 'HEAD'); };
   const base = commit({ f: '0', [S.PIN]: JSON.stringify({ agents: ['a@X.y'] }) }, null, 'pinned to a');
-  const run = (b, a, pv = async () => ({ verified: true, login: 'owner', type: 'User' })) => S.checkSigners({ cwd: r, before: b, after: a, keys: [A, B], personVerified: pv });
+  const run = (b, a, pv = async () => ({ verified: true, login: 'owner', type: 'User' })) => S.checkSigners({ cwd: r, since: b, after: a, keys: [A, B], personVerified: pv });
   const byA = commit({ f: '1' }, 'a', 'by a', 'a');
   assert.deepEqual((await run(base, byA)).refused, [], 'pinned: the pinned agent\'s key passes');
   const byB = commit({ f: '2' }, 'b', 'by b, a published key but not pinned', 'b');
@@ -910,7 +910,7 @@ console.log('OK (signers_only plans the pin)');
   const bad = c('b', 'by b, key not published', 'b');
   assert.equal((await check(bad, [run(base)])).res.refused.length, 1, 'the push with an unknown signer is refused');
   const good = c('a', 'by a, the next push', 'a');
-  assert.deepEqual((await S.checkSigners({ cwd: r, before: bad, after: good, keys: [A], personVerified: none })).refused, [], 'before the fix: the next push checked only itself');
+  assert.deepEqual((await S.checkSigners({ cwd: r, since: bad, after: good, keys: [A], personVerified: none })).refused, [], 'before the fix: the next push checked only itself');
   const fixed = await check(good, [run(base)]); assert.equal(fixed.since, base); assert.equal(fixed.res.refused.length, 1, 'with the fix: the refused commit is still refused in the next push');
   // A forged marker: an unsigned commit tagged v99.0 under a good head. Tags are ignored; with no deploy run: whole history.
   git('reset', '-q', '--hard', base); const unsigned = c(null, 'unsigned, tagged as if deployed'); git('tag', 'v99.0'); const top = c('a', 'by a on top', 'a');
@@ -967,6 +967,14 @@ console.log('OK (pages.yml: signer step on every run, managed)');
   assert.ok(/as deployed at/.test(res.stdout), 'and the summary says which checker ran');
   git('reset', '-q', '--hard', base); fs.writeFileSync(`${r}/f`, 'ok'); const fine = commit('a', 'an ordinary change by a');
   assert.equal(step(fine, base).status, 0, 'an ordinary signed change by the pinned agent passes');
+  // A run started by hand has no push range: the step runs all the same and checks since the last deploy.
+  fs.writeFileSync(`${r}/f`, 'unsigned'); git('add', '-A'); git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'unsigned, then a run started by hand');
+  const unsignedHead = git('rev-parse', 'HEAD'); assert.notEqual(step(unsignedHead, base).status, 0, 'a hand-started run over an unsigned commit refuses');
+  // No marker at all (a force push, nothing deployed found): an unsigned commit under a signed tip is still refused.
+  git('reset', '-q', '--hard', base); fs.writeFileSync(`${r}/f`, 'unsigned under'); git('add', '-A'); git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'unsigned');
+  fs.writeFileSync(`${r}/f`, 'signed tip'); const tip = commit('a', 'a signed tip on top');
+  const noMarker = step(tip, ''); assert.notEqual(noMarker.status, 0, 'with no marker, a force push with an unsigned commit under a signed tip refuses');
+  assert.ok(/no deployed commit found/.test(noMarker.stdout), 'and it says the tree\'s own checker ran over the whole history');
   fs.rmSync(d, { recursive: true, force: true }); }
 console.log('OK (R-031 part 3: the checker runs from the last deployed commit)');
 

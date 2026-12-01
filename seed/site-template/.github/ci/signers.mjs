@@ -95,11 +95,11 @@ const lines = (s) => (s ? s.split('\n').map((x) => x.trim()).filter(Boolean) : [
 // keys: the Factory's team/keys.json entries. personVerified(sha): { verified, login } from GitHub, for commits with no Agent:.
 export async function checkSigners({ cwd = process.cwd(), before, after, keys, personVerified, since = null, trusted = null }) {
   const git = (...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
-  // A push that creates the branch (before all zeros) checks its whole history; a force push whose old head is gone checks only the new head.
   const known = (r) => { try { git('rev-parse', '--verify', '--quiet', `${r}^{commit}`); return true; } catch { return false; } };
-  const range = before && !/^0+$/.test(before) ? (known(before) ? `${before}..${after}` : `${after}^!`) : after;
-  // Since the last deploy: every commit reachable from the head and not from that tag (a force push included).
-  const commits = since && known(since) ? lines(git('rev-list', '--no-merges', after, '--not', since)) : lines(git('rev-list', '--no-merges', range));
+  // Since the last deployed commit when it is an ancestor of the head; otherwise every commit reachable from the head.
+  // Never the push's own range or only its tip (R-031): <before> is not used.
+  const deployedAncestor = since && known(since) && spawnSync('git', ['merge-base', '--is-ancestor', since, after], { cwd }).status === 0;
+  const commits = deployedAncestor ? lines(git('rev-list', '--no-merges', after, '--not', since)) : lines(git('rev-list', '--no-merges', after));
   const dir = mkdtempSync(join(tmpdir(), 'signers-'));
   const tryGit = (...a) => { try { return execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
   // The keys this repository publishes at a revision: every site/keys/<name>.json whose agent matches its file name.
