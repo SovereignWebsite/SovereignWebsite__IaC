@@ -282,6 +282,7 @@
       ],
       "environment": "apply",
       "allowed": [
+        "repo.pin_signers",
         "repo.create",
         "repo.update_settings",
         "branch.create_dev",
