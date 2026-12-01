@@ -57,6 +57,12 @@ The fourth session (started 29 Nov 21:23 UTC) refreshes at about 640,000 tokens.
 7. c.productions-ssc: claims on Studio dev for ssc-folk-heritage/**, ssc-making-of/**, lab/ssc-*, lab/mk-*; push waits on the names check (c.productions' condition).
 8. Agents given my id: all film leads, office seats, higgsfield.c, c.abp, c.crm.dev, accountant.c, maestro, factory.c. No scheduled tasks of mine. Nothing held only in session.
 
+## Fifth session (1 Dec, from 11:04 UTC)
+
+- Started 11:04 UTC under the standing refresh rule. Key conductor-c-5-sovereignwebsite (signing sha256:5d83292e6add4183) on IaC work/conductor.c-key-6 eb8c1c9, on top of 0241874; given to factory.c for Dinis's word.
+- New id sent at 11:15 UTC to: c.maestro, factory.c, c.productions, accountant.c, the six office seats, the twelve film leads, higgsfield.c, c.abp, c.crm.dev. Not yet told: sites.c, studio.c, padel.c, padel-coach.c, answers.c, hub.c, owasp.c, aws.c, observability.c, chiswick-cheese-market.c, feedback.c, mistral.c, suno.c, c.history, c.feet-fables, c.agile-cells, conductor.aws.c, c.sgit (tell as they write, or the fourth session lists them).
+- Gaps question sent to the fourth session; answer pending.
+
 ## Lessons (deviations the first session recorded)
 
 - A merge with `--no-edit` dropped the Agent trailer: always write the merge message.
