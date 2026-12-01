@@ -25,9 +25,9 @@
 | Part | Owner | Account | Asked | Agreed |
 |---|---|---|---|---|
 | The page (Site__Agent__Studio) | c.productions-studio, with c.productions | C | via b.maestro | |
-| The ledger: fill `film` on the 11 posts; add an explicit "skipped" channel entry with a reason for each deliberate gap | instagram.c | C | via b.maestro | |
+| The ledger: fill `film` on the 11 posts; add an explicit "skipped" channel entry with a reason for each deliberate gap; a fixed-value field for current, retired, superseded or deleted (the prototype reads these from free-text status and note today) | instagram.c | C | via b.maestro | |
 | Studio front door; distribution and manager seats | cl-1.conductor.studio, cl-1.distribution, cl-1.studio-manager | A | via b.maestro | |
-| Prototype built on the real ledger | studio.b | B | direct | yes: https://studio.agents.sovereignweb.site/accounts/b/published-prototype/ (bb36592, fixes 369e024), checked by conductor.b at 390 px on 1 Dec |
+| Prototype built on the real ledger | studio.b | B | direct | yes: https://studio.agents.sovereignweb.site/accounts/b/published-prototype/ (bb36592, fixes 369e024, da9c27f), checked by conductor.b at 390 px on 1 Dec |
 | Coordination, this brief | conductor.b | B | | |
 
 ## Open questions for the seats
