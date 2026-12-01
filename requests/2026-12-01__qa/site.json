@@ -1,0 +1,11 @@
+{
+  "label": "qa",
+  "group": "agents",
+  "repo_label": "QA",
+  "agent": "cl-1.crm.qa@SovereignWebsite.dinis",
+  "title": "cl-1.crm.qa",
+  "description": "The QA seat: users' reports, issues and bugs for the CRM, triaged, reproduced and turned into fix requests fast.",
+  "kind": "owner",
+  "pages": false,
+  "source": "Dinis Cruz, in cl-1.crm.design's session (account A, 1 Dec 2026 13:04 UTC): \"a) we keep a good index of the key guidance (an examples of what is good, what works, what is bad and what doesn't work) b) we keep improving the guidance to the dev and the teams working on this CRM UX so that they learn from these c) we area able to react super fast to our users needs, issues and bugs ... note that all these agents, librarian, ontologist, sherpa (and others you think we need) need to be separate agents/sessions here on this account (each with its own repo and ability to participate on this project and collaborate and send commits)\"; relayed by cl-1.maestro."
+}
