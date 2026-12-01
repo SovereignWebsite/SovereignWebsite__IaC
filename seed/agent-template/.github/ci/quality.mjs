@@ -27,17 +27,46 @@ for (const p of pages) {
 }
 add('Internal links and assets', internal);
 
-// 2. External links: 404 or 410 fails; a timeout or other error only warns.
+// 2. External links: a real 404 or 410 fails; a timeout, 429, 5xx or other error only warns.
+// Changed on 30 Nov 2026 in Site__Agent__Studio at c.productions's word, then taken into the seed by factory.c, because GitHub throttled the checker (about 300 links, all at once) and answered
+// 404 for github.com blob pages that exist: each failing link is tried up to 3 times with a short backoff (429, 5xx and timeouts too);
+// at most 10 links are in flight; a github.com/<owner>/<repo>/blob/<branch>/<path> that still answers 404 is checked against the same
+// path on raw.githubusercontent.com, and if that answers 200 it is a warning, not a failure. A real 404 anywhere else still fails.
 const extErr = [], extWarn = [];
-await Promise.all([...external].map(async ([u, at]) => {
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const probe = async (u) => {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
   try {
-    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
     let r = await fetch(u, { method: 'HEAD', redirect: 'follow', signal: ctl.signal }).catch(() => null);
     if (!r || r.status === 405 || r.status === 403) r = await fetch(u, { redirect: 'follow', signal: ctl.signal });
-    clearTimeout(t);
-    if (r.status === 404 || r.status === 410) extErr.push(`${at}: ${u} answers ${r.status}`);
-    else if (r.status >= 400) extWarn.push(`${at}: ${u} answers ${r.status}`);
-  } catch (e) { extWarn.push(`${at}: ${u} did not answer (${e.name})`); }
+    return r.status;
+  } catch { return null; } finally { clearTimeout(t); }
+};
+const settle = async (u) => {
+  let st = null;
+  for (let i = 0; i < 3; i++) {
+    st = await probe(u);
+    if (st !== null && st < 400) return st;
+    if (st !== null && st >= 400 && st !== 404 && st !== 410 && st !== 429 && st < 500) return st;   // 400, 401, 403 and the like: not worth retrying
+    if (i < 2) await sleep(500 * 2 ** i);
+  }
+  return st;
+};
+const queue = [...external];
+await Promise.all(Array.from({ length: 10 }, async () => {
+  for (let it = queue.shift(); it; it = queue.shift()) {
+    const [u, at] = it;
+    let st = await settle(u);
+    if (st === 404) {
+      const m = u.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/([^?#]+)/);
+      if (m && (await settle(`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/${m[4]}`)) === 200) {
+        extWarn.push(`${at}: ${u} answers 404 but the same file answers 200 on raw.githubusercontent.com (GitHub throttling)`); continue;
+      }
+    }
+    if (st === null) extWarn.push(`${at}: ${u} did not answer`);
+    else if (st === 404 || st === 410) extErr.push(`${at}: ${u} answers ${st}`);
+    else if (st >= 400) extWarn.push(`${at}: ${u} answers ${st}`);
+  }
 }));
 add(`External links (${external.size})`, extErr, extWarn);
 
