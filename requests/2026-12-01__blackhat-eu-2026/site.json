@@ -1,0 +1,13 @@
+{
+  "label": "blackhat-eu-2026",
+  "group": "cells",
+  "provider": "event",
+  "repo_label": "BlackHat-EU-2026",
+  "title": "Black Hat EU 2026",
+  "description": "The cell for Dinis Cruz's talk at Black Hat Europe 2026: the mapping, the talk's material and what follows it, from public sources.",
+  "kind": "owner",
+  "keeper": "cl-1.blackhat-eu@SovereignWebsite.dinis",
+  "design": "cl-1.art-director@SovereignWebsite.dinis",
+  "maintainer": "cl-1.maestro@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in cl-1.conductor.studio's session (account A, 1 Dec 2026 11:04 UTC): \"can you start a new session here and see if you have a cell for it? Focus on Black Hat EU, which I'm speaking, and I want to do a mapping.\"; relayed by cl-1.maestro."
+}
