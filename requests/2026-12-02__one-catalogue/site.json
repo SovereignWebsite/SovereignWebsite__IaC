@@ -1,0 +1,13 @@
+{
+  "label": "one-catalogue",
+  "group": "cells",
+  "provider": "commerce",
+  "repo_label": "One-Catalogue",
+  "title": "One Catalogue",
+  "description": "The many-to-many commerce cell: one catalogue of products sold through many storefronts and fulfilled by many suppliers, run by sales, fulfilment, support and storefront agents.",
+  "kind": "owner",
+  "keeper": "commerce.b@SovereignWebsite.dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "maintainer": "conductor.b@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in conductor.b's session (2 Dec 2026 19:00 UTC): \"Yes can you start implementing this (ask infra to create the required agents ...)\"; relayed by conductor.b. Plan: SovereignWebsite__IaC board/conductor.b/briefs/2026-12-02__commerce-many-to-many.md (2ea0d4b). Team: sales.b, fulfilment.b, support.b and storefronts.b. Storefront subdomains on outside hosts come later, through org/dns.json for Dinis's merge."
+}
