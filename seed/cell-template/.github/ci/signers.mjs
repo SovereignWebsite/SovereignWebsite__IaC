@@ -205,10 +205,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       const j = await r.json();
       return { verified: j.commit?.verification?.verified === true, login: j.author?.login || j.commit?.author?.name, type: j.author?.type };
     };
-    const since = process.env.REPO ? await lastDeployed({ head: after, runs: actionsRuns(process.env.REPO, process.env.GH_TOKEN) }) : null;
+    // Local (tools/check.sh, SIGNERS_LOCAL=1): only the commits not yet pushed, before..after. Never in GitHub Actions,
+    // where the deploy always works out its own range (R-031).
+    const local = process.env.SIGNERS_LOCAL === '1' && process.env.GITHUB_ACTIONS !== 'true';
+    const since = !local && process.env.REPO ? await lastDeployed({ head: after, runs: actionsRuns(process.env.REPO, process.env.GH_TOKEN) }) : null;
     // No deployed ancestor: the whole history from the head, never only this push's range (R-031).
-    const r = await checkSigners({ before: since ? null : undefined, after, keys, personVerified, since });
-    out(`Keys: the Factory's team/keys.json at ${at}. Range: ${since ? `every commit since the last deployed commit ${since.slice(0, 12)}` : 'the whole history (no earlier deploy found)'}.`);
+    const r = await checkSigners({ before: local ? before : since ? null : undefined, after, keys, personVerified, since });
+    out(`Keys: the Factory's team/keys.json at ${at}. Range: ${local ? `the commits not yet pushed (${before.slice(0, 12)}..${after})` : since ? `every commit since the last deployed commit ${since.slice(0, 12)}` : 'the whole history (no earlier deploy found)'}.`);
     out(summary(r));
     process.exit(r.refused.length ? 1 : 0);
   } catch (err) {

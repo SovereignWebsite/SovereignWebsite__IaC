@@ -696,6 +696,37 @@ console.log('OK (scoped certificate nudge)');
 }
 console.log('OK (local checks before a push)');
 
+// The cell seed's check.sh runs the deploy's signer rule on the commits not yet pushed (b.showreel, 2 Dec 2026: e3ce6c9
+// carried "Agent: b.showreel", was refused at deploy, and dev cannot be rewritten). SIGNERS_LOCAL narrows the range to
+// before..after only outside GitHub Actions, so the deploy keeps its own range (R-031).
+{
+  const { execFileSync } = await import('node:child_process');
+  const { mkdtempSync, cpSync, rmSync, writeFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  const sh = readFileSync('seed/cell-template/tools/check.sh', 'utf8');
+  assert.ok(/SIGNERS_LOCAL=1 node \.github\/ci\/signers\.mjs/.test(sh), 'cell check.sh runs the signer rule locally');
+  assert.ok(sh.indexOf('step signers') < sh.indexOf('step build'), 'cell check.sh checks signers before it builds');
+  const src = readFileSync('seed/cell-template/.github/ci/signers.mjs', 'utf8');
+  assert.ok(/SIGNERS_LOCAL === '1' && process\.env\.GITHUB_ACTIONS !== 'true'/.test(src), 'local mode is off in GitHub Actions');
+  const dir = mkdtempSync(join(tmpdir(), 'sigl-'));
+  try {
+    cpSync('seed/cell-template/.github', join(dir, '.github'), { recursive: true });
+    const g = (...a) => execFileSync('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@x', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8' }).trim();
+    g('init', '-q', '-b', 'dev'); g('commit', '-q', '--allow-empty', '-m', 'base');
+    const base = g('rev-parse', 'HEAD');
+    g('commit', '-q', '--allow-empty', '-m', 'x\n\nAgent: b.showreel\nClaude-Session: https://claude.ai/code/session_x');
+    const keys = join(dir, 'keys.json'); writeFileSync(keys, '{"keys": []}');
+    const run = (env) => { try { execFileSync('node', ['.github/ci/signers.mjs', base, 'HEAD'], { cwd: dir, env: { PATH: process.env.PATH, SIGNERS_KEYS_FILE: keys, ...env }, encoding: 'utf8' }); return 0; } catch (e) { return { code: e.status, out: e.stdout }; } };
+    const bad = run({ SIGNERS_LOCAL: '1' });
+    assert.equal(bad.code, 1, 'an unpushed commit with a bad Agent: trailer fails locally');
+    assert.ok(bad.out.includes('not yet pushed') && !bad.out.includes('base:'), 'local mode checks only the unpushed commits');
+    const ci = run({ SIGNERS_LOCAL: '1', GITHUB_ACTIONS: 'true' });
+    assert.ok(ci.out.includes('whole history'), 'in GitHub Actions SIGNERS_LOCAL is ignored');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+console.log('OK (check.sh catches a refused signer before a push)');
+
 // axe-core checks every page at any depth, not just designs/<x>/ (startup-grants.a via sites.a, 25 Nov 2026: pages at
 // designs/round-2/dN/ were never checked). The same file in every seed, and a managed file, so existing sites get it.
 {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run every check the deploy runs (.github/workflows/pages.yml), here, before you push:
-# build, link previews (share-check), quality, HTML validity and accessibility (axe-core).
+# signers, build, link previews (share-check), quality, HTML validity and accessibility (axe-core).
 #   bash tools/check.sh          all checks
 #   bash tools/check.sh --fast   skip accessibility (no browser)
 # Every new page needs its 14 Open Graph and Twitter tags (copy the <head> of an existing page), or share-check fails.
@@ -11,6 +11,14 @@ wf=.github/workflows/pages.yml
 grep -q "SWS_GATE: '1'" "$wf" && export SWS_GATE=1
 grep -q "SWS_OWN_SITE: '1'" "$wf" && export SWS_OWN_SITE=1
 step() { printf '\n== %s\n' "$1"; }
+# Signers first: the same rule the deploy runs on every commit not yet on origin/dev (one Agent: trailer, the full
+# agent id, signed by that agent's live key, with its Claude-Session). A refused commit cannot be cleared by a later
+# one, and dev cannot be rewritten, so catch it here before it is pushed. Without a GitHub token a person's own
+# GitHub-verified commit cannot be confirmed here; the deploy still checks it.
+step signers
+base=$(git rev-parse -q --verify '@{upstream}' 2>/dev/null || git rev-parse -q --verify origin/dev 2>/dev/null || true)
+if [ -n "$base" ]; then env -u GH_TOKEN -u REPO SIGNERS_LOCAL=1 node .github/ci/signers.mjs "$(git merge-base "$base" HEAD)" HEAD
+else echo "No origin/dev here: signers skipped (the deploy still checks every commit)."; fi
 step size;             node .github/ci/size-check.mjs
 step build;            node .github/ci/build.mjs
 step "link previews";  node .github/ci/share-check.mjs _site
