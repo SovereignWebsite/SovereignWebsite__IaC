@@ -2087,6 +2087,29 @@
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       }
+    },
+    {
+      "id": "fulfilment-b-sovereignwebsite",
+      "agent": "fulfilment.b@SovereignWebsite.dinis",
+      "role": "Fulfilment for the many-to-many commerce cell on account B: Bookvault for the printed book, print on demand for merchandise, shipping and tracking. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 2 December 2026 with sgit pki keygen (the site template setup-signing script); public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-12-02",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwF5D4KX5qUU7CPw2BF",
+      "fingerprint": "sha256:e5a603dac3f2e169",
+      "signing_fingerprint": "sha256:5e7dd6887f67623f",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEArbvASK7zkaofsjB7DqrD\nzli33YAqNYKUaZs1+ArvHmSBIK/E0ommNzdlGSNOaHYiOC7VYIB6MgW0I/iq8zj1\n8Fpd+TVYvO5L698v55MraD2mhRaowkTxU9orJhH2rKZWGBECO0DSNUFYGp4a2Vyj\nELT0Q44pWkwYBBMpCQz3FSO/e73sbVQHeQv0Un6FzNSQzKHi2xNvXJlhjFMnzPXA\nglx3nh33m1e+ejqTBk8HCXKKtc7Zbo2Y4zZO3PjyXst4DkS40BtCuOgFL6d2H4cx\nZ4A5Sh4kQNUFWRJGcXP3Cy3UTAqMJML5TVAFEb3Z+76bFFfpQIrNqkIzdj9rCWm7\nh+xtzTsA4OjS8uZqHu0euoPKi/uZt19xxqFaLFxF89040PQEZoGRxD7uIVVzgvRH\n6t+WL16uWmesVgE7qlaRcpTUf3BMTbfzdHfa+9MEQ+4s0MiH1bkodzZWaAX5Y956\n4vk53ZoyUkLW8u+OcmG/KHasWCKYVG4dC6NsMwKRHnup13OjtWv+LgsikwcRHsiO\nzEO0n97V1IGhG8Yp5PHmOPbdaWjdKPgZlyT3bZoG4xn7vK2lBJbY5sz4O9jYIb06\nGMYRUw1ZCRPeDxyh3KE0ZkcDT32Ko+SjSCsV7VMfwogCpwmU/n3LJxLh4JHmAOgb\nf+zoQ86NuJo4xvlG/cI1HaMCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmYNb1Zl4aPLPewok0VdN0rEBHWNb\n561JEYu8rHPLa/abFM5bsQYD/dAxaRIm5W2uZHceAo2cG0lA0kGbv5Tz7Q==\n-----END PUBLIC KEY-----\n",
+        "label": "fulfilment-b-sovereignwebsite",
+        "fingerprint": "sha256:e5a603dac3f2e169",
+        "signing_fingerprint": "sha256:5e7dd6887f67623f"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }
