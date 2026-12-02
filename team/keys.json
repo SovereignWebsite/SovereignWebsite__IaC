@@ -2179,6 +2179,29 @@
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       }
+    },
+    {
+      "id": "agencies-b-sovereignwebsite",
+      "agent": "agencies.b@SovereignWebsite.dinis",
+      "role": "Keeper of the agencies site: a sub-site of the Sovereign Website for agencies that want to offer their clients agents under Agent Behaviour Policies. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 2 December 2026 with sgit pki keygen (the repository's setup-signing script); public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-12-02",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwDj2qTKwdTdy3GHBfe",
+      "fingerprint": "sha256:7fd837f63e56994c",
+      "signing_fingerprint": "sha256:3c71f2977afe2f1d",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAyhp5w6qosNQu8slP4mzx\nI6dHF52S4CxEpRSYcJmkc1FvmhgTldOBW+QAAwTPW+1zcDGUcMFGuRKrRfz0A1H1\nl/hP8T+yjUty02+4W5O/zbki1lH3QNW+J4Z8FWh6DXsnEk/M8kAqpmSEE1wrKG9R\nHqO0B90mFSEPHi7Wju0jZHXnOIdO6/dw6cxtUseki0gA3fSW4gqryNlEAPbllI0S\nUaX8NDgvZVGF6odBGLRNsVhPZcEEqHfEZqFNsouGotm5SEWEUu5z+c+8UhEib2RO\nylauzNOcq5ylxPIOF7Yt4XTcHoOCEQ3A69haCgKPAgPO60hZQrRJAlKRtOE8d85Y\nAQ8PXmilnyrhiWy5NdN6Tx5kfFZDgZL8hMMUsJFdLz6KaYHZ9HMJpFi9lK0SeTfs\nDdvKaWwTnurXPQSX8Gittr+OwfHSsqG+TN0J9nINoAJDEsv3NiZ0ouiR76GE1FtC\ncbIgm/srkHduehB5E1kg92KgSgj7i5lJS7vqIQ34Z0pxnWxAiowsrnr0sCZNaAwt\nmkpkY8z2usZZrAbi6vb/EUEH6dle5VjEwpSXIkL6zYAKJonBQsTL0PsJZud9Jyhc\nKKwIv8VWcyL5GaIJiCSz9of4jHEpLWKdru66sWfy+MgaLQARa69j3EgdRG+7XqA2\nhuo7UiP8Z0+VD18HLSRxkqMCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvVaLr46+xNRTwc5nimQFoBMLYaLn\nOxUx9IxkMwGjRFwzcnqmR9Q1MaAtMAbjAW7sod0iYQbNioUXtQtf8bY21w==\n-----END PUBLIC KEY-----\n",
+        "label": "agencies-b-sovereignwebsite",
+        "fingerprint": "sha256:7fd837f63e56994c",
+        "signing_fingerprint": "sha256:3c71f2977afe2f1d"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }
