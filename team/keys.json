@@ -2202,6 +2202,29 @@
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       }
+    },
+    {
+      "id": "publishing-b-sovereignwebsite",
+      "agent": "publishing.b@SovereignWebsite.dinis",
+      "role": "The publishing side of the team promoting One Human, Nine Agents: ISBNs, the book trade's catalogues and metadata, distribution to bookshops and libraries, the trade wholesalers, legal deposit and prizes, with their costs. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 2 December 2026 with sgit pki keygen (the repository's setup-signing script); public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-12-02",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwDVevvfB7mgBtNzMcU",
+      "fingerprint": "sha256:2af23f4f24e957de",
+      "signing_fingerprint": "sha256:c9b8aa885bdf2a5a",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAzRhb4OhEO1N+AQd7XCCs\npxAOeTxG/hNeDMJEOxH/Lxu57pq3PLrygnygZ0Z5OVj4I0kY8ZVJhrt2tqJ1eJEo\nMaC5fAc5Ed/h80l+OWnLdnFNAGQ/iSFpZLgPoLHmNgFGPpQ2dw0l3pHLjKX71EHU\nsG7FeEe1WTAOjbpunj0GRxdV2JwWkomsUh6LHrl+UHxZAK9Cl26Jd9rueD4xI1qC\nf2K/tbPja7H+5BWif9vDTiBRJZxzkKX5bu7he17q4qG8SqU5TfkD2czbv1eHcTsR\nzx2ywCOmBQT3ridn+/YZrMAh3PeblrhEZjP0p9WITM0KxxEGHhmh/dj5oI03rMgx\nvTQUGCMkzm/qbusCqzEWScwxIih64NyLdUDys4Y0WsuTD3S1s4yHMTzecoKZZ/0N\n6cnonfqrXNmPUqXK1/s2Fl62l+S3pJdNBq7N8pmZmPQzKiOG0Sc6sw4AsQ/vriNI\noVAUjLbugZUStgPPei54jxvGZX/ccnXNeBG9w8LCj0+O1cxehjj9EKxlYtzIz2y+\nmJ0pYQe9RIPMKXSQVQ3+/LLHQ6HrbQNgEvc/ISx43GvqN5+EfWkCk6YtgYfli7k4\n0sNdUNBUFCwvNLqNVqPcSt1yHTJry7ZHV/APaSXfqql0OZBHP0qcE+E1dpBtNoDm\nLXzyd6x5xvrOsjQ0rqyN5e8CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8MVp6By8UV3g8K7C9HKtwj+Cqfn/\nUZgtjOEUmoIJjTCEpJ1MR4Tpe6WXPS4NA1oadZQcqpM0PzWi0GM9e0yzlQ==\n-----END PUBLIC KEY-----\n",
+        "label": "publishing-b-sovereignwebsite",
+        "fingerprint": "sha256:2af23f4f24e957de",
+        "signing_fingerprint": "sha256:c9b8aa885bdf2a5a"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }
