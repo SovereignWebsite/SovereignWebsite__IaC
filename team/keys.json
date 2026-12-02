@@ -2156,6 +2156,29 @@
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       }
+    },
+    {
+      "id": "storefronts-b-sovereignwebsite",
+      "agent": "storefronts.b@SovereignWebsite.dinis",
+      "role": "Storefronts for the many-to-many commerce plan: WordPress and other site-builder demo sites on free or trial hosting, the buy embed that sells from our one catalogue, and their subdomains. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 2 December 2026 with sgit pki keygen (the repository's setup-signing script); public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-12-02",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwFdR4MBp3YkSv4dgky",
+      "fingerprint": "sha256:d992ec2ddcd65abb",
+      "signing_fingerprint": "sha256:df463888b70f53bc",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAtM2hwCSc/+bey6oF16qO\nl4xrINklKIcEDyAtEEcPY0gdnOuARciYPx9yelKw9GoUV+oXHaC2+Pg5gqtHtAYQ\nTFaHs7zJiFkt1hEzaEDVkuJAxfutvooyE71JbRleXBMKwdiZId58JVb2Nqrldrtv\nRfYiRn9xgn4bp5ys66q40K5a4ocMYKEupgnOQypslxoYRGgxOUpL8tQarZNRi4JH\nHjNGSHZlJSD0DJGiBnnxfrg6q5OUIuNNjffUUUEoJIF6nLbUWKPfofiazg43V6TE\nLY3TDRFyuX9+lUSx4TXeQb3gjn5O+RHNx3tT9998HW5KeahsYkOU/bHmUWOIB+60\njmxh8jPwklf9imydGLrW7Ct2ZIaI/A6ioLgX4rJvx/m+K0uEtqsOJLiLklAy/YTz\n2qJ1J/LO/MMRHsCT++ynWrD+bcuHyEiaOVAX2TE6+Q4Ey5Xj3bAwgt8JpzgfgwTZ\n02OnBGq9XcAIMvTd6Fhtrz2RFmEJfGQI6YUxJRHcgJVYTs7ju3IPalIFaJC+6fWH\nlG+u39PqfVPdpVrjJPzCDqgNIJpRQ7vuZWZOsAYEEJP4aEDcvdtgye9BUZ9mLNLl\np4LMWSuyrsMYqIwX90xjV+UdcCvU95KGizeiuE1I07AxckLDbPtTt5bjdwZ5jVEY\n69f/j+rmqwFDGdaPoYRI8+0CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE/DwKpS5QsitEMLeTlJ2fY02zdZ/S\nny8/BNQUDzkZJ9++7N9HfBmGxZchtWXWUDCRYMXlDbx79hRY2PKb1KAaUA==\n-----END PUBLIC KEY-----\n",
+        "label": "storefronts-b-sovereignwebsite",
+        "fingerprint": "sha256:d992ec2ddcd65abb",
+        "signing_fingerprint": "sha256:df463888b70f53bc"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }
