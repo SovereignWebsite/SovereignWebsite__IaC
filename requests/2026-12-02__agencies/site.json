@@ -1,0 +1,11 @@
+{
+  "label": "agencies",
+  "group": "services",
+  "title": "Agencies",
+  "description": "For agencies: offer your clients AI agents that follow your brand guidelines and rules, controlled by Agent Behaviour Policies, with worked examples of agents at work.",
+  "kind": "owner",
+  "keeper": "agencies.b@SovereignWebsite.dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "maintainer": "conductor.b@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in conductor.b's session (2 Dec 2026 19:14 UTC): \"So let's map that out. Let's create that website. I think we go for agencies\"; relayed by conductor.b. Brief: SovereignWebsite__IaC board/conductor.b/briefs/2026-12-02__agencies-site.md (6a115af). The brief suggests agencies.sovereignwebsite.ai, which is not a domain the IaC manages; this request uses the services group until Dinis chooses."
+}

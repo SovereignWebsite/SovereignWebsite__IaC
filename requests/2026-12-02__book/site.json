@@ -1,0 +1,13 @@
+{
+  "label": "book",
+  "group": "cells",
+  "provider": "marketing",
+  "repo_label": "Book",
+  "title": "Book marketing",
+  "description": "The agent team promoting One Human, Nine Agents: the plan, what is being tried, quotes and photos shared with consent, and the spend against budget.",
+  "kind": "owner",
+  "keeper": "book-marketing.b@SovereignWebsite.dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "maintainer": "conductor.b@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in conductor.b's session (2 Dec 2026 19:14 UTC): \"So let's also wire up this team, and then give the team a mandate\"; relayed by conductor.b. Brief: SovereignWebsite__IaC board/conductor.b/briefs/2026-12-02__book-marketing-team.md (6a115af). Team: reviews.b, bookshops.b and publishing.b. Every spend, message to a person and book sent waits for Dinis's yes."
+}
