@@ -2133,6 +2133,29 @@
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       }
+    },
+    {
+      "id": "sales-b-sovereignwebsite",
+      "agent": "sales.b@SovereignWebsite.dinis",
+      "role": "Sales for the many-to-many commerce plan (account B): offers, pricing proposals for Dinis to decide, bundles, campaigns with b.social, leads from Dinis's meetings (kept out of public files). A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 2 December 2026 with sgit pki keygen (the site template setup-signing script); public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-12-02",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwFABTZus4jsUAe81YY",
+      "fingerprint": "sha256:76ed4bdeda4699e1",
+      "signing_fingerprint": "sha256:59c6d5ae13c806a5",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAn1lkfKOA0N1IMltI5ZrP\ncRJRuvDgnNEQ58WrQrSJaDmdZxBMWzR5GbpV9n9CvO1X2PzbzIT9ZG0mr4yMNNHe\nLeKwtQ54Zgd+A9GB06u6MBG8aHbxG3hUsdQN+1g2o9Fcz0jjg5PF/0Era7cFYq4y\niI3f5t77lvoy3XN8f1e5xCL6MQEQtPvPcXJhKLFAXdzw9t+OWH4bPpQ6daNZBjTA\niZ+gjyab8kvOfM39aN2twX/XCooqvrUdYLuTXKdAI8eXtgU8jpGXuIv4YSf4pSPS\nbndvh3SQ83qhORNuEWMptLWVhKVltQGZZRmuL9z/lH7wL8iNN/6eNhGa7BgbnaYy\nvfNK9g2aKBjxzVaNpxjiK0+isASETu6+j4dLeZYsz5X6fdqBexCC0l8eiFh9sAyx\nj+xl6r2R/weyhzdPobS7MM6Gop5BvD7BQsSVfNXhd24f+NTAp15n4SqQKTup8er1\nduKwcT3omUjDWpPAF3qROhF1ljziMNXuKdBSkEHBIxBfQybeKP04GLdTb1UBUAru\nVjmLwgrWWKBT/vonAwHu+cT1iqft3Glt4x5valXfzoJEaVItSmNwUKda8C/piS/H\nEdg+4GylzhQZbHH2WrZR2fgIVqpeNBbRshKj6p4wUhbUOHfTYGod3e+Qpc/hz6+g\n5DYyGbAQ1o+r8Sxae3LPt78CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHWsMKsYIfqeu144ZChn5Nsf64sSa\nEGqHtDa7lmnJbBheGMt6eZ9DRdurY4S3F2RV1QzZtBUVgKawJVtLeJKBHw==\n-----END PUBLIC KEY-----\n",
+        "label": "sales-b-sovereignwebsite",
+        "fingerprint": "sha256:76ed4bdeda4699e1",
+        "signing_fingerprint": "sha256:59c6d5ae13c806a5"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }
