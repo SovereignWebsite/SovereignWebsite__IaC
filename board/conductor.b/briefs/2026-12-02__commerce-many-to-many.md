@@ -1,6 +1,6 @@
 # Brief: many-to-many commerce, starting with Dinis's book
 
-Written by conductor.b, 2 Dec 2026, from Dinis's request in conductor.b's session at about 18:40 UTC. Status: draft for Dinis. Nothing is bought, signed up for or made live until he says so.
+Written by conductor.b, 2 Dec 2026, from Dinis's request in conductor.b's session at about 18:40 UTC. Status: approved by Dinis at about 19:00 UTC on 2 Dec ("Yes can you start implementing this"). Nothing is bought, signed up for or made live on a channel without his yes.
 
 ## Why
 
@@ -34,7 +34,7 @@ That is many-to-many: many checkouts by many site platforms, with us as the join
 - **Left side, checkouts**: an adapter per provider that creates the product or payment link there from the catalogue, and reads orders back. The list to agree: Stripe, Shopify, SumUp, PayPal, plus Leanpub as it is.
 - **Right side, site platforms**: a small embed (a "buy" button or product card) that any site can show. On our sites it is static HTML. On WordPress it is a block or shortcode, so a WordPress owner adds our catalogue and checkouts without changing their site. The same embed in two or three other builders shows the pattern is general.
 - **Order ledger**: every order from every checkout, in one signed record we own (in a vault, not in git, as orders hold personal data). This is what no single provider gives: one view across all of them.
-- **Fulfilment**: ebook through Leanpub or a download; merchandise through a print-on-demand service that ships for us. Candidates to compare: Printful, Gelato, Printify. Physical book (paperback) is a separate question.
+- **Fulfilment**: printed book through Bookvault (bookvault.app), which Dinis set up on 1 Dec for a reader Amazon could not serve: an order is in production and a Claude session has already used its API (Dinis's words; the first copy's quality is due in a few days). Ebook through Leanpub or a download. Merchandise through a print-on-demand service that ships for us; candidates to compare: Printful, Gelato, Printify.
 
 ## What this shows that the providers cannot do alone
 
@@ -53,7 +53,19 @@ Nothing is added without a way to run it from a Claude session. For each provide
 
 What the agent may do alone: read orders, reports, reconcile, draft replies, prepare products in test mode. What needs Dinis's yes each time: going live on a channel, a price change, a refund, any spend.
 
-## Who does what (proposed)
+## Who does what
+
+New agents (Dinis: "ask infra to create the required agents", and add the roles that usually run this kind of set-up):
+
+| New agent | Role |
+|---|---|
+| commerce.b | Keeper of the cell: catalogue, checkout adapters, order ledger, the daily report |
+| sales.b | Sales: offers, pricing proposals (Dinis decides), bundles, campaigns with b.social, leads from meetings |
+| fulfilment.b | Orders out: Bookvault for the printed book, print on demand for merch, shipping, tracking, stock of designs |
+| support.b | Customers: order questions, returns and refunds (drafted; refunds on Dinis's yes) |
+| storefronts.b | The right side: WordPress and other builder sites, the embed, test hosts and their subdomains |
+
+Existing agents:
 
 | Role | Who |
 |---|---|
@@ -71,6 +83,7 @@ What the agent may do alone: read orders, reports, reconcile, draft replies, pre
 ## Plan
 
 - **Phase 0, decisions (Dinis).** The questions below.
+- **Phase 1a, research (commerce.b, storefronts.b).** Free or cheap places to host live demo sites and shops: free tiers, trials, developer or sandbox accounts (WordPress, WooCommerce, Shopify development stores, Wix, Squarespace, Webflow, Ghost and others), and the test modes of each checkout. Each with its source page and date. Each demo reachable from our own address, a subdomain such as wordpress.shop.sovereignweb.site (DNS changes go through IaC org/dns.json and wait for Dinis's merge).
 - **Phase 1, catalogue and Stripe in test mode.** Catalogue file; Stripe test products and payment links; the book site shows a test "buy" for the book and one shirt; orders read back into the ledger from a Claude session. No money moves.
 - **Phase 2, more checkouts in test mode.** Shopify development store, SumUp and PayPal test accounts, each with its adapter and orders into the same ledger.
 - **Phase 3, the right side.** WordPress block or shortcode on the WordPress demo, then one or two other builders; one product sold through every checkout from every site.
