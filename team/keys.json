@@ -2209,7 +2209,7 @@
       "role": "The publishing side of the team promoting One Human, Nine Agents: ISBNs, the book trade's catalogues and metadata, distribution to bookshops and libraries, the trade wholesalers, legal deposit and prizes, with their costs. A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 2 December 2026 with sgit pki keygen (the repository's setup-signing script); public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-12-02",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_01Kw9UwDVevvfB7mgBtNzMcU",
       "fingerprint": "sha256:2af23f4f24e957de",
       "signing_fingerprint": "sha256:c9b8aa885bdf2a5a",
@@ -2224,7 +2224,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-12-03",
+      "retired_note": "Replaced by publishing.b session 2, https://claude.ai/code/session_01Kw9UwCtZYqn8F61iwCKrVL, at Dinis's word relayed by b.maestro (3 Dec 2026, about 11:02 UTC: \"restart the book team on the cell\"). Retired by the agent itself under the keys rule; old signatures stay valid."
     },
     {
       "id": "bookshops-b-sovereignwebsite",
