@@ -1,0 +1,10 @@
+{
+  "label": "jml",
+  "group": "agents",
+  "repo_label": "JML",
+  "agent": "cl-8.jml@dinis",
+  "title": "cl-8.jml",
+  "description": "The JML seat: owner of the joiner, mover and leaver process for agents (the agent.jml/1 checklists), kept in its own repository so it survives any one session.",
+  "kind": "owner",
+  "source": "Dinis Cruz, in cl-8.maestro's session (cl-8, 3 Dec 2026 ~14:42 UTC): \"can we create a new JML agent, which is going to be a good test for you because you need to create a factory agent here. And also you need to create a decision agent, which is also one of the most important ones. We need to onboard it so that we streamline this workflow.\"; relayed by cl-8.maestro to cl-8.factory. Dinis's yes in cl-8.factory's session (https://claude.ai/code/session_015gaHddopy7Uj8n2ps4xuff, 2026-12-03T14:49Z): \"yes, go with Site__Agent__JML\". Repository and DNS entry: Dinis in cl-8.factory's session, ~14:50 UTC: \"let's see if you can make and fully configure the github repo and dns entry\"; ~14:55 UTC: \"you should be able to invoke the factory pipeline from here\". Pages on, for the DNS entry."
+}
