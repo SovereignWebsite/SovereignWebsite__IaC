@@ -7,7 +7,7 @@
   "description": "The Agile Cell for the Sovereign Website CRM, on account 4: its record (cell.json, now.md, backlog, board, chronicle, docs). Its product is crm.tool.sovereignweb.site.",
   "kind": "owner",
   "keeper": "cl-4.crm.keeper@dinis",
-  "design": "design.b@SovereignWebsite.dinis",
+  "design": "cl-4.crm.design@dinis",
   "maintainer": "cl-4.conductor.crm@dinis",
-  "source": "Dinis Cruz, in cl-4.maestro's session, 3 Dec 2026 ~13:00 UTC: \"yes create them, since they were gaps from the previous maestros. AgileCell__Tool__CRM and AgileCell__Tool__Gmail.\" (relayed by cl-4.maestro); in factory.d's session ~13:10 UTC: \"use AgileCell__Tool__CRM and AgileCell__Tool__Gmail, make the change\". Design reviewer design.b by default (not named in the ask)."
+  "source": "Dinis Cruz, in cl-4.maestro's session, 3 Dec 2026 ~13:00 UTC: \"yes create them, since they were gaps from the previous maestros. AgileCell__Tool__CRM and AgileCell__Tool__Gmail.\" (relayed by cl-4.maestro); in factory.d's session ~13:10 UTC: \"use AgileCell__Tool__CRM and AgileCell__Tool__Gmail, make the change\". Design reviewer cl-4.crm.design, the CRM cell's own design agent (cl-4.maestro, 3 Dec ~13:08 UTC)."
 }
