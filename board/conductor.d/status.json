@@ -3,7 +3,7 @@
   "session": "https://claude.ai/code/session_015gaHdbX954ByXJf8LH5FLL",
   "twin_of": "conductor.b@SovereignWebsite.dinis",
   "started_by": "maestro.d (account D), at Dinis's word, 21 Nov 2026 ~22:04 UTC",
-  "updated": "2026-11-26T23:52Z",
+  "updated": "2026-12-03T12:28Z",
   "state": "eight .d agents, all keys on dev; agents now publish their own keys (1aa1829); Streaming live and in design rounds; sites.d and hub.d wait for first work",
   "done": [
     "read the Factory (dev 8e47f58): CLAUDE.md, README.md, REALITY.md, status.json, policy/abp.json, team/keys.json, the SWS plan, milestones, conductor debrief, board/workflow",
@@ -131,7 +131,8 @@
     "13:55 UTC 24 Nov: streaming.d keeps its area at Site__Tool__Streaming docs/keeper (5e14ce5, out of site/); Site__Agent__Streaming claimed for factory.d to raise at Dinis's yes",
     "13:55 UTC 24 Nov: Site__Agent__Streaming withdrawn: Dinis already said no in factory.d's session (22 Nov ~21:35 UTC, 'no separate site for Streaming agents since that is a site not an agent'); streaming.d's area stays in its own repository, Site__Tool__Streaming docs/keeper",
     "15:02 UTC 24 Nov: design.d's area live at Site__Agent__Design site/factory/dinis-cruz/account-d (6339269), in site/factory/index.json; link passed to d.maestro",
-    "23:52 UTC 26 Nov: design.d's 2-hourly scheduled task trig_01RjNGiysodf39cArd2cLeXm disabled at 23:51 UTC by the maestro (checked: enabled false, not deleted); conductor.d starts no scheduled task"
+    "23:52 UTC 26 Nov: design.d's 2-hourly scheduled task trig_01RjNGiysodf39cArd2cLeXm disabled at 23:51 UTC by the maestro (checked: enabled false, not deleted); conductor.d starts no scheduled task",
+    "12:28 UTC 3 Dec: factory.d, at Dinis's word in its session ('yes Site__Agent__Data and Site__Agent__Bulletins'), added requests/2026-12-03__data and requests/2026-12-03__bulletins (047e19d on IaC dev; shared agent sites with /accounts/<x>/ areas). Creation follows Dinis's merge and Org apply"
   ],
   "next": [
     "agree the split with conductor.b by repository or site, through claims.md and its board",
@@ -144,7 +145,6 @@
   ],
   "asks": [
     "Dinis: the homes exist (factory.d checked the organisation; Site__Agent__<Name> is live, plurals redirect). To let seven .d agents keep their areas: (1) in each session, allow adding its home with push: synthetic-users.d -> Site__Agent__Synthetic-Users; counsel.d -> Site__Agent__Counsel; factory.d -> Site__Agent__Factory; security.d -> Site__Agent__Security; observability.d -> Site__Agent__Observability; sites.d -> Site__Agent__Sites. (2) For the homes built for the .b twin (Security, Sites; Observability already gives each account an area in its CLAUDE.md, so it needs only session access) and design.d's site/factory/ path in Site__Agent__Design (already written at its CLAUDE.md's word, 6339269; the policy entry lags): yes to naming the .d agent second keeper with an accounts/d area, committed by each site's keeper (security.b, observability.b, sites.b, design.b). (3) Optional: correct counsel's stale request description (one line, factory.d) - https://claude.ai/code/session_015gaHdbX954ByXJf8LH5FLL",
-    "Dinis: yes to factory.d writing a request for the agent home Site__Agent__Data (d.data)? Creation follows your merge and Org apply - https://claude.ai/code/session_015gaHdbX954ByXJf8LH5FLL",
     "Dinis: library.d is past the 300k hand-over line (484k context); its START.md is ready in its area (Site__Agent__Library feca865). Start a fresh library.d session from it, and when? - https://claude.ai/code/session_015gaHdbX954ByXJf8LH5FLL",
     "Dinis: synthetic-users.d's twin inboxes (morning sync section 6). (1) Create its home Site__Agent__Synthetic-Users (request requests/2026-11-22__synthetic-users, 13947db) by the merge and Org apply, so it can commit its plan as a request. (2) Its plan: invented personas labelled synthetic; a send guard in code refusing any recipient outside the twin domain, with SYNTHETIC in every subject and first line; a dry run with no mail; then live inboxes. Yours to choose: the domain we control and the mail service (may cost money), and when inboxes go live. Recommendation: yes to the repository, personas, send guard and dry run now - https://claude.ai/code/session_015gaHdbX954ByXJf8LH5FLL",
     "Dinis: merge the Factory's dev to main and run Org apply so the agent homes get factory.b's new signer check (aef6bcc: accepts keys a site publishes itself; b3ae4cd: no claiming a team agent's name with another key). Until then signed commits in Site__Agent__Slides (ee14c84), __Cartographer (c8225ad), and Studio, Helm and Decisions show red and do not deploy - https://claude.ai/code/session_015gaHdbX954ByXJf8LH5FLL",
