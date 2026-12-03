@@ -2323,6 +2323,29 @@
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       }
+    },
+    {
+      "id": "cl-8-factory-sovereignwebsite",
+      "agent": "cl-8.factory@dinis",
+      "role": "The Factory agent of Dinis's 8th Claude account (cl-8, a core account): prepares repository requests for this repository and keeps cl-8's key entries moving. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 3 December 2026 with sgit pki keygen (Site__Agent__Factory tools/setup-signing.sh); public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-12-03",
+      "status": "active",
+      "session": "https://claude.ai/code/session_015gaHddopy7Uj8n2ps4xuff",
+      "fingerprint": "sha256:d00805b2e13e455d",
+      "signing_fingerprint": "sha256:cfaa6ea8d3f33f62",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEArXfe71BlqaanskeIPKZV\n3v35sA2NQfszb2VwRJ+wXgeqggON+mClL8X+Mvz8GLVfu8iCFlyPBZXp/eX30eVh\nkNWx8LpY/HvDOVbpc+IlxbAryEMQtMo/S+WXwF3y+qHJeBOsziTSMpdsMOR2JHtI\nzFyf0fgAQdAlkXkE/ahFE6EP2mBKFxeeS7xucAQ3yjpuzz23W6OKN7p3ODrz6B0J\nEqf1Zz3jn/jJA/pX55/qpNdRt55wzhsvFR2noINv2sZqfD0Dtteg2ngoqqyh4PRL\nytDc6V2MIw8IVsUuo/+8x9IT4ACl4qcoTAmhoPR5kcBvAn0dmhV2IYFdopqvyZly\n49XOsdVsd4FxyGapPaTYFmDbJNIix3/STK6uyFw0omm79yai+DKxWVZ71hX6AJCG\ngZghnqmoUUFoLS2P7Y8ddiQ4ZvnoAUFNiJsv5Ej8MQWjn+GHhaBj2imVmeAo80X4\nTkCOrglIc7RnREA3b/5R6unUIMuHCMFOpNEWpGZ8Cf6qfa/DHuau6I/zr+/63WD/\nQHCAd1WXSH4Cje2KGp4zd79ZaNoTxGRBN36WXDcCK1l3ZS5hkf8RWrTxJKNX4PUa\ngNJNTvdDzpehd9bDDb5CslxZF23ZC8kAnD0atJg7bYShTo71BrBo4q2Qy32XJE/D\n96yPQDP+lv8rtnZMfRVoY7ECAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsXtuCNfjVHu7kddx7t/tgQV48VUU\npS9wBkB3tkNDmBi5iO51XTHT4ZvNYCAm0dupwjm4kgFkCy6FoQAzXffy7g==\n-----END PUBLIC KEY-----\n",
+        "label": "cl-8-factory-sovereignwebsite",
+        "fingerprint": "sha256:d00805b2e13e455d",
+        "signing_fingerprint": "sha256:cfaa6ea8d3f33f62"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }
