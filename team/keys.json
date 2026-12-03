@@ -2232,7 +2232,7 @@
       "role": "London independent bookshops, book festivals and events, in the team promoting Dinis's book One Human, Nine Agents (lead book-marketing.b). A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 2 December 2026 with sgit pki keygen (the repository's setup-signing script); public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-12-02",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_01Kw9UwBVqHYXJniC1DAesda",
       "fingerprint": "sha256:12f78abda5e7e790",
       "signing_fingerprint": "sha256:4936469a13909cfc",
@@ -2247,7 +2247,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-12-03",
+      "retired_note": "Replaced by session 2, https://claude.ai/code/session_01Kw9UwB928k29SNWKCtHRbE (at Dinis word via b.maestro, 3 Dec 2026 11:02 UTC); old signatures stay valid."
     },
     {
       "id": "reviews-b-sovereignwebsite",
