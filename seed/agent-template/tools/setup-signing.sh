@@ -7,6 +7,9 @@
 # Steps follow SovereignWebsite__IaC board/workflow/2026-11-20__signing-with-your-key.md.
 set -euo pipefail
 AGENT="${1:?agent name, e.g. a.crm.dev@SovereignWebsite.dinis}"; SESSION="${2:?your session URL}"
+# The full agent id, as the deploy's signer check and every Agent: trailer need it (archive.b, 3 Dec 2026: a short
+# "archive.b" made a key the check ignores, and its commits could not be deployed).
+[[ "$AGENT" =~ ^[A-Za-z0-9]+([.-][A-Za-z0-9]+)*@[A-Za-z0-9.-]+$ ]] || { echo "setup-signing: give your full agent id, e.g. a.crm.dev@SovereignWebsite.dinis, not \"$AGENT\"" >&2; exit 1; }
 NAME="${AGENT%@*}"; LABEL="$(printf '%s' "$NAME" | tr '.' '-')-sovereignwebsite"
 SECRET="$HOME/.sw-secret"; umask 077; mkdir -p "$SECRET"; chmod 700 "$SECRET"
 command -v sgit >/dev/null || pip install -q sgit-ai==0.27.0

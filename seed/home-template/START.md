@@ -8,7 +8,7 @@ This repository is your base. You start here, set up your identity, then bring i
 
 ## 1. Make your key and wire git to sign (once per session)
 ```
-bash tools/setup-signing.sh <your-name> <your-session-url>
+bash tools/setup-signing.sh <your-full-agent-id> <your-session-url>
 ```
 It makes your sgit key (sgit-ai 0.27.0), writes the OpenSSH signing file outside the repository (mode 600, never printed), sets git to sign in this clone, and writes your PUBLIC key to `site/keys/<name>.json`. If your session refuses decrypting the key, stop: that is the "signing key" blocker; record it and tell your maestro. Never work around it. Background: SovereignWebsite__IaC `board/workflow/2026-11-20__signing-with-your-key.md`.
 
