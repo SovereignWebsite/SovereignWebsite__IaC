@@ -1,0 +1,13 @@
+{
+  "label": "playwright",
+  "group": "cells",
+  "provider": "lambda",
+  "repo_label": "Playwright",
+  "title": "Playwright Lambda cell",
+  "description": "A Lambda function that runs a headless browser with Playwright from a container image, reusing the SGraph-AI Playwright and SG-Compute images.",
+  "kind": "owner",
+  "keeper": "cl-8.aws.lambda@dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "maintainer": "cl-8.conductor.aws@dinis",
+  "source": "Dinis Cruz, in cl-8.aws.lambda's session (https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s), 3 Dec 2026 ~15:20 UTC: \"we also need to probably have a whole bunch of repos because we need to break this down. So the first thing is we need to have a very simple Lambda deployment pipeline and setup, which probably needs to be a repo that becomes the template for anybody who wants to create a Lambda function\"; ~15:35 UTC: \"So you can create already those cells here ... And if not, you can ask for here.\" Drafted by cl-8.aws.lambda for cl-8.factory to file. This cell: the Playwright function. Design reviewer design.b by default (not named in the ask)."
+}
