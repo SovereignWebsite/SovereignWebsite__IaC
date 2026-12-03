@@ -1,0 +1,7 @@
+{
+  "label": "bulletins",
+  "group": "agents",
+  "title": "Bulletins",
+  "description": "The Bulletins agents' own site (bulletins.d and its twins): their pages and status areas, each account's under /accounts/<x>/. Keys are published in the IaC's team/keys.json.",
+  "kind": "owner"
+}
