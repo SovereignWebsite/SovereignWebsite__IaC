@@ -43,6 +43,8 @@ export const zoneOf = (h) => DOMAINS.find((d) => h.endsWith(`.${d}`)) || null;
 // A sport's coach or club names the sport: <name>.<sport>.sport (Dinis, 25 Nov 2026 02:14 UTC, in sites.a's session:
 // "what about sport, paddle, Oscar as a category ... you can have other sports").
 // A cell's provider is its topic (video, ...): <name>.<topic>.cells.sovereignweb.site, AgileCell__<Topic>__<Name>.
+// A cell's topic may be a group name, for a cell that builds that kind of site: crm.tool.cells.sovereignweb.site,
+// AgileCell__Tool__CRM (Dinis, 3 Dec 2026 in factory.d's session: "use AgileCell__Tool__CRM and AgileCell__Tool__Gmail, make the change").
 // A platform site's part on its own origin names its platform: <part>.<platform>.platform (Dinis, 30 Nov 2026 23:17 UTC,
 // in a.conductor.aws's session: "yes, give the admin page its own subdomain"), Site__Platform__AWS__Roles.
 export const PROVIDER_GROUPS = ['tool', 'organisation', 'author', 'sport', 'template', 'cells', 'platform'];
@@ -68,7 +70,7 @@ export function validate(req, folder = '') {
   if (req.signers_only !== undefined && (!Array.isArray(req.signers_only) || !req.signers_only.length || req.signers_only.some((a) => typeof a !== 'string' || !/^[a-z0-9.-]+@[A-Za-z0-9.-]+$/.test(a)))) e.push(`${folder}: signers_only is a list of one or more agent names (<role>@<Project>.<owner>)`);
   if (req.provider_label !== undefined && (typeof req.provider !== 'string' || typeof req.provider_label !== 'string' || !/^[A-Za-z0-9-]+$/.test(req.provider_label) || req.provider_label.toLowerCase() !== req.provider)) e.push(`${folder}: provider_label must be the provider's own letters, only the capitals changed`);
   if (req.group === 'cells' && typeof req.provider !== 'string') e.push(`${folder}: a cell names its topic as provider (for example "video")`);
-  if (req.provider !== undefined && (!PROVIDER_GROUPS.includes(req.group) || typeof req.provider !== 'string' || !/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(req.provider) || (RESERVED.has(req.provider) && !(req.group === 'template' && GROUPS.includes(req.provider))))) e.push(`${folder}: provider is the third party's name in lower case (letters, digits, hyphens), for a tool site, the parent of an organisation's chapter, the author of an author's work, or the sport of a coach or club`);
+  if (req.provider !== undefined && (!PROVIDER_GROUPS.includes(req.group) || typeof req.provider !== 'string' || !/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(req.provider) || (RESERVED.has(req.provider) && !((req.group === 'template' || req.group === 'cells') && GROUPS.includes(req.provider))))) e.push(`${folder}: provider is the third party's name in lower case (letters, digits, hyphens), for a tool site, the parent of an organisation's chapter, the author of an author's work, or the sport of a coach or club`);
   if (req.domain !== undefined && !DOMAINS.includes(req.domain)) e.push(`${folder}: domain must be one of ${DOMAINS.join(', ')}`);
   // design.b's brief for the site's first build (block 2026-11-24__block-03): optional when the request lands, so the
   // repository is never held up; the keeper's first real build waits for it, and Org status lists requests without one.
@@ -192,7 +194,8 @@ export const live = (requests) => requests.filter((r) => !r.from || r.moved);
 // frees the old custom domain on Site__<label> before it gives it to the redirect.
 // A label used by more than one request: its bare old names (Site__<label>, Redirect__<label>) could belong to either
 // site, so neither claims them as aka and Org apply renames nothing by them.
-const shared = (requests) => { const c = {}; for (const r of requests) c[r.label] = (c[r.label] || 0) + 1; return (label) => c[label] > 1; };
+// A cell is named AgileCell__<Topic>__<Name> and never had a Site__<label> name, so it does not make a label shared.
+const shared = (requests) => { const c = {}; for (const r of requests) if (r.group !== 'cells') c[r.label] = (c[r.label] || 0) + 1; return (label) => c[label] > 1; };
 
 export function redirects(requests) {
   const isShared = shared(requests);
