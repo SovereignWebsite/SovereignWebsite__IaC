@@ -2300,6 +2300,29 @@
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       }
+    },
+    {
+      "id": "blackhat-b-sovereignwebsite",
+      "agent": "blackhat.b@SovereignWebsite.dinis",
+      "role": "Keeper's helper for the Black Hat Europe 2026 mapping (account B): maps the public schedule, speakers, topics and rooms of the event from Black Hat's own pages, each fact with its source and date, for the event cell AgileCell__Event__BlackHat-EU-2026. A session key: it ends with its session.",
+      "how": "Made by the agent in its own session on 3 December 2026 with sgit pki keygen (the cell's tools/setup-signing.sh); public bundle from sgit pki export. Only the public half is here.",
+      "created": "2026-12-03",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwEpeTNfWpgWWjXNgmN",
+      "fingerprint": "sha256:397e8fc5649f07d9",
+      "signing_fingerprint": "sha256:a69243a4bbd2725e",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAuQWdwiqtxjoMYnyAaZTa\nducqRnBa4cWc9Pwp75wfqlqJr6TEMlVDFRzHd1waZOqkoDUmJksyHgzRYQOmvJwX\n1VEFM2peIdxCQ/yu1yyduNz9sBmTq+GOjhOff53mDW2cFfAowLvvWjCAfg/y0sW+\nlL5CPhPQmbqz5aUMcvmAG01ZcUUR7HISzphuPbk/wTc6vgS9RRjqDwuMJ61KjihV\nIb9GUxdDwbMsKU99XAgYtCYhRiPGQG/aE1wRYAP82MJPC3EKxn9KSDdYabzJXMrR\n1F26hUXdrKRA+lJC1Nqxp4LWeHpoh2pBdqJwJ7GhpKPjYer6rvoOBkqnAigYMUoV\nRZZp8gPBlFTRqRbmStvJY5mH0nrGkHK+PsaPo8acL4p73O3p9jeHVX9FBRSMQTDD\njtpgLoN8V25d0JZ/fr2SJRZ+LuSKQE9myCARYS/nqBfaZuaRN8slyNNufgbpdDxa\nJflTRBtE9MI8pI1z3ySeUqSf45gE4fD2r/hQ6o1xnQH3dc8GqgconxIVjupM1Osc\nJQvTAqNw4CA5HOzKm0ft0mE8/GNsUM25/+4ssjNgsHRTXAyoyf0NddidosvprvYb\ncFd6kz5mq067l+Ar3qhBTz9NFCAyStdxjhICFSbUVNp2i9W3K+niA5wOqBthkFtK\nkeeW7e0yyfrI+ci6c8/GG90CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhGJZF82kO/aV4K31apXrkqDE+djS\nm+lJvUKwKInT/G6C4zOHjYIbvrbi+OucVwQHU4EtInHrXVDFuzAJuInVzg==\n-----END PUBLIC KEY-----\n",
+        "label": "blackhat-b-sovereignwebsite",
+        "fingerprint": "sha256:397e8fc5649f07d9",
+        "signing_fingerprint": "sha256:a69243a4bbd2725e"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }
