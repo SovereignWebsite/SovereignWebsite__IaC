@@ -1,0 +1,13 @@
+{
+  "label": "web-archive",
+  "group": "cells",
+  "provider": "service",
+  "repo_label": "Web-Archive",
+  "title": "Web archive",
+  "description": "A web archive service: gentle, cached copies of Wayback Machine and Wikipedia pages, indexed and kept in vaults, so every account can cite them as evidence.",
+  "kind": "owner",
+  "keeper": "archive.b@SovereignWebsite.dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "maintainer": "maestro.b@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in b.maestro's session (3 Dec 2026, about 13:38 UTC): \"I think we need a Wayback Machine strategy\"; \"we shouldn't be hitting the Wayback Machine server ... nicely and gently\"; \"a service that indexes and keeps vaults for this\"; \"this is one of those where it needs a cell for that\"; relayed by b.maestro."
+}
