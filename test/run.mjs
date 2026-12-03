@@ -602,6 +602,19 @@ await import('./decisions.test.mjs');
 { const R = await import('../build/requests.mjs'); const c = { label: 'crm', group: 'cells', provider: 'tool', repo_label: 'CRM', title: 'CRM cell', description: 'x', kind: 'owner', keeper: 'k@x.y', design: 'd@x.y' };
   assert.deepEqual(R.validate(c, '2026-12-03__crm'), [], 'a cell may take a group name (tool) as its topic'); assert.equal(R.repoName(c), 'AgileCell__Tool__CRM'); assert.equal(R.host(c), 'crm.tool.cells.sovereignweb.site');
   assert.ok(R.validate({ ...c, group: 'artist' }, '2026-12-03__crm').some((e) => e.includes('provider')), 'other groups still may not use a group name as provider'); }
+// The signer check's network: every call retried with a time limit and named on failure; a home starts from its own runs.
+{ const S = await import('../seed/cell-template/.github/ci/signers.mjs'); const fs = await import('node:fs'); const { tmpdir } = await import('node:os');
+  for (const t of fs.readdirSync('seed').filter((x) => fs.existsSync(`seed/${x}/.github/ci/signers.mjs`))) assert.equal(readFileSync(`seed/${t}/.github/ci/signers.mjs`, 'utf8'), readFileSync('seed/cell-template/.github/ci/signers.mjs', 'utf8'), `${t}: the same signer check in every seed`);
+  const real = globalThis.fetch; let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new TypeError('fetch failed'); };
+  await assert.rejects(S.fetchRetry('https://example.invalid/x', {}, 'the test route', 2), /the test route: no answer after 2 tries/, 'a failed route is named, not a bare "fetch failed"'); assert.equal(calls, 2, 'and retried');
+  calls = 0; globalThis.fetch = async () => { if (++calls < 2) throw new TypeError('fetch failed'); return { ok: true }; };
+  assert.equal((await S.fetchRetry('https://example.invalid/x', {}, 'r', 3)).ok, true, 'a blip is retried'); globalThis.fetch = real;
+  const d = fs.mkdtempSync(`${tmpdir()}/wf-`); fs.mkdirSync(`${d}/.github/workflows`, { recursive: true });
+  assert.equal(S.runsWorkflow(d), 'signers.yml', 'a home (no pages.yml) takes its starting point from its own signers.yml runs');
+  fs.writeFileSync(`${d}/.github/workflows/pages.yml`, 'x'); assert.equal(S.runsWorkflow(d), 'pages.yml', 'a site from its deploys');
+  fs.rmSync(d, { recursive: true, force: true });
+  const hc = readFileSync('seed/home-template/tools/check.sh', 'utf8'); assert.ok(hc.includes('SIGNERS_LOCAL=1 node .github/ci/signers.mjs'), 'a home has tools/check.sh running the signer rule'); }
 console.log('OK (tests)');
 
 // Org apply scoped to what a push is about (build/org-scope.mjs; Dinis, 24 Nov 2026: "keep it focused on the actions
@@ -858,7 +871,9 @@ console.log('OK (a platform part on its own origin)');
   for (const id of ['cl-1.infra@SovereignWebsite.dinis', 'cl-8.maestro@dinis', 'cl-1.aws.iam@SovereignWebsite.dinis', 'gpt-1.router@dinis']) assert.deepEqual(R.validate({ label: 'x', group: 'agents', agent: id, title: 't', description: 'd', kind: 'owner' }, '2026-11-26__x'), [], id);
   // The home seed has no website parts.
   const { existsSync } = await import('node:fs');
-  for (const f of ['.github/workflows/pages.yml', 'site/CNAME', 'site/index.html', 'tools/check.sh']) assert.ok(!existsSync(`seed/home-template/${f}`), `home seed has no ${f}`);
+  for (const f of ['.github/workflows/pages.yml', 'site/CNAME', 'site/index.html']) assert.ok(!existsSync(`seed/home-template/${f}`), `home seed has no ${f}`);
+  // Its tools/check.sh is the signer rule only, no website step (cl-4.conductor.crm, 3 Dec 2026: homes lacked it).
+  { const hc = readFileSync('seed/home-template/tools/check.sh', 'utf8'); for (const w of ['build.mjs', 'share-check', 'quality.mjs', 'html-validate', 'axe']) assert.ok(!hc.includes(w), `home check.sh runs no ${w}`); }
   for (const f of ['.github/workflows/signers.yml', '.github/ci/signers.mjs', 'CLAUDE.md', 'START.md', 'site/factory/index.json', 'tools/setup-signing.sh']) assert.ok(existsSync(`seed/home-template/${f}`), `home seed has ${f}`);
 }
 console.log('OK (agent homes and written aliases)');
