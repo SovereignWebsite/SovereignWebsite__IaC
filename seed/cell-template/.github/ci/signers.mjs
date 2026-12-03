@@ -48,9 +48,9 @@ export const KEYS_HEAD = 'https://api.github.com/repos/SovereignWebsite/Sovereig
 // The last deployed commit: the head of the newest successful push-started run of the workflow on dev that is an
 // ancestor of head and present here. runs(): the Actions API's list (with the token, else unauthenticated: the
 // repositories are public). null when there is none: then the whole history is checked.
-export async function lastDeployed({ cwd = process.cwd(), head = 'HEAD', runs }) {
+export async function lastDeployed({ cwd = process.cwd(), head = 'HEAD', runs, trusted = () => true }) {
   const ok = (sha) => spawnSync('git', ['merge-base', '--is-ancestor', sha, head], { cwd }).status === 0;
-  for (const r of (await runs().catch(() => [])) || []) if (r?.head_sha && /^[0-9a-f]{40}$/.test(r.head_sha) && r.event === 'push' && r.conclusion === 'success' && ok(r.head_sha)) return r.head_sha;
+  for (const r of (await runs().catch(() => [])) || []) if (r?.head_sha && /^[0-9a-f]{40}$/.test(r.head_sha) && r.event === 'push' && r.conclusion === 'success' && ok(r.head_sha) && trusted(r.head_sha)) return r.head_sha;
   return null;
 }
 // Every network call goes through this: a 15 s time limit, three tries with a short wait, and on failure an error that
@@ -64,6 +64,21 @@ export async function fetchRetry(url, init = {}, route = url, tries = 3) {
   throw new Error(`${route}: no answer after ${tries} tries (${last?.cause?.code || last?.name || last?.message || 'network error'})`);
 }
 // A site deploys from pages.yml; a home (pages: false) has none, so its own signers.yml runs mark what was checked.
+// A home trusts such a run only if signers.mjs and signers.yml at its head are versions the IaC itself seeded (git blob
+// ids in its seed/managed-history.json), so a run whose check or workflow was changed cannot mark commits as checked;
+// any doubt, or no list, means the whole history is checked (cl-4.security, record 2026-12-03__factory-f1-signers-network).
+// The ancestor rule stays meaningful because dev refuses force pushes (ruleset dev-safe).
+export const MANAGED_URL = 'https://raw.githubusercontent.com/SovereignWebsite/SovereignWebsite__IaC/dev/seed/managed-history.json';
+export const HOME_FILES = ['.github/ci/signers.mjs', '.github/workflows/signers.yml'];
+export function managedAt(cwd, versions) {
+  return (sha) => HOME_FILES.every((f) => {
+    const b = spawnSync('git', ['rev-parse', '--verify', '--quiet', `${sha}:${f}`], { cwd, encoding: 'utf8' });
+    return b.status === 0 && (versions[f] || []).includes(b.stdout.trim());
+  });
+}
+export async function managedVersions() {
+  try { const r = await fetchRetry(MANAGED_URL, {}, "the IaC's seed/managed-history.json"); return r.ok ? (await r.json()).versions || null : null; } catch { return null; }
+}
 export const runsWorkflow = (cwd = process.cwd()) => (existsSync(join(cwd, '.github/workflows/pages.yml')) ? 'pages.yml' : 'signers.yml');
 export const actionsRuns = (repo, token, workflow = 'pages.yml') => async () => {
   const url = `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/runs?branch=dev&event=push&status=success&per_page=30`;
@@ -220,7 +235,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     // Local (tools/check.sh, SIGNERS_LOCAL=1): only the commits not yet pushed, before..after. Never in GitHub Actions,
     // where the deploy always works out its own range (R-031).
     const local = process.env.SIGNERS_LOCAL === '1' && process.env.GITHUB_ACTIONS !== 'true';
-    const since = !local && process.env.REPO ? await lastDeployed({ head: after, runs: actionsRuns(process.env.REPO, process.env.GH_TOKEN, runsWorkflow()) }) : null;
+    const since = !local && process.env.REPO ? await lastDeployed({ head: after, runs: actionsRuns(process.env.REPO, process.env.GH_TOKEN, runsWorkflow()), trusted: runsWorkflow() === 'pages.yml' ? () => true : await (async () => { const v = await managedVersions(); return v ? managedAt(process.cwd(), v) : () => false; })() }) : null;
     // No deployed ancestor: the whole history from the head, never only this push's range (R-031).
     const r = await checkSigners({ before: local ? before : since ? null : undefined, after, keys, personVerified, since });
     out(`Keys: the Factory's team/keys.json at ${at}. Range: ${local ? `the commits not yet pushed (${before.slice(0, 12)}..${after})` : since ? `every commit since the last deployed commit ${since.slice(0, 12)}` : 'the whole history (no earlier deploy found)'}.`);
