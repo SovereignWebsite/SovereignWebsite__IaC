@@ -36,7 +36,7 @@
 // and that commit is named in the summary; without a token (a local run), from the raw address.
 // Exit 1 on any refusal, so the deploy that follows does not run. Prints no secret. Needs git and ssh-keygen.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { writeFileSync, appendFileSync, mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { writeFileSync, appendFileSync, mkdtempSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -53,10 +53,22 @@ export async function lastDeployed({ cwd = process.cwd(), head = 'HEAD', runs })
   for (const r of (await runs().catch(() => [])) || []) if (r?.head_sha && /^[0-9a-f]{40}$/.test(r.head_sha) && r.event === 'push' && r.conclusion === 'success' && ok(r.head_sha)) return r.head_sha;
   return null;
 }
+// Every network call goes through this: a 15 s time limit, three tries with a short wait, and on failure an error that
+// names the route, never Node's bare "fetch failed" (Site__Agent__Librarian, 2-3 Dec 2026: about 2 runs in 3 died that way).
+export async function fetchRetry(url, init = {}, route = url, tries = 3) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    try { return await fetch(url, { ...init, signal: AbortSignal.timeout(15000) }); }
+    catch (e) { last = e; if (i < tries - 1) await new Promise((r) => setTimeout(r, 1000 * (i + 1))); }
+  }
+  throw new Error(`${route}: no answer after ${tries} tries (${last?.cause?.code || last?.name || last?.message || 'network error'})`);
+}
+// A site deploys from pages.yml; a home (pages: false) has none, so its own signers.yml runs mark what was checked.
+export const runsWorkflow = (cwd = process.cwd()) => (existsSync(join(cwd, '.github/workflows/pages.yml')) ? 'pages.yml' : 'signers.yml');
 export const actionsRuns = (repo, token, workflow = 'pages.yml') => async () => {
   const url = `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/runs?branch=dev&event=push&status=success&per_page=30`;
   for (const auth of token ? [true, false] : [false]) {
-    const r = await fetch(url, { headers: { ...(auth ? { authorization: `Bearer ${token}` } : {}), accept: 'application/vnd.github+json', 'user-agent': 'sws-signers' } }).catch(() => null);
+    const r = await fetchRetry(url, { headers: { ...(auth ? { authorization: `Bearer ${token}` } : {}), accept: 'application/vnd.github+json', 'user-agent': 'sws-signers' } }, `the Actions runs of ${workflow}`).catch(() => null);
     if (r?.ok) return (await r.json()).workflow_runs || [];
   }
   return [];
@@ -67,15 +79,15 @@ export async function readKeys() {
   if (process.env.GH_TOKEN) {
     const h = { authorization: `Bearer ${process.env.GH_TOKEN}`, 'user-agent': 'sws-signers', 'cache-control': 'no-cache' };
     for (let i = 0; i < 2; i++) {
-      const c = await fetch(KEYS_HEAD, { headers: { ...h, accept: 'application/vnd.github+json' } }).catch(() => null);
+      const c = await fetchRetry(KEYS_HEAD, { headers: { ...h, accept: 'application/vnd.github+json' } }, "the Factory's dev head").catch(() => null);
       const sha = c?.ok ? (await c.json()).sha : null;
       if (!sha) continue;
-      const r = await fetch(`${KEYS_API.split('?')[0]}?ref=${sha}`, { headers: { ...h, accept: 'application/vnd.github.raw+json' } }).catch(() => null);
+      const r = await fetchRetry(`${KEYS_API.split('?')[0]}?ref=${sha}`, { headers: { ...h, accept: 'application/vnd.github.raw+json' } }, "the Factory's team/keys.json (API)").catch(() => null);
       if (r?.ok) return { text: await r.text(), at: `SovereignWebsite__IaC ${sha.slice(0, 12)}` };
     }
     throw new Error("the Factory's team/keys.json: the GitHub API did not answer");
   }
-  const r = await fetch(KEYS_URL); if (!r.ok) throw new Error(`the Factory's team/keys.json: HTTP ${r.status}`); return { text: await r.text(), at: 'raw.githubusercontent.com (cached)' };
+  const r = await fetchRetry(KEYS_URL, {}, "the Factory's team/keys.json (raw)"); if (!r.ok) throw new Error(`the Factory's team/keys.json: HTTP ${r.status}`); return { text: await r.text(), at: 'raw.githubusercontent.com (cached)' };
 }
 export const SITE_KEYS = 'site/keys';
 // The people whose own GitHub-verified commits may carry an assistant's Agent: trailer: {"people": ["<github login>"]}.
@@ -200,15 +212,18 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const doc = JSON.parse(text), keys = Array.isArray(doc) ? doc : doc.keys || [];
     const personVerified = async (sha) => {
       if (!process.env.GH_TOKEN || !process.env.REPO) return null;
-      const r = await fetch(`https://api.github.com/repos/${process.env.REPO}/commits/${sha}`, { headers: { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'sws-signers' } });
+      const r = await fetchRetry(`https://api.github.com/repos/${process.env.REPO}/commits/${sha}`, { headers: { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'sws-signers' } }, `GitHub's record of commit ${sha.slice(0, 12)}`);
       if (!r.ok) return null;
       const j = await r.json();
       return { verified: j.commit?.verification?.verified === true, login: j.author?.login || j.commit?.author?.name, type: j.author?.type };
     };
-    const since = process.env.REPO ? await lastDeployed({ head: after, runs: actionsRuns(process.env.REPO, process.env.GH_TOKEN) }) : null;
+    // Local (tools/check.sh, SIGNERS_LOCAL=1): only the commits not yet pushed, before..after. Never in GitHub Actions,
+    // where the deploy always works out its own range (R-031).
+    const local = process.env.SIGNERS_LOCAL === '1' && process.env.GITHUB_ACTIONS !== 'true';
+    const since = !local && process.env.REPO ? await lastDeployed({ head: after, runs: actionsRuns(process.env.REPO, process.env.GH_TOKEN, runsWorkflow()) }) : null;
     // No deployed ancestor: the whole history from the head, never only this push's range (R-031).
-    const r = await checkSigners({ before: since ? null : undefined, after, keys, personVerified, since });
-    out(`Keys: the Factory's team/keys.json at ${at}. Range: ${since ? `every commit since the last deployed commit ${since.slice(0, 12)}` : 'the whole history (no earlier deploy found)'}.`);
+    const r = await checkSigners({ before: local ? before : since ? null : undefined, after, keys, personVerified, since });
+    out(`Keys: the Factory's team/keys.json at ${at}. Range: ${local ? `the commits not yet pushed (${before.slice(0, 12)}..${after})` : since ? `every commit since the last deployed commit ${since.slice(0, 12)}` : 'the whole history (no earlier deploy found)'}.`);
     out(summary(r));
     process.exit(r.refused.length ? 1 : 0);
   } catch (err) {
