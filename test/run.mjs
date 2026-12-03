@@ -615,6 +615,24 @@ await import('./decisions.test.mjs');
   fs.writeFileSync(`${d}/.github/workflows/pages.yml`, 'x'); assert.equal(S.runsWorkflow(d), 'pages.yml', 'a site from its deploys');
   fs.rmSync(d, { recursive: true, force: true });
   const hc = readFileSync('seed/home-template/tools/check.sh', 'utf8'); assert.ok(hc.includes('SIGNERS_LOCAL=1 node .github/ci/signers.mjs'), 'a home has tools/check.sh running the signer rule'); }
+// A home trusts a Signers run's head as its start only if signers.mjs and signers.yml there are IaC-seeded versions
+// (record 2026-12-03__factory-f1-signers-network, cl-4.security's condition 1).
+{ const S = await import('../seed/cell-template/.github/ci/signers.mjs'); const fs = await import('node:fs'); const { tmpdir } = await import('node:os'); const { execFileSync: x } = await import('node:child_process');
+  const hist = JSON.parse(readFileSync('seed/managed-history.json', 'utf8')).versions;
+  const d = fs.mkdtempSync(`${tmpdir()}/home-`), git = (...a) => x('git', ['-C', d, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8' }).trim();
+  git('init', '-q'); fs.mkdirSync(`${d}/.github/ci`, { recursive: true }); fs.mkdirSync(`${d}/.github/workflows`, { recursive: true });
+  fs.copyFileSync('seed/home-template/.github/ci/signers.mjs', `${d}/.github/ci/signers.mjs`); fs.copyFileSync('seed/home-template/.github/workflows/signers.yml', `${d}/.github/workflows/signers.yml`);
+  git('add', '-A'); git('commit', '-q', '-m', 'seeded'); const good = git('rev-parse', 'HEAD');
+  fs.appendFileSync(`${d}/.github/workflows/signers.yml`, '# changed\n'); git('add', '-A'); git('commit', '-q', '-m', 'workflow changed'); const changed = git('rev-parse', 'HEAD');
+  fs.writeFileSync(`${d}/x`, '1'); git('add', '-A'); git('commit', '-q', '-m', 'later');
+  const run = (sha) => ({ head_sha: sha, event: 'push', conclusion: 'success' });
+  const trusted = S.managedAt(d, hist);
+  assert.equal(trusted(good), true, 'a head with the seeded signers.mjs and signers.yml is trusted');
+  assert.equal(trusted(changed), false, 'a head whose signers.yml was changed is not');
+  assert.equal(await S.lastDeployed({ cwd: d, runs: async () => [run(changed), run(good)], trusted }), good, 'a run at a changed workflow is skipped; the earlier Factory-made run is the start');
+  assert.equal(await S.lastDeployed({ cwd: d, runs: async () => [run(changed)], trusted }), null, 'no trusted run: the whole history is checked');
+  assert.equal(await S.lastDeployed({ cwd: d, runs: async () => [run(good)], trusted: () => false }), null, 'no managed list: the whole history is checked');
+  fs.rmSync(d, { recursive: true, force: true }); }
 console.log('OK (tests)');
 
 // Org apply scoped to what a push is about (build/org-scope.mjs; Dinis, 24 Nov 2026: "keep it focused on the actions
