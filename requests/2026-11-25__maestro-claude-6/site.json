@@ -3,13 +3,12 @@
   "group": "agents",
   "agent": "cl-6.maestro@dinis",
   "title": "cl-6.maestro",
-  "description": "The maestro of Dinis's Claude account 6: its own home, with its key and its area under /factory/<owner>/<account>/, listed by the shared Maestro site.",
+  "description": "The maestro of Dinis's Claude account 6: its own home and website, with its key and its area under /factory/<owner>/<account>/, working with the shared Maestro site.",
   "kind": "owner",
   "home": {
     "role": "maestro",
     "provider": "claude",
     "number": 6
   },
-  "pages": false,
-  "source": "Dinis Cruz, in a.maestro's session, 25 Nov 2026 17:51 UTC: \"yes great plan\" (the per-account homes, all without a website); relayed by a.maestro."
+  "source": "Dinis Cruz, in a.maestro's session, 25 Nov 2026 17:51 UTC: \"yes great plan\" (the per-account homes, all without a website); relayed by a.maestro. Website at Dinis's word in account F's maestro session (3 Dec 2026, 11:09 UTC): \"yes agree Site__Agent__Maestro__Claude__6 that should have it's own site, should work in collaboration with the main Site__Agent__Maestro site\"; request: Site__Agent__Maestro__Claude__6 dev site/factory/dinis-cruz/account-f/iac-requests/2026-12-03__maestro-claude-6-pages.md (6eec4be), relayed by b.maestro."
 }
