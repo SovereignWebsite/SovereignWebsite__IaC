@@ -1,0 +1,13 @@
+{
+  "label": "browser-bridge",
+  "group": "cells",
+  "provider": "tool",
+  "repo_label": "Browser-Bridge",
+  "title": "Browser bridge",
+  "description": "A bridge between agents and a person's browser through the Fix the Page extension, to collect pages from the Wayback Machine and other sites in a real browser session and sync them back.",
+  "kind": "owner",
+  "keeper": "bridge.b@SovereignWebsite.dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "maintainer": "maestro.b@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in blackhat.b's session (3 Dec 2026 14:11 UTC): \"what about if we use the Fix the page extension to create that connection between you and the browser. can you ask the maestro here to start a new AgileCell focused on that , and give it the requirement that we have to use it to collect data from sites like the wayback machine (and others) via a browser session and sync via a browser\"; relayed by b.maestro."
+}
