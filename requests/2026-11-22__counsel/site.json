@@ -2,6 +2,6 @@
   "label": "counsel",
   "group": "agents",
   "title": "Counsel",
-  "description": "The Counsel agents' own site: their pages and published keys, each account's pages under /accounts/<x>/. No counsel agent has a key in the Factory's team/keys.json yet.",
+  "description": "The Counsel agents' own site: their pages and published keys, each account's pages under /accounts/<x>/. Keys are published in the IaC's team/keys.json (counsel.d's since 2ea79bd).",
   "kind": "owner"
 }
