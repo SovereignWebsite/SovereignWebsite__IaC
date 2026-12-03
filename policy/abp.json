@@ -559,7 +559,7 @@
       "holder": "github-app:agenticcells-site-factory",
       "permission": "contents:write on PrompTugal/PrompTugal__News__Data and PrompTugal/PrompTugal__News__Bulletins (PrompTugal installation)",
       "why": "key-apply: push the one factory-signed commit that adds a reviewed agent key to team/keys.json on dev",
-      "state": "not yet granted: Dinis adds Contents read and write to the App's PrompTugal installation",
+      "state": "granted: Dinis's screenshot of the PrompTugal installation, 3 Dec 2026, shows read and write to code (contents), administration, actions, actions variables, commit statuses, members, pages, pull requests and workflows, on all repositories. key-apply still asks only for contents on the two listed targets; the rest is unused by the Factory and could be narrowed (Only select repositories; no members write).",
       "source": "Dinis, 22 Nov 2026 13:39 UTC on the Decision Desk (relayed by conductor.d from maestro.d's session): \"I like factory doing it because that leaves a full track record and if infrastructure as code, but the factory agent should merge it after a security review. For tasks like this I should not be the bottleneck\"; in factory.d's session ~15:30 UTC: \"build the factory [signed] key ... every time you do here, you should also do a security check and role-based security checks\"."
     },
     {
