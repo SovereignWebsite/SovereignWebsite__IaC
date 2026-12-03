@@ -1,0 +1,39 @@
+{
+ "v": 1,
+ "id": "2026-12-03__targets-trust-factory-key",
+ "agent": "factory.d@SovereignWebsite.dinis",
+ "account": "D",
+ "asked_at": "2026-12-03T13:17:33Z",
+ "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
+ "title": "Who makes the one-off change so PrompTugal__News__Data and __Bulletins accept a key-adding commit signed by the factory key",
+ "change": {
+  "repository": "PrompTugal/PrompTugal__News__Data, PrompTugal/PrompTugal__News__Bulletins",
+  "branch": "dev",
+  "paths": [
+   "scripts/check-signatures.mjs",
+   "team/keys.json"
+  ],
+  "commits": [],
+  "patch_ids": []
+ },
+ "why": "Each target's own check trusts only keys already listed there, so its first change must be signed by a listed key (or merged by Dinis). factory.d cannot write in PrompTugal.",
+ "checks": [],
+ "kind": "choice",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": false,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "a) data.b and bulletins.b, each in its own repository",
+  "b) Dinis merges it",
+  "c) leave key requests off for now"
+ ],
+ "recommendation": "a)",
+ "links": [
+  "https://github.com/SovereignWebsite/SovereignWebsite__IaC/blob/dev/build/key-requests.mjs"
+ ]
+}

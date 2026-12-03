@@ -1,0 +1,35 @@
+{
+ "v": 1,
+ "id": "2026-12-03__factory-signing-key",
+ "agent": "factory.d@SovereignWebsite.dinis",
+ "account": "D",
+ "asked_at": "2026-12-03T13:17:33Z",
+ "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
+ "title": "Dinis makes the factory signing key and sets it as FACTORY_SIGNING_KEY in the IaC's apply environment",
+ "change": {
+  "repository": "SovereignWebsite/SovereignWebsite__IaC",
+  "branch": "dev",
+  "paths": [],
+  "commits": [],
+  "patch_ids": []
+ },
+ "why": "Switches on key requests (keys/, reviewed by security and counsel), so a new twin's key reaches PrompTugal__News__Data and __Bulletins without its other twin. Only Dinis can set an environment secret; no agent holds the private half.",
+ "checks": [],
+ "kind": "access",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": false,
+  "one_way_door": true,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "a) Dinis sets it now",
+  "b) later"
+ ],
+ "recommendation": "a)",
+ "links": [
+  "https://github.com/SovereignWebsite/SovereignWebsite__IaC/settings/environments"
+ ]
+}

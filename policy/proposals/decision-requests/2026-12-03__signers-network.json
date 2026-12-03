@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "2026-12-03__signers-network",
+ "agent": "factory.d@SovereignWebsite.dinis",
+ "account": "D",
+ "asked_at": "2026-12-03T13:17:33Z",
+ "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
+ "title": "Push the signer check fix to every seed (retry, named failures, homes start from their own runs, tools/check.sh for homes)",
+ "change": {
+  "repository": "SovereignWebsite/SovereignWebsite__IaC",
+  "branch": "dev",
+  "paths": [
+   "seed/**",
+   "test/run.mjs"
+  ],
+  "commits": [
+   "b06c38e62cb853dd415a6f552f5e8ff826795ce1"
+  ],
+  "patch_ids": [
+   "d763409e91e6033d5eb62c52152532ff3f70c221"
+  ]
+ },
+ "why": "Site__Agent__Librarian's Signers failed on 13 of its last 20 pushes with 'could not check: fetch failed' (run 47112526169, C9 via cl-4.maestro): homes re-check all history and one network blip ends the run. Fixes it for every repository through Org apply; homes also gain tools/check.sh (gap found by cl-4.conductor.crm).",
+ "checks": [
+  "tests: pass",
+  "ABP validate: pass",
+  "leak scan: pass",
+  "ABP paths: pass",
+  "signatures: pass"
+ ],
+ "kind": "push",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": false,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "a) push b06c38e to dev",
+  "b) hold"
+ ],
+ "recommendation": "a)",
+ "links": [
+  "https://github.com/SovereignWebsite/SovereignWebsite__IaC/commit/b06c38e62cb853dd415a6f552f5e8ff826795ce1"
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "v": 1,
+ "id": "2026-12-03__agent-push-own-repos",
+ "agent": "factory.d@SovereignWebsite.dinis",
+ "account": "D",
+ "asked_at": "2026-12-03T13:17:33Z",
+ "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
+ "title": "Allow agents' sessions to push to their own repositories, factory.d's to Site__Agent__Factory included",
+ "change": {
+  "repository": "SovereignWebsite/Site__Agent__Factory",
+  "branch": "dev",
+  "paths": [
+   "site/factory/dinis-cruz/account-d/**"
+  ],
+  "commits": [],
+  "patch_ids": []
+ },
+ "why": "factory.d's attach with push was refused by its session's permission check (24 Nov), so its status area (drafted) cannot be committed; several agents report the same. A harness setting, Dinis's to change.",
+ "checks": [],
+ "kind": "access",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": false,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "a) allow push to each agent's own repository",
+  "b) keep areas in the IaC instead (needs board/** in factory.d's policy entry)"
+ ],
+ "recommendation": "a)",
+ "links": [
+  "https://github.com/SovereignWebsite/Site__Agent__Factory"
+ ]
+}

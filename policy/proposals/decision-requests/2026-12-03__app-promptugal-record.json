@@ -1,0 +1,47 @@
+{
+ "v": 1,
+ "id": "2026-12-03__app-promptugal-record",
+ "agent": "factory.d@SovereignWebsite.dinis",
+ "account": "D",
+ "asked_at": "2026-12-03T13:17:33Z",
+ "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
+ "title": "Record the App's PrompTugal access as granted in policy/abp.json",
+ "change": {
+  "repository": "SovereignWebsite/SovereignWebsite__IaC",
+  "branch": "dev",
+  "paths": [
+   "policy/abp.json"
+  ],
+  "commits": [
+   "a8296a136e24751b9f7b7899cf94353865b89dfb"
+  ],
+  "patch_ids": [
+   "f36b1bdf1fe2cb6d18b867ab0780744143522fc6"
+  ]
+ },
+ "why": "The key-apply privilege line says Contents write is 'not yet granted'; Dinis's screenshot of the PrompTugal installation (3 Dec) shows it granted. Keeps the policy true to what is live.",
+ "checks": [
+  "tests: pass",
+  "ABP validate: pass",
+  "leak scan: pass",
+  "ABP paths: pass",
+  "signatures: pass"
+ ],
+ "kind": "push",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": false,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "a) push a8296a1 to dev",
+  "b) hold"
+ ],
+ "recommendation": "a)",
+ "links": [
+  "https://github.com/SovereignWebsite/SovereignWebsite__IaC/commit/a8296a136e24751b9f7b7899cf94353865b89dfb"
+ ]
+}
