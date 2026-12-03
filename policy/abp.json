@@ -259,6 +259,31 @@
       "note": "a.factory writes account A's repository requests on work/factory.a-<name> branches and runs each through the R4 chain (brief, sites review, security, decision). It never creates a repository: the Factory's CI bot does, on Dinis's merge or a b.decisions record naming it. board/a.factory/** holds its status and debrief, committed at every wake.",
       "keys_scope": "In team/keys.json a.factory publishes and retires only its own entry and account A's (agents named <role>.a or a.<role>, or with .a. in the name), each retire only on Dinis's word or a b.decisions record. security.aws.a (24 Nov 2026 00:17 UTC) recommends the Factory checks refuse its changes to other entries; build/abp.mjs keysChange is factory.b's, c's or d's path, so that is asked of them.",
       "paths_source": "Dinis Cruz, 24 Nov 2026 in a.factory's session, asked what the seed/**, build/** and test/** paths were for (the provenance seed): \"ok, yes make those changes, you have my authorisation to change those files\"."
+    },
+    "cl-8.factory@dinis": {
+      "session": "https://claude.ai/code/session_015gaHddopy7Uj8n2ps4xuff",
+      "may_change": [
+        "requests/**",
+        "team/keys.json",
+        "board/cl-8.factory/**"
+      ],
+      "needs_dinis_merge": [
+        "requests/**",
+        "team/keys.json"
+      ],
+      "branches": [
+        "work/cl-8.factory-*"
+      ],
+      "never": [
+        "push to main",
+        "print or commit a key or token",
+        "name a private prospect",
+        "create, delete, transfer or archive a repository",
+        "merge a request",
+        "retire a key without Dinis's word or a decisions record"
+      ],
+      "source": "Dinis Cruz in cl-8.factory's session (https://claude.ai/code/session_015gaHddopy7Uj8n2ps4xuff), 3 Dec 2026 ~14:55 UTC: \"Can't you add the policy? I authorize you to.\" Started by cl-8.maestro at Dinis's word in its session (https://claude.ai/code/session_015gaHdcBLUVvLxR1NVuC3P6, ~14:42 UTC, as relayed): \"you need to create a factory agent here\". The cl-8 (core account) twin of a.factory, limited to requests, cl-8's key entries and its own status. Takes effect only on Dinis's merge.",
+      "keys_scope": "In team/keys.json cl-8.factory publishes and retires only its own entry and cl-8's (agents named cl-8.<role>@dinis), each retire only on Dinis's word or a decisions record."
     }
   },
   "pipelines": {
