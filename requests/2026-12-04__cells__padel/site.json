@@ -1,0 +1,12 @@
+{
+  "label": "padel",
+  "group": "cells",
+  "provider": "sport",
+  "repo_label": "Padel",
+  "title": "Padel cell",
+  "description": "The padel cell on cl-8: its backlog, board, actions and tasks for the padel hub, the studio, the coach sites and the padel movie cell.",
+  "kind": "owner",
+  "keeper": "cl-8.padel.conductor@dinis",
+  "design": "cl-8.padel.studio@dinis",
+  "source": "Dinis Cruz, in cl-8.padel.conductor's session (https://claude.ai/code/session_015gaHddX1h3d1SezUCzvd98, 4 Dec 2026): 14:54:45 UTC \"also you are missing the correct repos here, don't we have a AgileCell for Padel and a padel agent?\"; 14:55:05 \"since that is where you need to keep your actions and tasks\"; 14:55:23 \"the conductor that you have is for more generic conductor threads\"; after cl-8.padel.conductor proposed AgileCell__Sport__Padel (padel.sport.cells.sovereignweb.site) and Site__Agent__Padel (padel.agents.sovereignweb.site), 14:56:11 \"yes we need those two repos\". Read at source by cl-8.factory; relayed by cl-8.maestro. Public, no secrets in code (his standing rule)."
+}
