@@ -1,0 +1,76 @@
+// GitHub Pages on repositories outside the SovereignWebsite organisation, from org/external-pages.json.
+// Only turns Pages on with source GitHub Actions and limits the github-pages environment to dev; never turns Pages off,
+// never sets a custom domain. Every repository must also be listed in policy/abp.json (pipeline external-pages, limits.repositories).
+// Usage:
+//   node build/external-pages.mjs check            offline: the list is well formed and allowed by the policy
+//   node build/external-pages.mjs apply <owner>    plan against GitHub for that owner's repositories, check, then apply
+//                                                  (GH_TOKEN: an App installation token for that owner)
+// Prints no secret.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { gh } from './github.mjs';
+import { load, validate, checkActions } from './abp.mjs';
+
+export const PIPELINE = 'external-pages';
+const REPO = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
+
+export const loadList = (file = 'org/external-pages.json') => JSON.parse(readFileSync(file, 'utf8'));
+
+export function validateList(list) {
+  const e = [];
+  if (!Array.isArray(list?.repositories)) return ['repositories missing'];
+  for (const x of list.repositories) {
+    if (!REPO.test(x.repository || '')) e.push(`${x.repository}: repository is <owner>/<name>`);
+    else if (x.repository.split('/')[0].toLowerCase() === 'sovereignwebsite') e.push(`${x.repository}: a SovereignWebsite repository takes Pages from its request, not here`);
+    if (!x.source) e.push(`${x.repository}: needs a source (Dinis's words)`);
+  }
+  return e;
+}
+
+export const allActions = (list) => ({ pipeline: PIPELINE, actions: list.repositories.map((x) => ({ action: 'pages.enable', target: x.repository })) });
+
+export async function apply(owner, p = load(), list = loadList()) {
+  const errs = [...validate(p), ...validateList(list), ...checkActions(p, allActions(list))];
+  if (errs.length) throw new Error(errs.join('\n'));
+  const mine = list.repositories.filter((x) => x.repository.split('/')[0].toLowerCase() === owner.toLowerCase());
+  const plan = { pipeline: PIPELINE, owner, actions: mine.map((x) => ({ action: 'pages.enable', target: x.repository })) };
+  const refused = checkActions(p, plan);
+  if (refused.length) throw new Error(refused.join('\n'));
+  for (const a of plan.actions) {
+    const base = `/repos/${a.target}`;
+    const pg = await gh('GET', `${base}/pages`);
+    if (pg.status === 200 && pg.data?.build_type === 'workflow') console.log(`${a.target}: Pages already on, source GitHub Actions`);
+    else if (pg.status === 200) {
+      const r = await gh('PUT', `${base}/pages`, { build_type: 'workflow' });
+      if (r.status !== 204) throw new Error(`${a.target}: set source GitHub Actions: HTTP ${r.status} ${r.data?.message || ''}`);
+      console.log(`done: ${a.target} Pages source set to GitHub Actions`);
+    } else if (pg.status === 404) {
+      const r = await gh('POST', `${base}/pages`, { build_type: 'workflow' });
+      if (![201, 409].includes(r.status)) throw new Error(`${a.target}: turn Pages on: HTTP ${r.status} ${r.data?.message || ''}; is the App installed on it with Pages write?`);
+      console.log(`done: ${a.target} Pages on, source GitHub Actions`);
+    } else throw new Error(`${a.target}: cannot read Pages (HTTP ${pg.status} ${pg.data?.message || ''}); is the App installed on it?`);
+    const env = await gh('PUT', `${base}/environments/github-pages`, { deployment_branch_policy: { protected_branches: false, custom_branch_policies: true } });
+    if (env.status !== 200) throw new Error(`${a.target}: github-pages environment: HTTP ${env.status} ${env.data?.message || ''}; does the App have Administration write?`);
+    const pol = await gh('GET', `${base}/environments/github-pages/deployment-branch-policies`);
+    if (!(pol.data?.branch_policies || []).some((b) => b.name === 'dev')) {
+      const b = await gh('POST', `${base}/environments/github-pages/deployment-branch-policies`, { name: 'dev', type: 'branch' });
+      if (b.status !== 200) throw new Error(`${a.target}: deploy from dev only: HTTP ${b.status} ${b.data?.message || ''}`);
+    }
+    console.log(`done: ${a.target} github-pages deploys from dev only`);
+  }
+  if (!plan.actions.length) console.log(`${owner}: nothing to do`);
+  return plan;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const [cmd, owner] = process.argv.slice(2);
+  try {
+    if (cmd === 'check') {
+      const p = load(), list = loadList();
+      const errs = [...validateList(list), ...checkActions(p, allActions(list))];
+      if (errs.length) throw new Error(errs.join('\n'));
+      console.log(`external pages OK (${list.repositories.length} repositor${list.repositories.length === 1 ? 'y' : 'ies'})`);
+    } else if (cmd === 'apply' && owner) await apply(owner);
+    else throw new Error('usage: check | apply <owner>');
+  } catch (err) { console.error(err.message); console.error('EXTERNAL PAGES REFUSED'); process.exit(1); }
+}

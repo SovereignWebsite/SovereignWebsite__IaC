@@ -417,6 +417,14 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.ok(X.validateList({ grants: [{ ...g, permission: 'admin' }] }).length && X.validateList({ grants: [{ ...g, source: '' }] }).length, 'push only, with a source');
   const wf = readFileSync('.github/workflows/org-apply.yml', 'utf8'); const owners = [...new Set(list.grants.map((x) => x.repository.split('/')[0]))];
   for (const o of owners) assert.ok(wf.includes(`owner: ${o}`) && wf.includes(`external-collaborators.mjs apply ${o}`), `Org apply mints a token and applies for ${o}`); }
+{ const X = await import('../build/external-pages.mjs'); const list = X.loadList(); const x = list.repositories[0];
+  assert.deepEqual(X.validateList(list), [], 'external pages list is well formed'); assert.deepEqual(checkActions(p, X.allActions(list)), [], 'every external Pages repository is in the policy');
+  assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: 'pages.enable', target: 'SovereignWeb-Site/Other' }] }).length, 1, 'an unlisted repository refused');
+  for (const a of ['pages.disable', 'pages.set_cname', 'repo.delete']) assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: a, target: x.repository }] }).length, 1, `${a} refused`);
+  assert.ok(X.validateList({ repositories: [{ ...x, repository: 'SovereignWebsite/Site__X' }] }).length && X.validateList({ repositories: [{ ...x, source: '' }] }).length, 'not SovereignWebsite, and a source');
+  const wf = readFileSync('.github/workflows/org-apply.yml', 'utf8'); const owners = [...new Set(list.repositories.map((r) => r.repository.split('/')[0]))];
+  for (const o of owners) assert.ok(wf.includes(`owner: ${o}`) && wf.includes(`external-pages.mjs apply ${o}`), `Org apply mints a token and turns Pages on for ${o}`);
+  assert.ok(/external-pages:\n(\s+#[^\n]*\n)*\s+if: inputs\.plan_only != true/.test(wf), 'plan_only skips the external Pages job'); }
 { const { spawnSync } = await import('node:child_process'); const { mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const T = await import('../build/transfer-plan.mjs'); const { load: loadReq } = await import('../build/requests.mjs');
   const todo = T.pending(loadReq('requests').requests); for (const r of todo) assert.deepEqual(checkActions(p, T.planFor(r)), [], `the move ${r.folder} is allowed by the policy`);
   const out = `${mkdtempSync(`${tmpdir()}/tp-`)}/plan.json`, run = spawnSync(process.execPath, ['build/transfer-plan.mjs', out], { encoding: 'utf8' });

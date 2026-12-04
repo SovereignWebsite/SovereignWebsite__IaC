@@ -379,6 +379,31 @@
       "note": "Only a grant listed both here and in org/external-collaborators.json: that repository, that login, push (write) only. It adds a missing collaborator or raises read or triage to push; a pending invitation, or push or more, is left as it is. It never removes anyone. One token per owner, limited to the listed repositories (.github/workflows/org-apply.yml).",
       "source": "Dinis, 22 Nov 2026 ~01:11 UTC in factory.d's session: \"can you make sure the GH user diniscruz-agent is a writer on the repo PrompTugal/PrompTugal__News__Bulletins\"; ~01:16 UTC: \"App was already installed but needed updates permissions (which I did) So can you build it\". PrompTugal__News__Data: Dinis, 22 Nov 2026 ~03:53 UTC in factory.d's session: \"can you add dinisCruz-agent push access to PrompTugal/PrompTugal__News__Data\"."
     },
+    "external-pages": {
+      "runs_on": [
+        "with Org apply: push to dev that changes org/ or policy/, the hourly schedule, by hand"
+      ],
+      "environment": "apply",
+      "allowed": [
+        "pages.enable"
+      ],
+      "refused_always": [
+        "pages.disable",
+        "pages.set_cname",
+        "repo.delete",
+        "repo.transfer",
+        "repo.add_collaborator",
+        "member.change",
+        "app.change"
+      ],
+      "limits": {
+        "repositories": [
+          "SovereignWeb-Site/Site__Factory"
+        ]
+      },
+      "note": "Only a repository listed both here and in org/external-pages.json: Pages on with source GitHub Actions, github-pages environment deploys from dev only. Never turns Pages off, never sets a custom domain. One token per owner, limited to the listed repositories (.github/workflows/org-apply.yml).",
+      "source": "Dinis, 4 Dec 2026 17:23:07Z (event f299f4a3, cl-8.services.conductor gen 1's session): \"the factory should be able to set up GitHub Actions. We did that all the time.\"; 18:51:51Z (event ee550e50, gen 2's session): \"the factory here, or the infrastructure agent, knows how to do this and has the right permissions to do that.\""
+    },
     "key-apply": {
       "runs_on": [
         "push to dev that changes keys/**",
