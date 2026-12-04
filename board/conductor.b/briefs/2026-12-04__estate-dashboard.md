@@ -50,3 +50,16 @@ The cell therefore also:
    - work known in one account and absent from every repository.
 3. **Reads only repositories** (plus the reporter's session records, sealed). What it cannot see there is, by definition, a blind spot to fix by writing it into a repository.
 4. **Observes itself first**: the cell's own runs, wakes and the reporter's runs are the first feed (Dinis in conductor.b's session about 01:37 UTC: "the observability itself is the first one to be observed").
+
+## First feeds (from b.maestro, 4 Dec about 01:55 UTC)
+
+All public, in Site__Agent__Maestro dev, served at maestro.agents.sovereignweb.site (same path without site/):
+- site/factory/index.json: every maestro, per owner and account.
+- Per account (account-b, account-f, cl-8): sessions.json, status.json, report.json (account B's is rewritten every 4 hours; a maestro counts as active if its report is under 4 hours old).
+- Account F's live files are in Site__Agent__Maestro__Claude__6 site/factory/dinis-cruz/account-f/: sessions.json, waves.json, cost-events.json, briefing.json, cells/board.json.
+- cl-8: status/status.json (every session's health, activity and asks), account-check.mjs and account-check.txt (47 checks, "ok|warn|fail agent check detail"), setup-map.json, jml.json, now.md, agent.json.
+- Rows between maestros: PrompTugal__News__Website__WebSumit-Edition board/team/maestros/from-a|b|c|d.md and now-*.jsonl.
+- Account B's rules the dashboard can check: rules/wake-backoff.md, rules/session-titles.md, title-checks.md, rules/stop-account-b.md.
+- Note to every maestro to report in the reporter's schema: Site__Agent__Maestro site/factory/dinis-cruz/account-b/outbox/2026-12-04__to-all-maestros__estate-observability.md (e9308a5).
+
+Blind spots already visible: D silent since 24 Nov, C since 2 Dec, A since 1 Dec.
