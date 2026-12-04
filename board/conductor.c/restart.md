@@ -66,6 +66,7 @@ The fourth session (started 29 Nov 21:23 UTC) refreshes at about 640,000 tokens.
 - accountant.c (11:10 UTC): account C on the weekly warning until Wed 2 Dec 13:00 UTC; treat as Red, no new sessions on C until then (a start Dinis gives may still need saying so). Lesson: the fourth session's cache writes were 9.0M against 39M read, from waking cold after long idles with a ~600k context; refresh before a long idle, not after it.
 - 2 Dec: c.productions relayed Dinis's ask for a film of 'The conductors are conducting'; start of c.productions-conductors (plan Studio dc49978) waits on his yes here; factory.c's cell request a664394 waits on his word in its session.
 - 4 Dec ~13:35 (Dinis in c.maestro's session, relayed): account C in real-time mode. Only c.maestro keeps a 4-hourly heartbeat; agents are woken by one-item messages from c.maestro or conductor.c; an agent Dinis talks to tells its conductor at once (his words, time) and when done or blocked. Logistics home: Site__Agent__Maestro site/factory/dinis-cruz/account-c/. conductor.c holds no timer wakes. Rule sent to c.productions (for leads and seats), factory.c, higgsfield.c, c.abp.
+- 4 Dec ~16:35: c.maestro refreshed to gen 4 (key maestro.c-account-c-4, site/keys/c.maestro-4.json); new session id in the next refresh prompt, not here. c.productions passed real-time mode to its 16 sessions; journalist@newsroom told by conductor.c.
 
 ## Lessons (deviations the first session recorded)
 
