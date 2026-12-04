@@ -1,0 +1,10 @@
+{
+  "label": "github",
+  "group": "agents",
+  "repo_label": "GitHub",
+  "agent": "cl-8.github@dinis",
+  "title": "cl-8.github",
+  "description": "The GitHub seat: watches the organisation's repositories, branches, checks and access for the cells, kept in its own repository so it survives any one session.",
+  "kind": "owner",
+  "source": "Dinis Cruz, in cl-8.decisions' session (https://claude.ai/code/session_015gaHdcsm5cEHeD8hpajT8B, 4 Dec 2026 02:13:01Z, event 0f76e41f, read at source by cl-8.factory): \"that site agent GitHub is very important\". Signed record Site__Agent__Decisions 2026-12-04__github-agent (67b5f1d); relayed to cl-8.factory by cl-8.maestro."
+}
