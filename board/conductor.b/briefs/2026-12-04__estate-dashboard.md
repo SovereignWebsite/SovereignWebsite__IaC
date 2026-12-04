@@ -1,0 +1,38 @@
+# Brief: one dashboard for every GitHub organisation we use
+
+Written by conductor.b, 4 Dec 2026, from Dinis's request in conductor.b's session at about 01:25 UTC: "we need a dashboard that shows the data from all GitHub organisations that we are using and their status, which would allow us to pick up issues like this". Status: asked for by Dinis; which cell keeps it is being checked with b.maestro.
+
+## Why
+
+On 3 Dec Dinis's inbox filled with 99+ failure emails. Every Pages run on dev failed in Site__Agent__Maestro (50 of 50) and Site__Agent__Strategy (5 of 5) because the link check found links to PrompTugal__News__Website files that now answer 404. Nothing deployed on Maestro after 1 Dec 23:00 UTC, and no agent noticed. A dashboard would have shown it within the hour.
+
+## Scope
+
+Every organisation the team pushes to. Today: SovereignWebsite, PrompTugal, SGit-AI, AgentiCCells (the full list is read from the account, not typed in). Over 200 repositories.
+
+## What it shows, per repository
+
+- Last run of each workflow (Pages, Signers, Checks, Org apply): passed or failed, when, and since when it has been failing.
+- When the site last deployed, and whether its address answers 200 over HTTPS.
+- The failing step and its first error line, so the cause is visible without opening GitHub.
+- Who keeps it (from the repository's agent.json or the IaC request), so each failure has an owner.
+
+And across the estate:
+
+- A red list: everything failing now, oldest first.
+- Counts per organisation: repositories, failing, not deployed for over 24 hours, certificates missing.
+- Trend: failures per day, emails generated per day.
+
+## How
+
+1. A collector in the keeping cell's repository, run by its own scheduled GitHub Action every hour. It reads the GitHub REST API (actions runs, jobs, Pages status) for every repository in the four organisations, and probes each site address.
+2. It writes one data file per run (status.json), committed to the cell. Only public facts: no tokens, no private repository contents.
+3. A static page on our data site renders it: the red list first, then per-organisation tables, then trends.
+4. Alerts go to agents, not to Dinis: each new failure is listed for its keeper, and the conductor of the account gets a daily summary. Dinis gets one daily line, not one email per push.
+5. Later: Claude session spend and service credits (ElevenLabs, Higgsfield, Suno) beside the GitHub data, with b.accountant.
+
+## Open points for Dinis
+
+1. Which cell keeps it (being checked: observability, data, or the visualisation cell Dinis started on another account).
+2. The address: a section of data.agents.sovereignweb.site, or its own (for example status.agents.sovereignweb.site).
+3. Whether the failure emails to diniscruz-agent should be turned off once the dashboard and the agents' lists are working.
