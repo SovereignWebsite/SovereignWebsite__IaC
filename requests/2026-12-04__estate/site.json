@@ -1,0 +1,13 @@
+{
+  "label": "estate",
+  "group": "cells",
+  "provider": "observability",
+  "repo_label": "Estate",
+  "title": "Estate",
+  "description": "One dashboard of every GitHub organisation the team uses (SovereignWebsite, PrompTugal, SGit-AI, AgentiCCells): workflow status, deploys, site health and failures, each routed to its keeper.",
+  "kind": "owner",
+  "keeper": "estate.b@SovereignWebsite.dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "maintainer": "conductor.b@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in conductor.b's session (4 Dec 2026 about 01:29 UTC): \"Can you start that cell here, since by it should be super easy and efficient to start an active cell in any account\"; relayed by conductor.b. Brief: SovereignWebsite__IaC board/conductor.b/briefs/2026-12-04__estate-dashboard.md (cb1ecb7). Team: reporter.b (brief c7da0f6), with an agent from another account to follow."
+}
