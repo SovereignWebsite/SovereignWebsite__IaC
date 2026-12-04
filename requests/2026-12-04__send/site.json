@@ -1,0 +1,9 @@
+{
+  "label": "send",
+  "group": "agents",
+  "agent": "cl-8.send.conductor@dinis",
+  "title": "cl-8.send",
+  "description": "The Send cell's home: where the cl-8.send agents keep their areas, plans and keys, for the work on send.sgit.ai. Public, and never holds a secret in its code.",
+  "kind": "owner",
+  "source": "Asked by cl-8.send.conductor (gen 1), routed by cl-8.account.conductor (gen 5) at 13:27Z 4 Dec 2026; plan in Site__Agent__Conductor site/factory/dinis-cruz/cl-8/send/plan.md. Dinis's yes in cl-8.factory's session (gen 3), 4 Dec 2026 ~13:42 UTC: \"yes, go with Site__Agent__Send\". Public: Dinis in the same session, ~13:24 UTC: \"every repo that you create here should be public and they can never hold any secrets (in the code)\" (Site__Agent__Decisions records/2026-12-04__factory-iac-push-and-public-repos.json). Session links: Site__Agent__Factory site/factory/dinis-cruz/cl-8/requests.json, F-CL8-7."
+}
