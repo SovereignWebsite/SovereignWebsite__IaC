@@ -2330,7 +2330,7 @@
       "role": "The Factory agent of Dinis's 8th Claude account (cl-8, a core account): prepares repository requests for this repository and keeps cl-8's key entries moving. A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 3 December 2026 with sgit pki keygen (Site__Agent__Factory tools/setup-signing.sh); public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-12-03",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_015gaHddopy7Uj8n2ps4xuff",
       "fingerprint": "sha256:d00805b2e13e455d",
       "signing_fingerprint": "sha256:cfaa6ea8d3f33f62",
@@ -2345,7 +2345,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-12-04",
+      "retired_note": "Generation 1's session key. cl-8.factory recycled through generations 2 to 6 (session keys published in Site__Agent__Factory site/keys); generation 6 (https://claude.ai/code/session_015gaHdd2HndnXQN854PZtmJ) publishes its own entry below. Basis: cl-8.decisions gen 9 questions.json factory-gen6-iac-key (Site__Agent__Decisions 27ce6e7), on Dinis's words 21:35:27Z (event 66dcc5d4); takes effect only on Dinis's merge."
     }
   ]
 }
