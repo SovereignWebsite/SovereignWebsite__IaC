@@ -1,0 +1,9 @@
+{
+  "about": "GitHub Pages on repositories outside the SovereignWebsite organisation. Org apply's external-pages job turns Pages on with source GitHub Actions (build_type workflow) and lets the github-pages environment deploy from dev only. It never turns Pages off, never sets a custom domain and never changes anything else. Each repository must also be in policy/abp.json (pipeline external-pages, limits.repositories), and the GitHub App must be installed on it with Pages and Administration read and write. A SovereignWebsite repository takes Pages from its request instead (requests/README.md).",
+  "repositories": [
+    {
+      "repository": "SovereignWeb-Site/Site__Factory",
+      "source": "Dinis, 4 Dec 2026 17:23:07Z in cl-8.services.conductor gen 1's session (event f299f4a3): \"the factory should be able to set up GitHub Actions. We did that all the time.\"; 18:51:51Z in cl-8.services.conductor gen 2's session (event ee550e50): \"the factory here, or the infrastructure agent, knows how to do this and has the right permissions to do that. If needed, talk to the decision agents\"."
+    }
+  ]
+}

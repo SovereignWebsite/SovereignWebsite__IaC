@@ -119,3 +119,27 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.promptugal.outputs.token }}
         run: node build/external-collaborators.mjs apply PrompTugal | tee -a "$GITHUB_STEP_SUMMARY"
+  # GitHub Pages on repositories outside the organisation (org/external-pages.json), each also listed in policy/abp.json
+  # (pipeline external-pages). One token per owner, limited to the listed repositories, with Pages and Administration write.
+  # A separate job, so a problem here never stops the organisation's own apply. plan_only changes nothing, so it does not run then.
+  external-pages:
+    if: inputs.plan_only != true
+    runs-on: ubuntu-latest
+    environment: apply
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node test/run.mjs && node build/abp.mjs validate && node build/external-pages.mjs check
+      - id: sovereignweb-site
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.FACTORY_APP_ID }}
+          private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+          owner: SovereignWeb-Site
+          repositories: Site__Factory
+      - name: SovereignWeb-Site
+        env:
+          GH_TOKEN: ${{ steps.sovereignweb-site.outputs.token }}
+        run: node build/external-pages.mjs apply SovereignWeb-Site | tee -a "$GITHUB_STEP_SUMMARY"

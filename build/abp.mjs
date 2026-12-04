@@ -42,6 +42,7 @@ export function checkActions(p, plan) {
     else if (a.action === 'repo.transfer_in') e.push(...checkTransfer(pipe.limits || {}, a));
     else if (a.action === 'repo.invite_collaborator' && a.permission !== 'push') e.push(`repo.invite_collaborator ${a.user} on ${a.target}: push only`);
     else if (a.action === 'repo.add_collaborator') e.push(...checkGrant(pipe.limits || {}, a));
+    else if (a.action === 'pages.enable' && plan.pipeline === 'external-pages') e.push(...checkExternalPages(pipe.limits || {}, a));
   }
   if (pipe.limits?.per_run && (plan.actions || []).length > pipe.limits.per_run) e.push(`${plan.pipeline}: at most ${pipe.limits.per_run} action per run`);
   return e;
@@ -53,6 +54,12 @@ export function checkGrant(l, a) {
   const same = (x, y) => String(x || '').toLowerCase() === String(y || '').toLowerCase();
   const ok = (l.grants || []).some((g) => same(g.repository, a.target) && same(g.user, a.user) && g.permission === 'push');
   return ok ? [] : [`repo.add_collaborator ${a.user} on ${a.target}: not on the policy's grants list`];
+}
+
+// Pages outside the organisation only on a repository the policy lists.
+export function checkExternalPages(l, a) {
+  const ok = (l.repositories || []).some((r) => String(r).toLowerCase() === String(a.target || '').toLowerCase());
+  return ok ? [] : [`pages.enable on ${a.target}: not on the policy's repositories list`];
 }
 
 // A transfer is allowed only from the named owner, for a repository on the explicit list, to the named owner as Site__[<Group>__]<Name>.
