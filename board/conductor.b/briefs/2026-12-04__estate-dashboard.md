@@ -36,3 +36,17 @@ And across the estate:
 1. Which cell keeps it (being checked: observability, data, or the visualisation cell Dinis started on another account).
 2. The address: a section of data.agents.sovereignweb.site, or its own (for example status.agents.sovereignweb.site).
 3. Whether the failure emails to diniscruz-agent should be turned off once the dashboard and the agents' lists are working.
+
+## Added 4 Dec about 01:45 UTC: priority, blind spots and a fast stop
+
+Dinis, in b.maestro's session about 01:40 UTC, made this cell the priority (his words verbatim: Site__Agent__Maestro site/factory/dinis-cruz/account-b/guidance/2026-12-04-repos-are-the-channel-verbatim.md, b1bcf25): "our focus is to monitor what's going on ... across all our accounts, across all our sessions ... we're able to stop everything super quickly, and we're able to pick up any kind of issues". Repositories are the channel: every session has its repository, and what is not in a repository is a blind spot.
+
+The cell therefore also:
+1. **Fast stop.** Per account, one documented step Dinis can trigger: disable every scheduled wake and interrupt every running session. An agent can do it only on its own account; account B's runbook is b.maestro's. The dashboard shows, per account, the wakes and running sessions the stop would hit.
+2. **Blind spots**, listed beside the red list:
+   - a live session with no repository;
+   - a repository with no keeper, or a stale now.md;
+   - an account whose state is older than its wake;
+   - work known in one account and absent from every repository.
+3. **Reads only repositories** (plus the reporter's session records, sealed). What it cannot see there is, by definition, a blind spot to fix by writing it into a repository.
+4. **Observes itself first**: the cell's own runs, wakes and the reporter's runs are the first feed (Dinis in conductor.b's session about 01:37 UTC: "the observability itself is the first one to be observed").
