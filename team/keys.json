@@ -2330,7 +2330,7 @@
       "role": "The Factory agent of Dinis's 8th Claude account (cl-8, a core account): prepares repository requests for this repository and keeps cl-8's key entries moving. A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 3 December 2026 with sgit pki keygen (Site__Agent__Factory tools/setup-signing.sh); public bundle from sgit pki export. Only the public half is here.",
       "created": "2026-12-03",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_015gaHddopy7Uj8n2ps4xuff",
       "fingerprint": "sha256:d00805b2e13e455d",
       "signing_fingerprint": "sha256:cfaa6ea8d3f33f62",
@@ -2341,6 +2341,31 @@
         "label": "cl-8-factory-sovereignwebsite",
         "fingerprint": "sha256:d00805b2e13e455d",
         "signing_fingerprint": "sha256:cfaa6ea8d3f33f62"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      },
+      "retired": "2026-12-04",
+      "retired_note": "Generation 1's session key. cl-8.factory recycled through generations 2 to 6 (session keys published in Site__Agent__Factory site/keys); generation 6 (https://claude.ai/code/session_015gaHdd2HndnXQN854PZtmJ) publishes its own entry below. Basis: cl-8.decisions gen 9 questions.json factory-gen6-iac-key (Site__Agent__Decisions 27ce6e7), on Dinis's words 21:35:27Z (event 66dcc5d4); takes effect only on Dinis's merge."
+    },
+    {
+      "id": "cl-8-factory-sovereignwebsite-gen6",
+      "agent": "cl-8.factory@dinis",
+      "role": "The Factory agent of Dinis's 8th Claude account (cl-8, a core account): prepares repository requests for this repository and keeps cl-8's key entries moving. A session key: it ends with its session.",
+      "how": "Made by the agent (generation 6) in its own session on 4 December 2026 with sgit pki keygen (Site__Agent__Factory tools/setup-signing.sh); public bundle from sgit pki export, published at Site__Agent__Factory dev 3f6e19d site/keys/cl-8.factory.json. Only the public half is here.",
+      "created": "2026-12-04",
+      "status": "active",
+      "session": "https://claude.ai/code/session_015gaHdd2HndnXQN854PZtmJ",
+      "fingerprint": "sha256:c4a3c9e0ebee1c7b",
+      "signing_fingerprint": "sha256:b04be7140eb28dc1",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA95gSLjrjQCAIcpCeyo5S\nuIV7M5oK+Kwgirlb5D5V7jATJVe2E5p4bHs4DYeXdcRrrce6HqSqg+FziBCztsCW\nLz2oCaqdseFAME7i6ghQM2G5Ga5I+fpo4luh9XQNbPabsLZ3h71HFt8d7ExE4o3T\nPrg1rnsbOM/yzpfSfLfwVWj1YqVJQKHnpQLsv0/2Bb7HA6zz3UwDRjiLRPcAa+zM\nfu/OdnsFebnZHO5sXM+ChhlA1lyOWSWztOHgN3DP6X1VqMLuffPL5VjQuPEGFwwQ\neO/1z/BcMD9iDVOgoKx+kmvY5t/Pvh/O4RnvAumZ4In3RkNEe8p16FsJvkTlL5Mt\n7Zs1hJS2tuPnNRPeTuECLp3ASahngjCpAGcH96rOshQgnLq9uOt93CmKrKfPuTGH\nEtmb8taw7qMf3AU2NqvtGh0FljFhuJG7W5VymnuGSF0ZmG/33df5wGpGYmQOVqC1\nVyCQATXV2OTQxRCAvx3rEVBhq8r4BpUKonYjTuJ9rUFoPtUlPRTn0DFKOcJhM1Qq\ng+t9y9ufBzxIhK9OnqBZ9Ei5yF3EoxlBn1go7ma5UxzPaS9ng2FhFqvKu/JQxyAh\nb3R01pOLXxHO4hNTPHi63TSxbiUH2sXejBGhsvyNv7pnX1Mcp8RhO6GIgepal1Us\nSZ//DhoSqBeDYmNfX2J87qECAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMRpq64l8XDKAlcKJDQFhGVvYXvxT\nbuHFKbYLqqA4bzaYj5OEWJBec/Ue27aN37SSpdIJcXgVerBWyulhL1ASPQ==\n-----END PUBLIC KEY-----\n",
+        "label": "cl-8-factory-sovereignwebsite",
+        "fingerprint": "sha256:c4a3c9e0ebee1c7b",
+        "signing_fingerprint": "sha256:b04be7140eb28dc1"
       },
       "ssh_signing": {
         "from": "bundle.sign",
