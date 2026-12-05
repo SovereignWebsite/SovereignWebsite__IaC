@@ -1,6 +1,6 @@
 # Release manifests
 
-One file per release, named after its tag: `releases/video-v1.json` for the approved final v1, `releases/video-v1-pre.json` (or `-pre2`, ...) for working files such as renders and review recordings. Commit the manifest on dev, then push the tag on that commit; `.github/workflows/release.yml` downloads each file, checks it and creates the release (a pre-release for `-pre` tags).
+One file per release, named after its tag: `releases/video-v1.json` for the approved final v1, `releases/video-v1-pre.json` (or `-pre2`, ...) for working files such as renders and review recordings. Commit the manifest on dev, then push the tag on that commit, or (since agent sessions cannot push tags) have a person run the Release workflow by hand with the tag as version and the commit; `.github/workflows/release.yml` downloads each file, checks it and creates the release (a pre-release for `-pre` tags).
 
 ```json
 {

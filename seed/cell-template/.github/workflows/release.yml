@@ -6,10 +6,22 @@ name: Release
 #      video-vN for an approved final (a full release), video-vN-pre or video-vN-preM for working files (a pre-release);
 #   2. this workflow reads the manifest at the tag, downloads each file from its source URL, checks its size and SHA-256
 #      (any mismatch stops the run and nothing is published), and creates the release with the files attached.
+# Agent sessions cannot push tags (their git proxy refuses tag pushes), so a release can also be started by hand:
+#   Actions, Release, Run workflow, with version (the tag, e.g. video-v2) and commit (a full commit SHA on dev, or dev).
+#   The workflow then creates the tag on that commit with the release. A tag that already names another commit is refused.
 # The release page is the asset's address: https://github.com/<owner>/<repo>/releases/tag/<tag>. Seeded by SovereignWebsite__IaC.
 on:
   push:
     tags: ['video-v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'The release tag to create, e.g. video-v2 or video-v3-pre'
+        required: true
+      commit:
+        description: 'A full commit SHA on dev to release, or dev for its latest commit'
+        required: true
+        default: dev
 permissions:
   contents: write
 defaults:
@@ -23,28 +35,47 @@ jobs:
       # video-vN-preM) before anything else runs.
       - name: Check the tag
         env:
-          TAG: ${{ github.ref_name }}
-        run: '[[ "$TAG" =~ ^video-v[0-9]+(-pre[0-9]*)?$ ]] || { echo "not a release tag: refused"; exit 1; }'
+          TAG: ${{ inputs.version || github.ref_name }}
+          COMMIT: ${{ inputs.commit || '' }}
+        run: |
+          [[ "$TAG" =~ ^video-v[0-9]+(-pre[0-9]*)?$ ]] || { echo "not a release tag: refused"; exit 1; }
+          [[ -z "$COMMIT" || "$COMMIT" == dev || "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "commit must be dev or a full SHA: refused"; exit 1; }
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit || github.ref }}
+          fetch-depth: 0
+      # Started by hand: the commit must be on dev, and the tag must not already name another commit.
+      - name: Check the commit (started by hand)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TAG: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          git merge-base --is-ancestor "$sha" origin/dev || { echo "$sha is not on dev: refused"; exit 1; }
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            [ "$(git rev-parse "${TAG}^{commit}")" = "$sha" ] || { echo "tag $TAG already names another commit: refused"; exit 1; }
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: sgit, for files that come from a vault
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.version || github.ref_name }}
         run: if grep -q '"read_key"' "releases/${TAG}.json"; then pip install -q sgit-ai==0.27.0; fi
       - name: Fetch and check the files named in the manifest
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.version || github.ref_name }}
         run: node .github/ci/release-fetch.mjs "releases/${TAG}.json" release-files
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.version || github.ref_name }}
         run: |
           set -euo pipefail
           title=$(node -p 'require("./releases/" + process.env.TAG + ".json").title')
           notes=$(node -p 'require("./releases/" + process.env.TAG + ".json").notes || ""')
           pre=""; case "$TAG" in *-pre*) pre="--prerelease";; esac
-          gh release create "$TAG" release-files/* --title "$title" --notes "$notes" $pre --verify-tag
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then target=(--target "$(git rev-parse HEAD)"); else target=(--verify-tag); fi
+          gh release create "$TAG" release-files/* --title "$title" --notes "$notes" $pre "${target[@]}"
           echo "Released $TAG ${pre:+(pre-release)}: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" | tee -a "$GITHUB_STEP_SUMMARY"
