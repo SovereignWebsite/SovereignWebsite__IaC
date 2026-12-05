@@ -771,7 +771,7 @@
       "role": "The account D twin of factory.b: the Factory changes Dinis gives it in its own session (pipeline, policy, organisation, requests, DNS), reading factory.b's work first and never overwriting it unread. A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 22 November 2026 with sgit pki keygen; public bundle from sgit pki export, sent to conductor.d. Only the public half is here.",
       "created": "2026-11-22",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
       "fingerprint": "sha256:a57016d7ebfb9e8e",
       "signing_fingerprint": "sha256:99a552597f7bccff",
@@ -786,7 +786,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-12-05",
+      "retired_note": "Renamed cl-4.infra@dinis (key 7a93cd6, policy 1ac67f2), at Dinis's word in this session. Commits made before this one still check against it."
     },
     {
       "id": "librarian-b-sovereignwebsite",
