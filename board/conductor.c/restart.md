@@ -69,6 +69,7 @@ The fourth session (started 29 Nov 21:23 UTC) refreshes at about 640,000 tokens.
 - 4 Dec ~16:35: c.maestro refreshed to gen 4 (key maestro.c-account-c-4, site/keys/c.maestro-4.json); new session id in the next refresh prompt, not here. c.productions passed real-time mode to its 16 sessions; journalist@newsroom told by conductor.c.
 - 5 Dec ~16:00 (relayed by cl-3.maestro, formerly c.maestro, now gen 5 with key maestro.c-account-c-5): Dinis moved cl-8's video work to account C, under conductor.c with c.productions. cl-3.maestro asked cl-8.maestro for the list of cells, homes and hand-overs (Site__Agent__Maestro account-c/outbox, 39f6b1b). Start nothing before it lands; then put the whole list to Dinis as one ask (names, homes, models) and start on his yes here. No paid run without a quote and his yes.
 - 5 Dec ~16:10 (cl-3.maestro): no 4-hourly heartbeat now (gen 3 archived); account C runs on messages until Dinis starts a heartbeat. Conductors recycle at 375k (CLAUDE.md a27062b).
+- 5 Dec ~16:15: data-centres lead (third session, ~555k context) ready to hand over; restart note Studio dev bff7ae7. Its next task (the films' vault) needs an upload credential no cell holds, so its successor starts under the refresh rule only when the vault credential lands (ask queued for Dinis). It stays idle meanwhile. Release fix for cells: factory.c work/factory.c-release-dispatch f60a3f8, for Dinis's merge.
 
 ## Lessons (deviations the first session recorded)
 
