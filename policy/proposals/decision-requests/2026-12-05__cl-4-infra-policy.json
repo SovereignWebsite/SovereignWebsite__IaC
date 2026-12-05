@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "2026-12-05__cl-4-infra-policy",
+ "agent": "factory.d@SovereignWebsite.dinis",
+ "account": "D",
+ "asked_at": "2026-12-05T17:17:38Z",
+ "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
+ "title": "Give cl-4.infra@dinis factory.d's policy entry (the rename from factory.d to cl-4.infra)",
+ "change": {
+  "repository": "SovereignWebsite/SovereignWebsite__IaC",
+  "branch": "dev",
+  "paths": [
+   "policy/abp.json"
+  ],
+  "commits": [
+   "1ac67f2fcd6ee759b095fa29da81cdac5f74e4f3"
+  ],
+  "patch_ids": [
+   "f7deb74f7e3cd08a3d8761b5c9d66d76f2a578d7"
+  ]
+ },
+ "why": "Dinis renamed this agent in its own session (5 Dec): cl-4 account, infra role. Its new key is already on dev (7a93cd6, self-published); without this entry it cannot commit outside team/keys.json. factory.d's entry stays, marked retired.",
+ "checks": [
+  "tests: pass",
+  "ABP validate: pass",
+  "leak scan: pass",
+  "ABP paths: pass",
+  "signatures: pass"
+ ],
+ "kind": "push",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": false,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "a) push to dev",
+  "b) hold"
+ ],
+ "recommendation": "a)",
+ "links": [
+  "https://github.com/SovereignWebsite/SovereignWebsite__IaC/commit/1ac67f2fcd6ee759b095fa29da81cdac5f74e4f3",
+  "https://github.com/SovereignWebsite/SovereignWebsite__IaC/commit/7a93cd6"
+ ]
+}
