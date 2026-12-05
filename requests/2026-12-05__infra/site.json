@@ -1,0 +1,9 @@
+{
+  "label": "infra",
+  "group": "agents",
+  "agent": "cl-4.infra@dinis",
+  "title": "Infra",
+  "description": "The infrastructure agents' own site: SovereignWebsite__IaC's pipelines, policy, organisation, DNS and requests; their pages and keys, each account's area under /factory/dinis-cruz/<account>/.",
+  "kind": "owner",
+  "source": "Dinis Cruz, in cl-4.infra's session (formerly factory.d, https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E), 5 Dec 2026: \"the other area is called infra, which is not a bad name because like from infrastructure. And IAC just doesn't work as well.\"; \"you should also have the what's it called, infra repo here, the agent infra\". One shared repository for the role; cl-4.infra is its first agent, the other accounts' Factory agents its twins as they rename. Site__Agent__IaC (2026-11-22__iac) stays as it is."
+}
