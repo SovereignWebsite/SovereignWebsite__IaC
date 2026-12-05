@@ -106,6 +106,40 @@
       ],
       "source": "Dinis, 21 Nov 2026 ~22:04-22:10 UTC in maestro.d (account-d)'s session (https://claude.ai/code/session_015gaHdbdtdAPC4v2AstRS8T): \"create ... conductor.d@SovereignWebsite.dinis sites.d@SovereignWebsite.dinis hub.d@SovereignWebsite.dinis which are all twins of the .b ones\"; \"they work alongside the B agents ... Opus for conductor, and I can merge the factory policies\". The twin of conductor.b's entry, on account D."
     },
+    "cl-4.infra@dinis": {
+      "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
+      "may_change": [
+        ".github/**",
+        "build/**",
+        "test/**",
+        "org/**",
+        "seed/**",
+        "docs/aws-oidc.md",
+        ".gitignore",
+        "policy/**",
+        "requests/**",
+        "keys/**"
+      ],
+      "needs_dinis_merge": [
+        "policy/**",
+        ".github/**",
+        "build/**",
+        "org/**",
+        "seed/**",
+        "requests/**"
+      ],
+      "branches": [
+        "dev"
+      ],
+      "never": [
+        "push to main",
+        "print or commit a key or token",
+        "name a private prospect"
+      ],
+      "source": "Dinis, 5 Dec 2026 in this session (formerly factory.d's): \"I think you are CL4\"; \"the other area is called infra, which is not a bad name because like from infrastructure. And IAC just doesn't work as well.\" The same paths as factory.d@SovereignWebsite.dinis, whose entry is replaced: Dinis, 22 Nov 2026 ~01:05 UTC in conductor.d's session (https://claude.ai/code/session_015gaHdbX954ByXJf8LH5FLL): \"Yes please start a factory.d agent, I need a couple changes made\". The twin of factory.b's entry, on account D.",
+      "note": "policy/** is for proposals: a change there takes effect only when Dinis merges it. cl-4.infra makes only the changes Dinis gives it in its own session, pulls first and never overwrites factory.b's work unread.",
+      "keys_note": "keys/** (key requests and their reviews) is pushed to dev by cl-4.infra without Dinis's merge, after the reviews the key-apply pipeline checks. Dinis, 22 Nov 2026 13:39 UTC on the Decision Desk (relayed by conductor.d from maestro.d's session): \"I like factory doing it because that leaves a full track record and if infrastructure as code, but the factory agent should merge it after a security review. For tasks like this I should not be the bottleneck\"; in cl-4.infra's session ~15:30 UTC: \"build the factory [signed] key ... every time you do here, you should also do a security check and role-based security checks\"."
+    },
     "factory.d@SovereignWebsite.dinis": {
       "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
       "may_change": [
@@ -138,7 +172,9 @@
       ],
       "source": "Dinis, 22 Nov 2026 ~01:05 UTC in conductor.d's session (https://claude.ai/code/session_015gaHdbX954ByXJf8LH5FLL): \"Yes please start a factory.d agent, I need a couple changes made\". The twin of factory.b's entry, on account D.",
       "note": "policy/** is for proposals: a change there takes effect only when Dinis merges it. factory.d makes only the changes Dinis gives it in its own session, pulls first and never overwrites factory.b's work unread.",
-      "keys_note": "keys/** (key requests and their reviews) is pushed to dev by factory.d without Dinis's merge, after the reviews the key-apply pipeline checks. Dinis, 22 Nov 2026 13:39 UTC on the Decision Desk (relayed by conductor.d from maestro.d's session): \"I like factory doing it because that leaves a full track record and if infrastructure as code, but the factory agent should merge it after a security review. For tasks like this I should not be the bottleneck\"; in factory.d's session ~15:30 UTC: \"build the factory [signed] key ... every time you do here, you should also do a security check and role-based security checks\"."
+      "keys_note": "keys/** (key requests and their reviews) is pushed to dev by factory.d without Dinis's merge, after the reviews the key-apply pipeline checks. Dinis, 22 Nov 2026 13:39 UTC on the Decision Desk (relayed by conductor.d from maestro.d's session): \"I like factory doing it because that leaves a full track record and if infrastructure as code, but the factory agent should merge it after a security review. For tasks like this I should not be the bottleneck\"; in factory.d's session ~15:30 UTC: \"build the factory [signed] key ... every time you do here, you should also do a security check and role-based security checks\".",
+      "status": "retired",
+      "retired_note": "Renamed cl-4.infra@dinis (5 Dec 2026); kept so its past commits still check against the paths they had."
     },
     "factory.c@SovereignWebsite.dinis": {
       "session": "https://claude.ai/code/session_01Kw9UwFQ86g2ZeXQ2edTAjh",
