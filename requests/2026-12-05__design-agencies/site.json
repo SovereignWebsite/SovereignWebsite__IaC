@@ -1,0 +1,14 @@
+{
+  "label": "design-agencies",
+  "group": "cells",
+  "provider": "crm",
+  "provider_label": "CRM",
+  "repo_label": "Design-Agencies",
+  "title": "Design agencies CRM cell",
+  "description": "The Agile Cell for the design agencies CRM, on account 4, a child of AgileCell__Tool__CRM: maps and follows up the design agencies we work with or want to reach.",
+  "kind": "owner",
+  "keeper": "cl-4.crm.design-agencies@dinis",
+  "design": "cl-4.crm.design@dinis",
+  "maintainer": "cl-4.crm.conductor@dinis",
+  "source": "Dinis Cruz, in cl-4.crm.conductor's session, 5 Dec 2026 17:22 UTC (read at source by cl-4.infra): \"I think actually this is one of those where it needs a cell and the repo for the cell ... So I do think you need a cell for this ... Maybe call CRM _ design agencies, right? Or agencies. Figure out the name\". Name proposed by cl-4.crm.conductor and relayed by cl-4.maestro: AgileCell__CRM__Design-Agencies. Design reviewer cl-4.crm.design, the CRM cell's design agent, by default (not named in the ask)."
+}

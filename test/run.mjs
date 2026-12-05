@@ -609,6 +609,8 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
 await import('./decisions.test.mjs');
 { const R = await import('../build/requests.mjs'); const c = { label: 'crm', group: 'cells', provider: 'tool', repo_label: 'CRM', title: 'CRM cell', description: 'x', kind: 'owner', keeper: 'k@x.y', design: 'd@x.y' };
   assert.deepEqual(R.validate(c, '2026-12-03__crm'), [], 'a cell may take a group name (tool) as its topic'); assert.equal(R.repoName(c), 'AgileCell__Tool__CRM'); assert.equal(R.host(c), 'crm.tool.cells.sovereignweb.site');
+  { const d = { label: 'design-agencies', group: 'cells', provider: 'crm', provider_label: 'CRM', repo_label: 'Design-Agencies', title: 't', description: 'd', kind: 'owner', keeper: 'k@x', design: 'd@x' };
+    assert.deepEqual(R.validate(d, '2026-12-05__design-agencies'), [], 'a cell topic may carry its own capitals'); assert.equal(R.repoName(d), 'AgileCell__CRM__Design-Agencies'); assert.equal(R.host(d), 'design-agencies.crm.cells.sovereignweb.site'); }
   assert.ok(R.validate({ ...c, group: 'artist' }, '2026-12-03__crm').some((e) => e.includes('provider')), 'other groups still may not use a group name as provider'); }
 // The signer check's network: every call retried with a time limit and named on failure; a home starts from its own runs.
 { const S = await import('../seed/cell-template/.github/ci/signers.mjs'); const fs = await import('node:fs'); const { tmpdir } = await import('node:os');

@@ -169,7 +169,8 @@ export function load(dir = 'requests') {
 // A site without a group is Site__<Name>. The old name, Site__<label>, is kept as aka so Org apply renames it.
 export const GROUP_NAMES = { artist: 'Artist', cv: 'CV', company: 'Company', organisation: 'Organisation', invest: 'Invest', agents: 'Agent', designer: 'Designer', tool: 'Tool', founder: 'Founder', startups: 'Startups', demo: 'Demo', provider: 'Provider', talent: 'Talent', author: 'Author', platform: 'Platform', frameworks: 'Frameworks', artists: 'Artist' , presentations: 'Presentations', manager: 'Manager', services: 'Services', sport: 'Sport', business: 'Business', template: 'Template', history: 'History', cells: 'Cell', standards: 'Standards' };
 export const cap = (label) => label.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('-');
-// provider_label: the provider's own capitals in the repository name, same letters (AWS, not Aws).
+// provider_label: the provider's own capitals in the repository name, same letters (AWS, not Aws); a cell's topic too
+// (AgileCell__CRM__Design-Agencies, a child of the CRM cell: Dinis, 5 Dec 2026 in cl-4.crm.conductor's session).
 const suffix = (r) => `${r.group ? `${GROUP_NAMES[r.group]}__` : ''}${r.provider ? `${r.provider_label || cap(r.provider)}__` : ''}${r.repo_label || cap(r.label)}`;
 // Per-account agent homes (Dinis, 25 Nov 2026, relayed by a.maestro: one repository per role per account,
 // Site__Agent__<Role>__<Provider>__<Number>, each segment one meaning, preferably no custom domain). The provider is a
@@ -180,7 +181,7 @@ export const homeLabel = (h) => `${h.role}-${h.provider}-${h.number}`;
 // A cell is one repository and website per agile cell, named AgileCell__<Topic>__<Name> (Dinis, 29 Nov 2026 ~13:40 UTC in
 // c.maestro's session: "named AgileCell, capital A capital C, underscore underscore, the topic, underscore underscore, the
 // name of the cell"; ~15:25 UTC: "<name>.<topic>.cells.sovereignweb.site is great").
-export const repoName = (r) => (r.home ? homeName(r.home) : r.group === 'cells' ? `AgileCell__${cap(r.provider)}__${r.repo_label || cap(r.label)}` : `Site__${suffix(r)}`);
+export const repoName = (r) => (r.home ? homeName(r.home) : r.group === 'cells' ? `AgileCell__${r.provider_label || cap(r.provider)}__${r.repo_label || cap(r.label)}` : `Site__${suffix(r)}`);
 // A site with "pages": false has no website: no Pages, no custom domain, no DNS record. Its address names the repository.
 export const hasPages = (r) => r.pages !== false;
 export const where = (r) => (hasPages(r) ? host(r) : `github.com/SovereignWebsite/${repoName(r)}`);
