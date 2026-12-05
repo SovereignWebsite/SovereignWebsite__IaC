@@ -385,6 +385,9 @@
       ],
       "environment": "apply",
       "allowed": [
+        "repo.create",
+        "branch.create_dev",
+        "repo.set_default_branch",
         "pages.enable"
       ],
       "refused_always": [
@@ -394,15 +397,20 @@
         "repo.transfer",
         "repo.add_collaborator",
         "member.change",
-        "app.change"
+        "app.change",
+        "repo.archive",
+        "repo.make_private",
+        "repo.rename"
       ],
       "limits": {
         "repositories": [
-          "SovereignWeb-Site/Site__Factory"
+          "SovereignWeb-Site/Site__Factory",
+          "SovereignWeb-Site/Template__Delivery-Site",
+          "SovereignWeb-Site/Delivery__F-0004__partner-pitch-pack"
         ]
       },
-      "note": "Only a repository listed both here and in org/external-pages.json: Pages on with source GitHub Actions, github-pages environment deploys from dev only. Never turns Pages off, never sets a custom domain. One token per owner, limited to the listed repositories (.github/workflows/org-apply.yml).",
-      "source": "Dinis, 4 Dec 2026 17:23:07Z (event f299f4a3, cl-8.services.conductor gen 1's session): \"the factory should be able to set up GitHub Actions. We did that all the time.\"; 18:51:51Z (event ee550e50, gen 2's session): \"the factory here, or the infrastructure agent, knows how to do this and has the right permissions to do that.\""
+      "note": "Only a repository listed both here and in org/external-pages.json. An entry with create: made public with a README if missing, dev branch made and set as default (never renamed, archived, made private or deleted). Then Pages on with source GitHub Actions, github-pages environment deploys from dev only. Never turns Pages off, never sets a custom domain. Creating uses a token for the owner (a repository that does not yet exist cannot be named); Pages uses one limited to the listed repositories (.github/workflows/org-apply.yml).",
+      "source": "Dinis, 4 Dec 2026 17:23:07Z (event f299f4a3, cl-8.services.conductor gen 1's session): \"the factory should be able to set up GitHub Actions. We did that all the time.\"; 18:51:51Z (event ee550e50, gen 2's session): \"the factory here, or the infrastructure agent, knows how to do this and has the right permissions to do that.\"; Delivery repositories: Dinis, 4 Dec 2026 19:18:03Z (event 020442b9, cl-8.services.conductor gen 2's session): \"we need those kind of mini websites, mini repos for every one of these deliverables\"; 19:20:14Z (event 65688959): \"Delivery, yes, that's quite good. I quite like that. That slug that you created.\"; 5 Dec 2026 00:14:28Z (event a50c2f94, cl-8.factory gen 6's session): \"carry on with item 5, the Delivery repos\"."
     },
     "key-apply": {
       "runs_on": [

@@ -424,7 +424,14 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.ok(X.validateList({ repositories: [{ ...x, repository: 'SovereignWebsite/Site__X' }] }).length && X.validateList({ repositories: [{ ...x, source: '' }] }).length, 'not SovereignWebsite, and a source');
   const wf = readFileSync('.github/workflows/org-apply.yml', 'utf8'); const owners = [...new Set(list.repositories.map((r) => r.repository.split('/')[0]))];
   for (const o of owners) assert.ok(wf.includes(`owner: ${o}`) && wf.includes(`external-pages.mjs apply ${o}`), `Org apply mints a token and turns Pages on for ${o}`);
-  assert.ok(/external-pages:\n(\s+#[^\n]*\n)*\s+if: inputs\.plan_only != true/.test(wf), 'plan_only skips the external Pages job'); }
+  assert.ok(/external-pages:\n(\s+#[^\n]*\n)*\s+if: inputs\.plan_only != true/.test(wf), 'plan_only skips the external Pages job');
+  for (const r of list.repositories) assert.ok(wf.includes(r.repository.split('/')[1]), `the Pages token names ${r.repository}`);
+  const c = list.repositories.find((r) => r.create); if (c) {
+    for (const a of ['repo.create', 'branch.create_dev', 'repo.set_default_branch']) assert.deepEqual(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: a, target: c.repository }] }), [], `${a} allowed on a listed create entry`);
+    assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: 'repo.create', target: 'SovereignWeb-Site/Other' }] }).length, 1, 'creating an unlisted repository refused');
+    for (const a of ['repo.archive', 'repo.make_private', 'repo.rename', 'repo.transfer']) assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: a, target: c.repository }] }).length, 1, `${a} refused`);
+    assert.ok(X.validateList({ repositories: [{ ...c, create: {} }] }).length && X.validateList({ repositories: [{ ...c, create: { ...c.create, visibility: 'private' } }] }).length, 'create needs a description and takes nothing else');
+    assert.ok(wf.includes('external-pages.mjs create SovereignWeb-Site'), 'Org apply creates missing repositories'); } }
 { const { spawnSync } = await import('node:child_process'); const { mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const T = await import('../build/transfer-plan.mjs'); const { load: loadReq } = await import('../build/requests.mjs');
   const todo = T.pending(loadReq('requests').requests); for (const r of todo) assert.deepEqual(checkActions(p, T.planFor(r)), [], `the move ${r.folder} is allowed by the policy`);
   const out = `${mkdtempSync(`${tmpdir()}/tp-`)}/plan.json`, run = spawnSync(process.execPath, ['build/transfer-plan.mjs', out], { encoding: 'utf8' });
