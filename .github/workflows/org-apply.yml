@@ -150,7 +150,7 @@ jobs:
           app-id: ${{ vars.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
           owner: SovereignWeb-Site
-          repositories: Site__Factory,Template__Delivery-Site,Delivery__F-0004__partner-pitch-pack
+          repositories: Site__Factory
       - name: SovereignWeb-Site
         env:
           GH_TOKEN: ${{ steps.sovereignweb-site.outputs.token }}

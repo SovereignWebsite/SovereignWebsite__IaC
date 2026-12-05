@@ -425,7 +425,8 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   const wf = readFileSync('.github/workflows/org-apply.yml', 'utf8'); const owners = [...new Set(list.repositories.map((r) => r.repository.split('/')[0]))];
   for (const o of owners) assert.ok(wf.includes(`owner: ${o}`) && wf.includes(`external-pages.mjs apply ${o}`), `Org apply mints a token and turns Pages on for ${o}`);
   assert.ok(/external-pages:\n(\s+#[^\n]*\n)*\s+if: inputs\.plan_only != true/.test(wf), 'plan_only skips the external Pages job');
-  for (const r of list.repositories) assert.ok(wf.includes(r.repository.split('/')[1]), `the Pages token names ${r.repository}`);
+  for (const r of list.repositories.filter((r) => r.pages !== false)) assert.ok(wf.includes(r.repository.split('/')[1]), `the Pages token names ${r.repository}`);
+  for (const r of list.repositories.filter((r) => r.pages === false)) assert.ok(!X.allActions({ repositories: [r] }).actions.some((a) => a.action === 'pages.enable'), `pages: false leaves Pages off on ${r.repository}`);
   const c = list.repositories.find((r) => r.create); if (c) {
     for (const a of ['repo.create', 'branch.create_dev', 'repo.set_default_branch']) assert.deepEqual(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: a, target: c.repository }] }), [], `${a} allowed on a listed create entry`);
     assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: 'repo.create', target: 'SovereignWeb-Site/Other' }] }).length, 1, 'creating an unlisted repository refused');

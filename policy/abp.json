@@ -405,12 +405,14 @@
       "limits": {
         "repositories": [
           "SovereignWeb-Site/Site__Factory",
-          "SovereignWeb-Site/Template__Delivery-Site",
-          "SovereignWeb-Site/Delivery__F-0004__partner-pitch-pack"
+          "SovereignWeb-Site/Site__Delivery__F-0012-Bookvault",
+          "SovereignWeb-Site/Site__Delivery__F-0013-Audio-Genius",
+          "SovereignWeb-Site/Site__Delivery__F-0014-Team-Visualisation",
+          "SovereignWeb-Site/Site__Delivery__F-0015-SG-Send"
         ]
       },
-      "note": "Only a repository listed both here and in org/external-pages.json. An entry with create: made public with a README if missing, dev branch made and set as default (never renamed, archived, made private or deleted). Then Pages on with source GitHub Actions, github-pages environment deploys from dev only. Never turns Pages off, never sets a custom domain. Creating uses a token for the owner (a repository that does not yet exist cannot be named); Pages uses one limited to the listed repositories (.github/workflows/org-apply.yml).",
-      "source": "Dinis, 4 Dec 2026 17:23:07Z (event f299f4a3, cl-8.services.conductor gen 1's session): \"the factory should be able to set up GitHub Actions. We did that all the time.\"; 18:51:51Z (event ee550e50, gen 2's session): \"the factory here, or the infrastructure agent, knows how to do this and has the right permissions to do that.\"; Delivery repositories: Dinis, 4 Dec 2026 19:18:03Z (event 020442b9, cl-8.services.conductor gen 2's session): \"we need those kind of mini websites, mini repos for every one of these deliverables\"; 19:20:14Z (event 65688959): \"Delivery, yes, that's quite good. I quite like that. That slug that you created.\"; 5 Dec 2026 00:14:28Z (event a50c2f94, cl-8.factory gen 6's session): \"carry on with item 5, the Delivery repos\"."
+      "note": "Only a repository listed both here and in org/external-pages.json. An entry with create: made public with a README if missing, dev branch made and set as default (never renamed, archived, made private or deleted). Then Pages on (unless pages: false) with source GitHub Actions, github-pages environment deploys from dev only. Never turns Pages off, never sets a custom domain. Creating uses a token for the owner (a repository that does not yet exist cannot be named); Pages uses one limited to the listed repositories (.github/workflows/org-apply.yml).",
+      "source": "Dinis, 4 Dec 2026 17:23:07Z (event f299f4a3, cl-8.services.conductor gen 1's session): \"the factory should be able to set up GitHub Actions. We did that all the time.\"; 18:51:51Z (event ee550e50, gen 2's session): \"the factory here, or the infrastructure agent, knows how to do this and has the right permissions to do that.\"; Delivery repositories: Dinis, 5 Dec 2026, in cl-8.maestro gen 11's session (event 588bc890): \"So it's okay for the repo to be site__delivery. Is good.\"; and \"use site for now, because it implies there's a website for it. So use site.\" Signed records Site__Agent__Decisions 2026-12-05__studio-yes-repo-naming-f0013-leave and 2026-12-05__site-delivery-confirmed-sgsend-seller-partial. 5 Dec 2026 00:14:28Z in cl-8.factory gen 6's session (event a50c2f94): \"carry on with item 5, the Delivery repos\". Asked by cl-8.services.conductor gen 4 (owner of the deliveries): Pages not on until Dinis's yes per item. Plan: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/services/deliverable-repos.md."
     },
     "key-apply": {
       "runs_on": [

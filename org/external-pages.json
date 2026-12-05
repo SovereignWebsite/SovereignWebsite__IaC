@@ -1,24 +1,41 @@
 {
-  "about": "GitHub Pages on repositories outside the SovereignWebsite organisation. Org apply's external-pages job creates a listed repository that has \"create\" when it is missing (public, a README, dev as default branch; template: true marks a template repository), then turns Pages on with source GitHub Actions (build_type workflow) and lets the github-pages environment deploy from dev only. It never turns Pages off, never sets a custom domain and never changes anything else. Each repository must also be in policy/abp.json (pipeline external-pages, limits.repositories), and the GitHub App must be installed on it with Pages and Administration read and write. A SovereignWebsite repository takes Pages from its request instead (requests/README.md).",
+  "about": "GitHub Pages on repositories outside the SovereignWebsite organisation. Org apply's external-pages job creates a listed repository that has \"create\" when it is missing (public, a README, dev as default branch; template: true marks a template repository), then turns Pages on unless the entry has \"pages\": false with source GitHub Actions (build_type workflow) and lets the github-pages environment deploy from dev only. It never turns Pages off, never sets a custom domain and never changes anything else. Each repository must also be in policy/abp.json (pipeline external-pages, limits.repositories), and the GitHub App must be installed on it with Pages and Administration read and write. A SovereignWebsite repository takes Pages from its request instead (requests/README.md).",
   "repositories": [
     {
       "repository": "SovereignWeb-Site/Site__Factory",
       "source": "Dinis, 4 Dec 2026 17:23:07Z in cl-8.services.conductor gen 1's session (event f299f4a3): \"the factory should be able to set up GitHub Actions. We did that all the time.\"; 18:51:51Z in cl-8.services.conductor gen 2's session (event ee550e50): \"the factory here, or the infrastructure agent, knows how to do this and has the right permissions to do that. If needed, talk to the decision agents\"."
     },
     {
-      "repository": "SovereignWeb-Site/Template__Delivery-Site",
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0012-Bookvault",
       "create": {
-        "description": "The shared delivery website template: one per deliverable, reused (plan: deliverable-repos.md section 2).",
-        "template": true
+        "description": "F-0012: a self-contained delivery with its own website. Awaiting content."
       },
-      "source": "Dinis, 4 Dec 2026 19:18:03Z in cl-8.services.conductor gen 2's session (event 020442b9): \"we need those kind of mini websites, mini repos for every one of these deliverables, because I think they need to be self-contained\"; 19:20:14Z (event 65688959): \"Delivery, yes, that's quite good. I quite like that. That slug that you created.\"; 5 Dec 2026 00:14:28Z in cl-8.factory gen 6's session (event a50c2f94): \"carry on with item 5, the Delivery repos\". Plan: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/services/deliverable-repos.md."
+      "pages": false,
+      "source": "Dinis, 5 Dec 2026, in cl-8.maestro gen 11's session (event 588bc890): \"So it's okay for the repo to be site__delivery. Is good.\"; and \"use site for now, because it implies there's a website for it. So use site.\" Signed records Site__Agent__Decisions 2026-12-05__studio-yes-repo-naming-f0013-leave and 2026-12-05__site-delivery-confirmed-sgsend-seller-partial. 5 Dec 2026 00:14:28Z in cl-8.factory gen 6's session (event a50c2f94): \"carry on with item 5, the Delivery repos\". Asked by cl-8.services.conductor gen 4 (owner of the deliveries): Pages not on until Dinis's yes per item. Plan: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/services/deliverable-repos.md."
     },
     {
-      "repository": "SovereignWeb-Site/Delivery__F-0004__partner-pitch-pack",
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0013-Audio-Genius",
       "create": {
-        "description": "F-0004: the default partner pitch pack, a self-contained delivery with its own website (fictional partner and client)."
+        "description": "F-0013: a self-contained delivery with its own website. Awaiting content."
       },
-      "source": "Dinis, 4 Dec 2026 19:18:03Z in cl-8.services.conductor gen 2's session (event 020442b9): \"we need those kind of mini websites, mini repos for every one of these deliverables, because I think they need to be self-contained\"; 19:20:14Z (event 65688959): \"Delivery, yes, that's quite good. I quite like that. That slug that you created.\"; 5 Dec 2026 00:14:28Z in cl-8.factory gen 6's session (event a50c2f94): \"carry on with item 5, the Delivery repos\". Plan: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/services/deliverable-repos.md."
+      "pages": false,
+      "source": "Dinis, 5 Dec 2026, in cl-8.maestro gen 11's session (event 588bc890): \"So it's okay for the repo to be site__delivery. Is good.\"; and \"use site for now, because it implies there's a website for it. So use site.\" Signed records Site__Agent__Decisions 2026-12-05__studio-yes-repo-naming-f0013-leave and 2026-12-05__site-delivery-confirmed-sgsend-seller-partial. 5 Dec 2026 00:14:28Z in cl-8.factory gen 6's session (event a50c2f94): \"carry on with item 5, the Delivery repos\". Asked by cl-8.services.conductor gen 4 (owner of the deliveries): Pages not on until Dinis's yes per item. Plan: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/services/deliverable-repos.md."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0014-Team-Visualisation",
+      "create": {
+        "description": "F-0014: a self-contained delivery with its own website. Awaiting content."
+      },
+      "pages": false,
+      "source": "Dinis, 5 Dec 2026, in cl-8.maestro gen 11's session (event 588bc890): \"So it's okay for the repo to be site__delivery. Is good.\"; and \"use site for now, because it implies there's a website for it. So use site.\" Signed records Site__Agent__Decisions 2026-12-05__studio-yes-repo-naming-f0013-leave and 2026-12-05__site-delivery-confirmed-sgsend-seller-partial. 5 Dec 2026 00:14:28Z in cl-8.factory gen 6's session (event a50c2f94): \"carry on with item 5, the Delivery repos\". Asked by cl-8.services.conductor gen 4 (owner of the deliveries): Pages not on until Dinis's yes per item. Plan: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/services/deliverable-repos.md."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0015-SG-Send",
+      "create": {
+        "description": "F-0015: a self-contained delivery with its own website. Awaiting content."
+      },
+      "pages": false,
+      "source": "Dinis, 5 Dec 2026, in cl-8.maestro gen 11's session (event 588bc890): \"So it's okay for the repo to be site__delivery. Is good.\"; and \"use site for now, because it implies there's a website for it. So use site.\" Signed records Site__Agent__Decisions 2026-12-05__studio-yes-repo-naming-f0013-leave and 2026-12-05__site-delivery-confirmed-sgsend-seller-partial. 5 Dec 2026 00:14:28Z in cl-8.factory gen 6's session (event a50c2f94): \"carry on with item 5, the Delivery repos\". Asked by cl-8.services.conductor gen 4 (owner of the deliveries): Pages not on until Dinis's yes per item. Plan: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/services/deliverable-repos.md."
     }
   ]
 }

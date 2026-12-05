@@ -2,7 +2,7 @@
 // Only turns Pages on with source GitHub Actions and limits the github-pages environment to dev; never turns Pages off,
 // never sets a custom domain. Every repository must also be listed in policy/abp.json (pipeline external-pages, limits.repositories).
 // An entry with "create" is made first when it is missing: public, a README, dev branch made and set as default,
-// is_template when create.template. Never renamed, archived, made private or deleted.
+// is_template when create.template. "pages": false leaves Pages off (made, not yet public as a site). Never renamed, archived, made private or deleted.
 // Usage:
 //   node build/external-pages.mjs check            offline: the list is well formed and allowed by the policy
 //   node build/external-pages.mjs create <owner>   make that owner's missing "create" repositories (GH_TOKEN: a token for the owner)
@@ -32,12 +32,13 @@ export function validateList(list) {
       if (extra.length) e.push(`${x.repository}: create takes only description and template (${extra.join(', ')})`);
       if (c && c.template !== undefined && typeof c.template !== 'boolean') e.push(`${x.repository}: create.template is true or false`);
     }
+    if (x.pages !== undefined && typeof x.pages !== 'boolean') e.push(`${x.repository}: pages is true or false`);
   }
   return e;
 }
 
 const CREATE = ['repo.create', 'branch.create_dev', 'repo.set_default_branch'];
-export const allActions = (list) => ({ pipeline: PIPELINE, actions: list.repositories.flatMap((x) => [...(x.create ? CREATE : []), 'pages.enable'].map((action) => ({ action, target: x.repository }))) });
+export const allActions = (list) => ({ pipeline: PIPELINE, actions: list.repositories.flatMap((x) => [...(x.create ? CREATE : []), ...(x.pages === false ? [] : ['pages.enable'])].map((action) => ({ action, target: x.repository }))) });
 
 export async function create(owner, p = load(), list = loadList()) {
   const errs = [...validate(p), ...validateList(list), ...checkActions(p, allActions(list))];
@@ -70,7 +71,7 @@ export async function create(owner, p = load(), list = loadList()) {
 export async function apply(owner, p = load(), list = loadList()) {
   const errs = [...validate(p), ...validateList(list), ...checkActions(p, allActions(list))];
   if (errs.length) throw new Error(errs.join('\n'));
-  const mine = list.repositories.filter((x) => x.repository.split('/')[0].toLowerCase() === owner.toLowerCase());
+  const mine = list.repositories.filter((x) => x.pages !== false && x.repository.split('/')[0].toLowerCase() === owner.toLowerCase());
   const plan = { pipeline: PIPELINE, owner, actions: mine.map((x) => ({ action: 'pages.enable', target: x.repository })) };
   const refused = checkActions(p, plan);
   if (refused.length) throw new Error(refused.join('\n'));
