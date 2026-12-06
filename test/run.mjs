@@ -445,7 +445,14 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
       assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: 'repo.rename', target: rn.repository, from: 'SovereignWeb-Site/Other' }] }).length, 1, 'a rename from an unlisted name refused');
       assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: 'repo.rename', target: 'SovereignWeb-Site/Other', from: rn.renamed_from }] }).length, 1, 'a rename to an unlisted name refused');
       assert.ok(X.allActions({ repositories: [rn] }).actions[0].action === 'repo.rename', 'the rename comes before create');
-      assert.ok(X.validateList({ repositories: [{ ...rn, renamed_from: 'PrompTugal/X' }] }).length, 'a rename stays under the same owner'); } } }
+      assert.ok(X.validateList({ repositories: [{ ...rn, renamed_from: 'PrompTugal/X' }] }).length, 'a rename stays under the same owner');} }
+    const sd = list.repositories.find((r) => r.seed === 'signers'); if (sd) { const { existsSync: ex } = await import('node:fs'); const { spawnSync: sp } = await import('node:child_process');
+      assert.deepEqual(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: 'repo.seed_signers', target: sd.repository }] }), [], 'seeding the signer check is allowed on a listed repository');
+      assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: 'repo.seed_signers', target: 'SovereignWeb-Site/Other' }] }).length, 1, 'not on an unlisted one');
+      assert.ok(X.validateList({ repositories: [{ ...sd, seed: 'site' }] }).length, 'seed is only signers');
+      for (const [f, from] of X.SIGNER_FILES) assert.ok(ex(`${from}/${f}`), `${from}/${f} exists`);
+      const v = JSON.parse(readFileSync('seed/managed-history.json', 'utf8')).versions, blob = (f) => sp('git', ['hash-object', f], { encoding: 'utf8' }).stdout.trim();
+      assert.ok(JSON.stringify(v).includes(blob('seed/home-template/.github/ci/signers.mjs')), 'the seeded signers.mjs is a managed version'); } }
 { const { spawnSync } = await import('node:child_process'); const { mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const T = await import('../build/transfer-plan.mjs'); const { load: loadReq } = await import('../build/requests.mjs');
   const todo = T.pending(loadReq('requests').requests); for (const r of todo) assert.deepEqual(checkActions(p, T.planFor(r)), [], `the move ${r.folder} is allowed by the policy`);
   const out = `${mkdtempSync(`${tmpdir()}/tp-`)}/plan.json`, run = spawnSync(process.execPath, ['build/transfer-plan.mjs', out], { encoding: 'utf8' });

@@ -3,6 +3,8 @@
 // never sets a custom domain. Every repository must also be listed in policy/abp.json (pipeline external-pages, limits.repositories).
 // An entry with "create" is made first when it is missing: public, a README, dev branch made and set as default,
 // is_template when create.template. "pages": false leaves Pages off (made, not yet public as a site). Never archived, made private or deleted.
+// "seed": "signers" adds the signer check (the home template's .github/ci/signers.mjs and its workflow) and an empty
+// site/keys/ list, each file only when missing, in one commit by the Factory's App, which the check accepts.
 // "renamed_from": "<owner>/<old name>" renames the old repository to this entry's name when the new name is missing and the
 // old one answers as itself; only a pair the policy also lists (limits.renames). GitHub keeps redirecting the old name.
 // Usage:
@@ -12,6 +14,7 @@
 //                                                  (GH_TOKEN: an App installation token for that owner)
 // Prints no secret.
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gh } from './github.mjs';
 import { load, validate, checkActions } from './abp.mjs';
@@ -35,20 +38,24 @@ export function validateList(list) {
       if (c && c.template !== undefined && typeof c.template !== 'boolean') e.push(`${x.repository}: create.template is true or false`);
     }
     if (x.pages !== undefined && typeof x.pages !== 'boolean') e.push(`${x.repository}: pages is true or false`);
+    if (x.seed !== undefined && x.seed !== 'signers') e.push(`${x.repository}: seed is only "signers"`);
     if (x.renamed_from !== undefined && (!REPO.test(x.renamed_from) || x.renamed_from.split('/')[0].toLowerCase() !== String(x.repository).split('/')[0].toLowerCase())) e.push(`${x.repository}: renamed_from is <owner>/<name> under the same owner`);
   }
   return e;
 }
 
 const CREATE = ['repo.create', 'branch.create_dev', 'repo.set_default_branch'];
+// The signer check's files: the same blobs as every seeded home (seed/managed-history.json), plus the keys list's README.
+export const SIGNER_FILES = [['.github/ci/signers.mjs', 'seed/home-template'], ['.github/workflows/signers.yml', 'seed/home-template'], ['site/keys/README.md', 'seed/delivery-signers']];
+const seedOf = (x) => (x.seed === 'signers' ? [{ action: 'repo.seed_signers', target: x.repository }] : []);
 const renameOf = (x) => (x.renamed_from ? [{ action: 'repo.rename', target: x.repository, from: x.renamed_from }] : []);
-export const allActions = (list) => ({ pipeline: PIPELINE, actions: list.repositories.flatMap((x) => [...renameOf(x), ...[...(x.create ? CREATE : []), ...(x.pages === false ? [] : ['pages.enable'])].map((action) => ({ action, target: x.repository }))]) });
+export const allActions = (list) => ({ pipeline: PIPELINE, actions: list.repositories.flatMap((x) => [...renameOf(x), ...[...(x.create ? CREATE : []), ...(x.pages === false ? [] : ['pages.enable'])].map((action) => ({ action, target: x.repository })), ...seedOf(x)]) });
 
 export async function create(owner, p = load(), list = loadList()) {
   const errs = [...validate(p), ...validateList(list), ...checkActions(p, allActions(list))];
   if (errs.length) throw new Error(errs.join('\n'));
   const mine = list.repositories.filter((x) => x.create && x.repository.split('/')[0].toLowerCase() === owner.toLowerCase());
-  const refused = checkActions(p, { pipeline: PIPELINE, actions: mine.flatMap((x) => [...renameOf(x), ...CREATE.map((action) => ({ action, target: x.repository }))]) });
+  const refused = checkActions(p, { pipeline: PIPELINE, actions: mine.flatMap((x) => [...renameOf(x), ...CREATE.map((action) => ({ action, target: x.repository })), ...seedOf(x)]) });
   if (refused.length) throw new Error(refused.join('\n'));
   for (const x of mine) {
     const [o, name] = x.repository.split('/'), base = `/repos/${x.repository}`;
@@ -78,7 +85,30 @@ export async function create(owner, p = load(), list = loadList()) {
       console.log(`done: ${x.repository} dev is the default branch`);
     }
   }
+  for (const x of mine.filter((m) => m.seed === 'signers')) await seedSigners(x.repository);
   if (!mine.length) console.log(`${owner}: nothing to create`);
+}
+
+// Adds the missing signer files on dev in one commit; never overwrites a file that is there.
+export async function seedSigners(repository) {
+  const base = `/repos/${repository}`, tree = [], added = [];
+  for (const [f, from] of SIGNER_FILES) {
+    const have = await gh('GET', `${base}/contents/${f}?ref=dev`);
+    if (have.status === 200) continue;
+    if (have.status !== 404) throw new Error(`${repository}/${f}: cannot read (HTTP ${have.status})`);
+    const b = await gh('POST', `${base}/git/blobs`, { content: readFileSync(join(from, f)).toString('base64'), encoding: 'base64' });
+    if (b.status !== 201) throw new Error(`${repository}/${f}: blob HTTP ${b.status} ${b.data?.message || ''}; does the App have Contents write on ${repository.split('/')[0]}?`);
+    tree.push({ path: f, mode: '100644', type: 'blob', sha: b.data.sha }); added.push(f);
+  }
+  if (!added.length) return console.log(`${repository}: signer check already there`);
+  const head = (await gh('GET', `${base}/git/ref/heads/dev`)).data.object.sha, commit = await gh('GET', `${base}/git/commits/${head}`);
+  const t = await gh('POST', `${base}/git/trees`, { base_tree: commit.data.tree.sha, tree });
+  if (t.status !== 201) throw new Error(`${repository}: tree HTTP ${t.status}`);
+  const c = await gh('POST', `${base}/git/commits`, { message: `Seed the signer check from SovereignWebsite__IaC (external-pages): ${added.join(', ')}`, tree: t.data.sha, parents: [head] });
+  if (c.status !== 201) throw new Error(`${repository}: commit HTTP ${c.status}`);
+  const u = await gh('PATCH', `${base}/git/refs/heads/dev`, { sha: c.data.sha });
+  if (u.status !== 200) throw new Error(`${repository}: dev HTTP ${u.status} ${u.data?.message || ''}`);
+  console.log(`done: ${repository} signer check seeded (${added.join(', ')})`);
 }
 
 export async function apply(owner, p = load(), list = loadList()) {
