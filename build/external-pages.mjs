@@ -1,8 +1,11 @@
 // GitHub Pages on repositories outside the SovereignWebsite organisation, from org/external-pages.json.
 // Only turns Pages on with source GitHub Actions and limits the github-pages environment to dev; never turns Pages off,
 // never sets a custom domain. Every repository must also be listed in policy/abp.json (pipeline external-pages, limits.repositories).
+// An entry with "create" is made first when it is missing: public, a README, dev branch made and set as default,
+// is_template when create.template. "pages": false leaves Pages off (made, not yet public as a site). Never renamed, archived, made private or deleted.
 // Usage:
 //   node build/external-pages.mjs check            offline: the list is well formed and allowed by the policy
+//   node build/external-pages.mjs create <owner>   make that owner's missing "create" repositories (GH_TOKEN: a token for the owner)
 //   node build/external-pages.mjs apply <owner>    plan against GitHub for that owner's repositories, check, then apply
 //                                                  (GH_TOKEN: an App installation token for that owner)
 // Prints no secret.
@@ -23,16 +26,52 @@ export function validateList(list) {
     if (!REPO.test(x.repository || '')) e.push(`${x.repository}: repository is <owner>/<name>`);
     else if (x.repository.split('/')[0].toLowerCase() === 'sovereignwebsite') e.push(`${x.repository}: a SovereignWebsite repository takes Pages from its request, not here`);
     if (!x.source) e.push(`${x.repository}: needs a source (Dinis's words)`);
+    if (x.create !== undefined) {
+      const c = x.create, extra = Object.keys(c || {}).filter((k) => !['description', 'template'].includes(k));
+      if (!c || typeof c !== 'object' || typeof c.description !== 'string' || !c.description) e.push(`${x.repository}: create needs a description`);
+      if (extra.length) e.push(`${x.repository}: create takes only description and template (${extra.join(', ')})`);
+      if (c && c.template !== undefined && typeof c.template !== 'boolean') e.push(`${x.repository}: create.template is true or false`);
+    }
+    if (x.pages !== undefined && typeof x.pages !== 'boolean') e.push(`${x.repository}: pages is true or false`);
   }
   return e;
 }
 
-export const allActions = (list) => ({ pipeline: PIPELINE, actions: list.repositories.map((x) => ({ action: 'pages.enable', target: x.repository })) });
+const CREATE = ['repo.create', 'branch.create_dev', 'repo.set_default_branch'];
+export const allActions = (list) => ({ pipeline: PIPELINE, actions: list.repositories.flatMap((x) => [...(x.create ? CREATE : []), ...(x.pages === false ? [] : ['pages.enable'])].map((action) => ({ action, target: x.repository }))) });
+
+export async function create(owner, p = load(), list = loadList()) {
+  const errs = [...validate(p), ...validateList(list), ...checkActions(p, allActions(list))];
+  if (errs.length) throw new Error(errs.join('\n'));
+  const mine = list.repositories.filter((x) => x.create && x.repository.split('/')[0].toLowerCase() === owner.toLowerCase());
+  const refused = checkActions(p, { pipeline: PIPELINE, actions: mine.flatMap((x) => CREATE.map((action) => ({ action, target: x.repository }))) });
+  if (refused.length) throw new Error(refused.join('\n'));
+  for (const x of mine) {
+    const [o, name] = x.repository.split('/'), base = `/repos/${x.repository}`;
+    let repo = await gh('GET', base);
+    if (repo.status === 404) {
+      const r = await gh('POST', `/orgs/${o}/repos`, { name, visibility: 'public', auto_init: true, description: x.create.description, is_template: x.create.template === true, has_wiki: false, has_projects: false });
+      if (r.status !== 201) throw new Error(`${x.repository}: create: HTTP ${r.status} ${r.data?.message || ''}; does the App have Administration write on ${o}?`);
+      console.log(`done: ${x.repository} created (public${x.create.template ? ', template' : ''})`);
+      repo = await gh('GET', base);
+    } else if (repo.status === 200) console.log(`${x.repository}: already exists`);
+    else throw new Error(`${x.repository}: cannot read (HTTP ${repo.status} ${repo.data?.message || ''})`);
+    if (repo.data?.default_branch !== 'dev') {
+      const ref = await gh('GET', `${base}/git/ref/heads/${repo.data.default_branch}`);
+      const b = await gh('POST', `${base}/git/refs`, { ref: 'refs/heads/dev', sha: ref.data?.object?.sha });
+      if (![201, 422].includes(b.status)) throw new Error(`${x.repository}: dev branch: HTTP ${b.status} ${b.data?.message || ''}`);
+      const d = await gh('PATCH', base, { default_branch: 'dev' });
+      if (d.status !== 200) throw new Error(`${x.repository}: default branch dev: HTTP ${d.status} ${d.data?.message || ''}`);
+      console.log(`done: ${x.repository} dev is the default branch`);
+    }
+  }
+  if (!mine.length) console.log(`${owner}: nothing to create`);
+}
 
 export async function apply(owner, p = load(), list = loadList()) {
   const errs = [...validate(p), ...validateList(list), ...checkActions(p, allActions(list))];
   if (errs.length) throw new Error(errs.join('\n'));
-  const mine = list.repositories.filter((x) => x.repository.split('/')[0].toLowerCase() === owner.toLowerCase());
+  const mine = list.repositories.filter((x) => x.pages !== false && x.repository.split('/')[0].toLowerCase() === owner.toLowerCase());
   const plan = { pipeline: PIPELINE, owner, actions: mine.map((x) => ({ action: 'pages.enable', target: x.repository })) };
   const refused = checkActions(p, plan);
   if (refused.length) throw new Error(refused.join('\n'));
@@ -71,6 +110,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       if (errs.length) throw new Error(errs.join('\n'));
       console.log(`external pages OK (${list.repositories.length} repositor${list.repositories.length === 1 ? 'y' : 'ies'})`);
     } else if (cmd === 'apply' && owner) await apply(owner);
-    else throw new Error('usage: check | apply <owner>');
+    else if (cmd === 'create' && owner) await create(owner);
+    else throw new Error('usage: check | create <owner> | apply <owner>');
   } catch (err) { console.error(err.message); console.error('EXTERNAL PAGES REFUSED'); process.exit(1); }
 }

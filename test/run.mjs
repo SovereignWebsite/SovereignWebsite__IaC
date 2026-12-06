@@ -384,6 +384,13 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   execFileSync('node', ['build/family-bar.mjs', s, '--credit']);
   assert.ok(r(s + '/designs/a.html', 'utf8').includes('class="family-credit"'), 'family-bar.mjs reaches designs/*.html');
 }
+{ const L = await import('../build/leak-scan.mjs'); const { randomBytes } = await import('node:crypto');
+  for (const n of ['SovereignWeb-Site/Site__Delivery__F-0012-Bookvault', 'Site__Delivery__F-0014-Team-Visualisation', 'SovereignWeb-Site/Site__Delivery__F-0099-A1b2C3d4E5'])
+    assert.deepEqual(L.scanText('org/x.json', `"${n}"`), [], `a Delivery repository name passes the leak scan: ${n}`);
+  const fake = 'Ab1' + randomBytes(30).toString('base64').replace(/[^A-Za-z0-9]/g, 'x');
+  assert.ok(L.scanText('org/x.json', `"${fake}"`).length, 'a real-looking secret still fails');
+  assert.ok(L.scanText('org/x.json', `"Site__Delivery__F-0012-${fake}${fake}"`).length, 'a long secret after the Delivery prefix still fails (names up to 40 characters)');
+  assert.ok(L.scanText('org/x.json', `"${fake}/Site__Delivery__F-0012-Bookvault"`).length, 'a secret before a Delivery name still fails'); }
 { const t = readFileSync('seed/site-template/.github/ci/quality.mjs', 'utf8'), l = readFileSync('build/leak-scan.mjs', 'utf8');
   for (const m of l.matchAll(/^\s+\['[^']+', (\/.*\/[a-z]*)\],$/gm)) assert.ok(t.includes(m[1]), `the site leak scan has the Factory shape ${m[1].slice(0, 30)}`); }
 { const R = await import('../build/requests.mjs'); const st = { label: 'sgit', group: 'startups', title: 'sgit', description: 'A brochure.', kind: 'demo' }; assert.equal(R.repoName(st), 'Site__Startups__Sgit'); assert.equal(R.host(st), 'sgit.startups.sovereignweb.site'); }
@@ -424,7 +431,15 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.ok(X.validateList({ repositories: [{ ...x, repository: 'SovereignWebsite/Site__X' }] }).length && X.validateList({ repositories: [{ ...x, source: '' }] }).length, 'not SovereignWebsite, and a source');
   const wf = readFileSync('.github/workflows/org-apply.yml', 'utf8'); const owners = [...new Set(list.repositories.map((r) => r.repository.split('/')[0]))];
   for (const o of owners) assert.ok(wf.includes(`owner: ${o}`) && wf.includes(`external-pages.mjs apply ${o}`), `Org apply mints a token and turns Pages on for ${o}`);
-  assert.ok(/external-pages:\n(\s+#[^\n]*\n)*\s+if: inputs\.plan_only != true/.test(wf), 'plan_only skips the external Pages job'); }
+  assert.ok(/external-pages:\n(\s+#[^\n]*\n)*\s+if: inputs\.plan_only != true/.test(wf), 'plan_only skips the external Pages job');
+  for (const r of list.repositories.filter((r) => r.pages !== false)) assert.ok(wf.includes(r.repository.split('/')[1]), `the Pages token names ${r.repository}`);
+  for (const r of list.repositories.filter((r) => r.pages === false)) assert.ok(!X.allActions({ repositories: [r] }).actions.some((a) => a.action === 'pages.enable'), `pages: false leaves Pages off on ${r.repository}`);
+  const c = list.repositories.find((r) => r.create); if (c) {
+    for (const a of ['repo.create', 'branch.create_dev', 'repo.set_default_branch']) assert.deepEqual(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: a, target: c.repository }] }), [], `${a} allowed on a listed create entry`);
+    assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: 'repo.create', target: 'SovereignWeb-Site/Other' }] }).length, 1, 'creating an unlisted repository refused');
+    for (const a of ['repo.archive', 'repo.make_private', 'repo.rename', 'repo.transfer']) assert.equal(checkActions(p, { pipeline: X.PIPELINE, actions: [{ action: a, target: c.repository }] }).length, 1, `${a} refused`);
+    assert.ok(X.validateList({ repositories: [{ ...c, create: {} }] }).length && X.validateList({ repositories: [{ ...c, create: { ...c.create, visibility: 'private' } }] }).length, 'create needs a description and takes nothing else');
+    assert.ok(wf.includes('external-pages.mjs create SovereignWeb-Site'), 'Org apply creates missing repositories'); } }
 { const { spawnSync } = await import('node:child_process'); const { mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const T = await import('../build/transfer-plan.mjs'); const { load: loadReq } = await import('../build/requests.mjs');
   const todo = T.pending(loadReq('requests').requests); for (const r of todo) assert.deepEqual(checkActions(p, T.planFor(r)), [], `the move ${r.folder} is allowed by the policy`);
   const out = `${mkdtempSync(`${tmpdir()}/tp-`)}/plan.json`, run = spawnSync(process.execPath, ['build/transfer-plan.mjs', out], { encoding: 'utf8' });

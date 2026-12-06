@@ -132,6 +132,18 @@ jobs:
         with:
           node-version: 22
       - run: node test/run.mjs && node build/abp.mjs validate && node build/external-pages.mjs check
+      # Creating needs a token for the owner: a repository that does not exist yet cannot be named. The script makes
+      # only the "create" entries in org/external-pages.json that the policy also lists, and nothing else.
+      - id: sovereignweb-site-create
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.FACTORY_APP_ID }}
+          private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+          owner: SovereignWeb-Site
+      - name: SovereignWeb-Site (create missing)
+        env:
+          GH_TOKEN: ${{ steps.sovereignweb-site-create.outputs.token }}
+        run: node build/external-pages.mjs create SovereignWeb-Site | tee -a "$GITHUB_STEP_SUMMARY"
       - id: sovereignweb-site
         uses: actions/create-github-app-token@v1
         with:
