@@ -444,7 +444,8 @@
           "SovereignWeb-Site/Site__Delivery__F-0012-Bookvault",
           "SovereignWeb-Site/Site__Delivery__F-0013-Audio-Genius",
           "SovereignWeb-Site/Site__Delivery__F-0014-Team-Visualisation",
-          "SovereignWeb-Site/Site__Delivery__F-0015-SG-Send"
+          "SovereignWeb-Site/Site__Delivery__F-0015-SG-Send",
+          "SovereignWeb-Site/Site__Delivery__F-0016-Streaming-Comedy-Movies"
         ]
       },
       "note": "Only a repository listed both here and in org/external-pages.json. An entry with create: made public with a README if missing, dev branch made and set as default (never renamed, archived, made private or deleted). Then Pages on (unless pages: false) with source GitHub Actions, github-pages environment deploys from dev only. Never turns Pages off, never sets a custom domain. Creating uses a token for the owner (a repository that does not yet exist cannot be named); Pages uses one limited to the listed repositories (.github/workflows/org-apply.yml).",
