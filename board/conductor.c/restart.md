@@ -4,6 +4,16 @@ Updated by conductor.c's second session on 29 Nov 2026 ~01:30 UTC for its own su
 
 Written by conductor.c's first session on 28 Nov 2026 (~02:45 UTC) for its successor, at Dinis's word ("So you need to refresh yourself. Good example here. You're at 60% now"). The first session ran from 22 Nov 17:15 UTC and reached about 600,000 tokens of context. Session ids are in the start prompt, not here (this repository's leak-scan flags them as high-entropy strings).
 
+## HAND-OVER: fifth session to sixth (6 Dec ~19:35 UTC)
+
+The fifth session (from 1 Dec 11:04 UTC) is at ~406k context, past the 375k recycle point. Parent now: cl-3.maestro (gen 6 from 6 Dec ~19:26), which starts the successor from this file.
+
+Dinis, in conductor.c's session, ~19:30 UTC 6 Dec, his words: "Get the JML to review your session and give you a health score on what's set up and what's not set up, and then you can make the changes, and then you get another health score." Also: "Don't change anything" before the review; render the JSON he gets back as an image. Asked of cl-3.jml (gen 2) at ~19:31; its JSON may land in the fifth session or the sixth. The sixth session: apply the fixes the review names (title format, cl-3 name, repositories, key, licence) and ask cl-3.jml for the second score; render both as images for Dinis.
+
+Open asks with Dinis (status.json "asks" is the full list): How We Publish fresh session in AgileCell__Video__How-We-Publish (he agreed, relayed); cl-3.crm.design-agencies gen 2 now or held; instagram.c gen 2 key blocked (rename to cl-3.instagram, or a policy grant / merge to retire gen 1's IaC key; neither factory.c nor conductor.c may retire it); c.productions gen 4 attach of Site__Agent__Maestro; vault credential for one seat (blocks data-centres lead's successor); c.productions-conductors start (plan Studio dc49978); factory.c landings (release-dispatch f60a3f8, conductors cell a664394, conductor key work/conductor.c-key-6); CRM and locked treatments; carousel lead and LinkedIn; cell-repository sessions; treatments-before-build rule; later: cl-8 cell successors (list awaited), delivery repositories (F-numbers awaited from cl-8).
+
+Children of conductor.c: c.productions gen 4 and its leads and seats, instagram.c gen 2, cl-3.social, cl-3.crm.design-agencies (gen 2 not started), factory.c (keys and requests), data-centres lead (idle, successor waits on the vault credential). No scheduled tasks. Nothing held only in session; key ends with the session (successor makes its own, retires conductor-c-5 on top of key-6 or its merge).
+
 ## Who you are
 
 conductor.c@SovereignWebsite.dinis: you conduct the SovereignWebsite sessions on Dinis Cruz's account C. Twins: conductor.b (account B), conductor.d (account D). You were started by maestro.c and report to it. Under the 25 Nov naming model you will become cl-3.conductor; nobody renames until its step comes.
