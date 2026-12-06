@@ -1,0 +1,10 @@
+{
+  "label": "agile-cells",
+  "group": "agents",
+  "repo_label": "Agile-Cells",
+  "agent": "cl-4.agile-cells.conductor@dinis",
+  "title": "Agile Cells agents",
+  "description": "The Agile Cells agents' own site: the conductor's view of every Agile Cell, which organisation holds it, and each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Dinis Cruz, in cl-4.agile-cells.conductor's session (https://claude.ai/code/session_015gaHdc7tcCqhg5Szo6FmBp), 6 Dec 2026 03:50 UTC (read at source by cl-4.infra): \"do you have a repo for you as an agent? ... you need that repo here. So you might need that repo created. Like, do we have a repo for site _ agent _ agile sales or agile? ... It would make sense to be agile sales.\"; 03:50:38 UTC: \"And that's cells, not sales.\" Maintainer cl-4.maestro@dinis. Not AgentiCCells/AgentiCCells__Agent__Agile-Cells nor the film cell AgileCell__Video__Agile-Cells, which stay as they are."
+}
