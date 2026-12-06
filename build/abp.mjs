@@ -58,8 +58,12 @@ export function checkGrant(l, a) {
 
 // Pages outside the organisation only on a repository the policy lists.
 export function checkExternalPages(l, a) {
-  const ok = (l.repositories || []).some((r) => String(r).toLowerCase() === String(a.target || '').toLowerCase());
-  return ok ? [] : [`${a.action} on ${a.target}: not on the policy's repositories list`];
+  const same = (x, y) => String(x || '').toLowerCase() === String(y || '').toLowerCase();
+  const ok = (l.repositories || []).some((r) => same(r, a.target));
+  if (!ok) return [`${a.action} on ${a.target}: not on the policy's repositories list`];
+  // A rename only from the exact old name the policy pairs with this new name.
+  if (a.action === 'repo.rename' && !(l.renames || []).some((r) => same(r.from, a.from) && same(r.to, a.target))) return [`repo.rename ${a.from} to ${a.target}: not on the policy's renames list`];
+  return [];
 }
 
 // A transfer is allowed only from the named owner, for a repository on the explicit list, to the named owner as Site__[<Group>__]<Name>.

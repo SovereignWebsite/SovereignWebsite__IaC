@@ -70,10 +70,10 @@ function entropy(s) {
 // Long high-entropy strings. Pure hex of 40 characters is a git object id and
 // is allowed (pinned actions, commit references); longer hex is flagged.
 const LONG = /[A-Za-z0-9+\/_-]{32,}={0,2}/g;
-// A Delivery repository's name, exactly: SovereignWeb-Site/Site__Delivery__F-NNNN-<Name> or the bare Site__Delivery__F-NNNN-<Name>.
+// A Delivery repository's name, exactly: SovereignWeb-Site/Site__Delivery__F-NNNN__<Name> or the bare form (and the old F-NNNN-<Name>).
 // Its mixed case and digits look random to the entropy test (Dinis, 6 Dec 2026, in cl-4.crm.conductor's session: the
 // infrastructure agent takes over "the creation of the separate Site__Delivery__F-NNNN-<Name> repositories").
-export const DELIVERY_REPO = /^(?:SovereignWeb-Site\/)?Site__Delivery__F-\d{4}-[A-Za-z0-9-]{1,40}$/; // names up to 40 characters
+export const DELIVERY_REPO = /^(?:SovereignWeb-Site\/)?Site__Delivery__F-\d{4}(?:__|-)[A-Za-z0-9-]{1,40}$/; // names up to 40 characters
 function highEntropy(line) {
   for (const m of line.matchAll(LONG)) {
     const s = m[0].replace(/=+$/, '');

@@ -2,7 +2,9 @@
 // Only turns Pages on with source GitHub Actions and limits the github-pages environment to dev; never turns Pages off,
 // never sets a custom domain. Every repository must also be listed in policy/abp.json (pipeline external-pages, limits.repositories).
 // An entry with "create" is made first when it is missing: public, a README, dev branch made and set as default,
-// is_template when create.template. "pages": false leaves Pages off (made, not yet public as a site). Never renamed, archived, made private or deleted.
+// is_template when create.template. "pages": false leaves Pages off (made, not yet public as a site). Never archived, made private or deleted.
+// "renamed_from": "<owner>/<old name>" renames the old repository to this entry's name when the new name is missing and the
+// old one answers as itself; only a pair the policy also lists (limits.renames). GitHub keeps redirecting the old name.
 // Usage:
 //   node build/external-pages.mjs check            offline: the list is well formed and allowed by the policy
 //   node build/external-pages.mjs create <owner>   make that owner's missing "create" repositories (GH_TOKEN: a token for the owner)
@@ -33,22 +35,33 @@ export function validateList(list) {
       if (c && c.template !== undefined && typeof c.template !== 'boolean') e.push(`${x.repository}: create.template is true or false`);
     }
     if (x.pages !== undefined && typeof x.pages !== 'boolean') e.push(`${x.repository}: pages is true or false`);
+    if (x.renamed_from !== undefined && (!REPO.test(x.renamed_from) || x.renamed_from.split('/')[0].toLowerCase() !== String(x.repository).split('/')[0].toLowerCase())) e.push(`${x.repository}: renamed_from is <owner>/<name> under the same owner`);
   }
   return e;
 }
 
 const CREATE = ['repo.create', 'branch.create_dev', 'repo.set_default_branch'];
-export const allActions = (list) => ({ pipeline: PIPELINE, actions: list.repositories.flatMap((x) => [...(x.create ? CREATE : []), ...(x.pages === false ? [] : ['pages.enable'])].map((action) => ({ action, target: x.repository }))) });
+const renameOf = (x) => (x.renamed_from ? [{ action: 'repo.rename', target: x.repository, from: x.renamed_from }] : []);
+export const allActions = (list) => ({ pipeline: PIPELINE, actions: list.repositories.flatMap((x) => [...renameOf(x), ...[...(x.create ? CREATE : []), ...(x.pages === false ? [] : ['pages.enable'])].map((action) => ({ action, target: x.repository }))]) });
 
 export async function create(owner, p = load(), list = loadList()) {
   const errs = [...validate(p), ...validateList(list), ...checkActions(p, allActions(list))];
   if (errs.length) throw new Error(errs.join('\n'));
   const mine = list.repositories.filter((x) => x.create && x.repository.split('/')[0].toLowerCase() === owner.toLowerCase());
-  const refused = checkActions(p, { pipeline: PIPELINE, actions: mine.flatMap((x) => CREATE.map((action) => ({ action, target: x.repository }))) });
+  const refused = checkActions(p, { pipeline: PIPELINE, actions: mine.flatMap((x) => [...renameOf(x), ...CREATE.map((action) => ({ action, target: x.repository }))]) });
   if (refused.length) throw new Error(refused.join('\n'));
   for (const x of mine) {
     const [o, name] = x.repository.split('/'), base = `/repos/${x.repository}`;
     let repo = await gh('GET', base);
+    if (repo.status === 404 && x.renamed_from) {
+      const old = await gh('GET', `/repos/${x.renamed_from}`);
+      if (old.status === 200 && old.data?.full_name?.toLowerCase() === x.renamed_from.toLowerCase()) {
+        const r = await gh('PATCH', `/repos/${x.renamed_from}`, { name });
+        if (r.status !== 200) throw new Error(`${x.renamed_from}: rename to ${name}: HTTP ${r.status} ${r.data?.message || ''}`);
+        console.log(`done: ${x.renamed_from} renamed to ${x.repository}`);
+        repo = await gh('GET', base);
+      } else if (old.status !== 404) throw new Error(`${x.renamed_from}: cannot read before renaming (HTTP ${old.status} ${old.data?.message || ''})`);
+    }
     if (repo.status === 404) {
       const r = await gh('POST', `/orgs/${o}/repos`, { name, visibility: 'public', auto_init: true, description: x.create.description, is_template: x.create.template === true, has_wiki: false, has_projects: false });
       if (r.status !== 201) throw new Error(`${x.repository}: create: HTTP ${r.status} ${r.data?.message || ''}; does the App have Administration write on ${o}?`);
