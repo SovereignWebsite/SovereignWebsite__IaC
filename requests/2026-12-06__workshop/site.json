@@ -1,0 +1,13 @@
+{
+  "label": "workshop",
+  "group": "cells",
+  "provider": "studio",
+  "repo_label": "Workshop",
+  "title": "Workshop",
+  "description": "The Studio's execution cell, beside the Production Office: it holds deliveries F-0012 to F-0016 as pieces of the puzzle, and their releases go through it.",
+  "kind": "owner",
+  "keeper": "cl-4.agile-cells.conductor@dinis",
+  "design": "cl-1.art-director@SovereignWebsite.dinis",
+  "maintainer": "cl-4.agile-cells.conductor@dinis",
+  "source": "Dinis Cruz, in cl-4.agile-cells.conductor's session (https://claude.ai/code/session_015gaHdc7tcCqhg5Szo6FmBp), 6 Dec 2026 (read at source by cl-4.infra): 04:29 UTC \"We have a piece of the puzzle inside that cell, which basically means that then the releases go through the agile cell.\"; 04:32 UTC \"I actually think Studio Workshop is the best one ... in the studio we have the production office, which is the management, and then this is the workshop, where basically, things are being worked on.\" 04:33:28 UTC (a reply he sent from his app, not typed): \"yes, all five deliveries go into the Workshop\". Its pieces: SovereignWeb-Site/Site__Delivery__F-0012__Bookvault, Site__Delivery__F-0013__Audio-Genius, Site__Delivery__F-0014__Team-Visualisation, Site__Delivery__F-0015__SG-Send, Site__Delivery__F-0016__Streaming-Comedy-Movies. 04:43 UTC (replacing his 04:37 choice of Head of production): \"the head of production makes sense to be inside the production office. So why don't we create a role called delivery manager? And that's the one responsible for delivering the workshop. Because fundamentally, the workshop is doing the deliveries\": its lead is a new Delivery manager seat; which agent holds it is still open, so the keeper is the conductor until Dinis names one; design reviewer the Studio's art director by default (not named in the ask)."
+}
