@@ -6,7 +6,7 @@
     "conductor.d@SovereignWebsite.dinis"
   ],
   "started_by": "maestro.c (account C, https://claude.ai/code/session_01Kw9UwEYkVCthc5KiVo3bAp), at Dinis's word, 22 Nov 2026 ~17:15 UTC",
-  "updated": "2026-12-06T18:45:00Z",
+  "updated": "2026-12-06T18:50:00Z",
   "state": "fifth session running since 11:04 UTC 1 Dec (fourth handed over at about 640,000 tokens under Dinis's standing refresh rule); key conductor-c-5-sovereignwebsite on IaC work/conductor.c-key-6 eb8c1c9 (on 0241874) with factory.c for Dinis's word; new id sent to c.maestro, factory.c, c.productions, accountant.c, office seats, film leads, higgsfield.c, c.abp, c.crm.dev; fourth session answered (no gaps beyond 'Open now') and stopped, title set to archived",
   "done": [
     "read the Factory (dev 95dc2c5): CLAUDE.md, README.md, REALITY.md, status.json (conductor.b), board/conductor.d/ (status, claims), board/workflow (signing, retiring agents), the 22 Nov incident, policy/abp.json, team/keys.json",
@@ -66,6 +66,7 @@
   ],
   "asks": [
     "Dinis: you agreed (relayed by cl-3.maestro, 6 Dec ~18:37) to move How We Publish into AgileCell__Video__How-We-Publish. May I start its fresh lead session now, Opus, with that cell repository as source and first read Studio site/productions/social-posting/move-plan.md (83c4576)? Relayed words do not start sessions, so I need your yes here.",
+    "Dinis: cl-3.crm.design-agencies gen 1 has stopped; gen 2 would start from Site__Agent__JML licence/cl-3.crm.design-agencies/jml-gen2.md (working repo AgileCell__CRM__Design-Agencies, home Site__Agent__CRM), go through the licence round, and do no lane work until you confirm its lane in its own session (its lane came relayed from cl-4). Do you want it started now, or held until you confirm the lane?",
     "Dinis: c.productions relays your words of 2 Dec ('can you start (or reuse) a production cell to create a video about https://newsroom.sgit.ai/articles/the-conductors-are-conducting.html'). May I start a new lead, c.productions-conductors (Opus), with the start prompt in Studio site/productions/plans/2026-12-02-conductors-cell.md (dc49978)? Relayed words do not start sessions, so I need your yes here. factory.c has the relayed ask for AgileCell__Video__Conductors.",
     "Dinis (when F-numbers land via cl-8's outbox): may factory.c make delivery repositories Site__Delivery__F-NNNN-<Name> for the four finished films (Newsreel-01, Data-Centres-1, Data-Centres-2-GenZ, Not-One-Frame)? Six more follow as each reaches Package (Higgsfield-Showreel, ABP-Explainer, AI-Control-Incidents, SGit-Film-1, Locked-In-Code, Conductors). Shape: Studio site/productions/guides/factory-service-shape.md (a52bc03). SSC folk heritage is your call.",
     "Dinis (when the first film nears Package): a vault credential (SG/Send token or sgit) for one named seat on account C, to create delivery vaults; c.productions suggests studio-manager as the one keeper. cl-3.maestro confirms no account C agent holds one (held.json has only existing vault keys and feedback.c lane tokens). CLAUDE.md routes such grants through a decisions agent first: account C has none running and cl-8.decisions is on hold, so this comes to you directly.",
