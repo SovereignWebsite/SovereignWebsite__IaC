@@ -16,6 +16,8 @@ The official guidance for every new Sovereign Website (SWS) site. One folder per
 }
 ```
 
+Every site is served from its dev branch: Org apply turns Pages on with `build_type: workflow`, and each seed's `.github/workflows/pages.yml` builds and deploys on push to dev (main is not served). Dinis, 7 Dec 2026 ~14:25 UTC, in cl-1.maestro gen 2's session (relayed to cl-1.infra): "should be going out of dev branch for now, because we will later move the whole thing to main in different workflows, but every site should be running off dev branch." The Pages source is not the custom domain, so it never costs a certificate.
+
 ## Addresses: `<name>.<group>.sovereignweb.site`
 
 sovereignweb.site is the domain for new sites (Dinis, 20 November 2026: "a better domain ... than sovereignwebsite.site"). Each site sits under the group that says what it is. The groups, agreed by Dinis on 20 November 2026 ("I agree with, can you put that on our official guidance, so that it is followed on new sites created"):
