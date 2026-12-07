@@ -4,6 +4,7 @@ name: Release
 # Agents cannot create releases themselves, so they push a tag and a manifest; this workflow does the rest:
 #   1. the cell commits releases/<tag>.json (see releases/README.md) on dev, then pushes the tag <tag> on that commit:
 #      video-vN for an approved final (a full release), video-vN-pre or video-vN-preM for working files (a pre-release);
+#      the tag must be annotated and signed by the agent's published key (git tag -s <tag> -m "<title>"), or nothing runs;
 #   2. this workflow reads the manifest at the tag, downloads each file from its source URL, checks its size and SHA-256
 #      (any mismatch stops the run and nothing is published), and creates the release with the files attached.
 # The release page is the asset's address: https://github.com/<owner>/<repo>/releases/tag/<tag>. Seeded by SovereignWebsite__IaC.
@@ -26,9 +27,21 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: '[[ "$TAG" =~ ^video-v[0-9]+(-pre[0-9]*)?$ ]] || { echo "not a release tag: refused"; exit 1; }'
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # The tag must be annotated, signed by a published agent key (the signer check's keys and pin), and on a commit
+      # that is on dev (.github/ci/release-tag.mjs). Fetched again by name: checkout can leave a lightweight copy.
+      - name: Check the tag's signer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet --force origin "refs/tags/${TAG}:refs/tags/${TAG}" "+refs/heads/dev:refs/remotes/origin/dev"
+          node .github/ci/release-tag.mjs "$TAG"
       - name: sgit, for files that come from a vault
         env:
           TAG: ${{ github.ref_name }}

@@ -1059,3 +1059,35 @@ console.log('OK (signers_only plans the pin)');
 console.log('OK (R-031: checked since the last deployed commit, from the Actions API)');
 
 
+
+// release-tag.mjs, the cell release workflow's tag signer check (cl-1.head-of-production, 7 Dec 2026: "It doesn't
+// verify the tag's signer"): only an annotated tag signed by a published, live agent key (Factory or site/keys, the
+// pin respected) on a commit on dev; release.yml runs it before any file is fetched.
+{ const fs = await import('node:fs'); const { execFileSync: x } = await import('node:child_process'); const { tmpdir } = await import('node:os');
+  const { verifyTag } = await import('../seed/cell-template/.github/ci/release-tag.mjs');
+  const d = fs.mkdtempSync(`${tmpdir()}/reltag-`), r = `${d}/repo`; fs.mkdirSync(r);
+  const key = (n) => { x('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/${n}`]); return x('ssh-keygen', ['-e', '-m', 'PKCS8', '-f', `${d}/${n}.pub`], { encoding: 'utf8' }); };
+  const A = key('a'), B = key('b'), C = key('c');
+  const g = (...a) => x('git', ['-c', 'user.name=t', '-c', 'user.email=t@x', '-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', '-c', 'commit.gpgsign=false', '-c', 'tag.gpgsign=false', ...a], { cwd: r, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const tag = (name, k, sign = true) => g('-c', `user.signingkey=${d}/${k}`, 'tag', ...(sign ? ['-s'] : ['-a']), name, '-m', name);
+  const put = (f, s) => { if (f.includes('/')) fs.mkdirSync(`${r}/${f.slice(0, f.lastIndexOf('/'))}`, { recursive: true }); fs.writeFileSync(`${r}/${f}`, s); g('add', '-A'); g('commit', '-q', '-m', f); };
+  g('init', '-q', '-b', 'dev'); put('README.md', 'x');
+  put('site/keys/b.json', JSON.stringify({ agent: 'b@Cell.x', bundle: { sign: B } }));
+  g('update-ref', 'refs/remotes/origin/dev', 'HEAD');
+  const keys = [{ agent: 'a@Team.x', bundle: { sign: A } }, { agent: 'old@Team.x', status: 'retired', bundle: { sign: C } }];
+  const ok = (t, who) => assert.equal(verifyTag({ cwd: r, tag: t, keys }).principal, who, `${t} is signed by ${who}`);
+  const no = (t, re, k = keys) => assert.throws(() => verifyTag({ cwd: r, tag: t, keys: k }), re, t);
+  tag('video-v1', 'a'); ok('video-v1', 'a@Team.x');
+  tag('video-v2-pre', 'b'); ok('video-v2-pre', 'b@Cell.x');
+  tag('video-v3', 'c'); no('video-v3', /not signed by a published agent key/);
+  tag('video-v4', 'a', false); no('video-v4', /not signed/);
+  g('tag', 'video-v5'); no('video-v5', /not an annotated tag/);
+  no('video-v2-pre', /not signed/, [{ agent: 'b@Cell.x', bundle: { sign: A } }]);
+  put('.github/ci/signers-pin.json', JSON.stringify({ agents: ['b@Cell.x'] })); g('update-ref', 'refs/remotes/origin/dev', 'HEAD');
+  tag('video-v6', 'a'); no('video-v6', /pinned agents \(b@Cell\.x\)/); tag('video-v6-pre', 'b'); ok('video-v6-pre', 'b@Cell.x');
+  put('side.txt', 'not on dev'); tag('video-v7', 'b'); no('video-v7', /not on dev/);
+  const wf = fs.readFileSync('seed/cell-template/.github/workflows/release.yml', 'utf8');
+  assert.ok(wf.indexOf('release-tag.mjs') > 0 && wf.indexOf('release-tag.mjs') < wf.indexOf('release-fetch.mjs') && wf.indexOf('release-tag.mjs') < wf.indexOf('pip install'), 'release.yml checks the signer before anything is fetched or installed');
+  assert.ok(/fetch-depth: 0/.test(wf), 'release.yml fetches the history, so dev ancestry can be checked');
+  fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (a release tag must be signed by a published agent key, on dev)');
