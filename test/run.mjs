@@ -637,6 +637,15 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
 await import('./decisions.test.mjs');
 { const R = await import('../build/requests.mjs'); const c = { label: 'crm', group: 'cells', provider: 'tool', repo_label: 'CRM', title: 'CRM cell', description: 'x', kind: 'owner', keeper: 'k@x.y', design: 'd@x.y' };
   assert.deepEqual(R.validate(c, '2026-12-03__crm'), [], 'a cell may take a group name (tool) as its topic'); assert.equal(R.repoName(c), 'AgileCell__Tool__CRM'); assert.equal(R.host(c), 'crm.tool.cells.sovereignweb.site');
+  { const a = { label: 'example-agent', group: 'agents', title: 't', description: 'd', kind: 'owner' };
+    assert.equal(R.host(a), 'example-agent.agents.sovereignweb.site', 'an agent site without singular keeps agents.');
+    assert.equal(R.host({ ...a, singular: true }), 'example-agent.agent.sovereignweb.site', 'singular: <name>.agent.<domain>');
+    assert.ok(R.validate(a, '2026-12-07__example-agent').length, 'a new agent site must be singular');
+    assert.deepEqual(R.validate({ ...a, singular: true }, '2026-12-07__example-agent'), [], 'a new singular agent site is valid');
+    assert.ok(R.validate({ ...a, group: 'tool', singular: true }, '2026-12-07__x').length, 'singular only for agents');
+    assert.deepEqual(R.validate({ ...a, singular: true, previous: ['example-agent.agents.sovereignweb.site'] }, '2026-11-22__example-agent'), [], 'a moved agent site lists its old address');
+    const m = R.load('requests').requests.find((r) => r.label === 'maestro' && r.group === 'agents');
+    assert.equal(R.host(m), 'maestro.agent.sovereignweb.site'); assert.ok(R.redirects([m]).some((x) => x.from === 'maestro.agents.sovereignweb.site' && x.to === 'maestro.agent.sovereignweb.site'), 'the old maestro address redirects'); }
   { const d = { label: 'design-agencies', group: 'cells', provider: 'crm', provider_label: 'CRM', repo_label: 'Design-Agencies', title: 't', description: 'd', kind: 'owner', keeper: 'k@x', design: 'd@x' };
     assert.deepEqual(R.validate(d, '2026-12-05__design-agencies'), [], 'a cell topic may carry its own capitals'); assert.equal(R.repoName(d), 'AgileCell__CRM__Design-Agencies'); assert.equal(R.host(d), 'design-agencies.crm.cells.sovereignweb.site'); }
   assert.ok(R.validate({ ...c, group: 'artist' }, '2026-12-03__crm').some((e) => e.includes('provider')), 'other groups still may not use a group name as provider'); }
@@ -889,7 +898,7 @@ console.log('OK (a platform part on its own origin)');
     const r = requests.find((x) => x.folder === folder);
     if (!r) continue; // a request removed later is not this test's business
     const now = repos[R.repoName(r)] || {};
-    if (r.home || r.aka || r.pages === false) continue; // changed on purpose by a later naming step
+    if (r.home || r.aka || r.pages === false || r.singular) continue; // changed on purpose by a later naming step (singular: moved to <name>.agent.*, old address redirecting)
     assert.deepEqual({ repo: R.repoName(r), host: R.host(r), aka: now.aka || [], cname: now.cname || null, dns: dns.has(R.host(r)) }, was, `${folder} keeps its names`);
   }
   // A cell: AgileCell__<Topic>__<Name> at <name>.<topic>.cells.sovereignweb.site, seeded from the cell template (Dinis, 29 Nov 2026).

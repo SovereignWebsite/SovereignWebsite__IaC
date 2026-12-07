@@ -50,7 +50,14 @@ export const zoneOf = (h) => DOMAINS.find((d) => h.endsWith(`.${d}`)) || null;
 export const PROVIDER_GROUPS = ['tool', 'organisation', 'author', 'sport', 'template', 'cells', 'platform'];
 // A template's provider is the area it is a template for, which is a group name (Dinis, 25 Nov 2026:
 // "Site__Template__Business__Moving-Van ... we could have templates for other types of areas and types of sites").
-export const host = (r) => `${r.label}.${r.provider ? `${r.provider}.` : ''}${r.group ? `${r.group}.` : ''}${domain(r)}`;
+// One agent type's site is singular, <name>.agent.<domain>, like its repository Site__Agent__<Name>; the plural, agents.<domain>,
+// is the collection (Dinis, 6 Dec 2026, relayed by cl-3.maestro: "maestro.agents.sovereignweb.site/ should be
+// maestro.agent.sovereignweb.site/ to be consistent on how we handle plural and singular repos"; 7 Dec 2026 in cl-4.infra's
+// session: "Start moving into agent as you create new ones, and maybe do a couple at a time"). "singular": true opts a site
+// in; a moved site lists its old address in "previous", which keeps working through a redirect site.
+export const SINGULAR_FROM = '2026-12-07';
+const groupPart = (r) => (r.group === 'agents' && r.singular === true ? 'agent' : r.group);
+export const host = (r) => `${r.label}.${r.provider ? `${r.provider}.` : ''}${r.group ? `${groupPart(r)}.` : ''}${domain(r)}`;
 
 export function validate(req, folder = '') {
   const e = [];
@@ -89,6 +96,8 @@ export function validate(req, folder = '') {
   const AGENT_NAME = /^[a-z0-9.-]+@[A-Za-z0-9.-]+$/;
   for (const k of ['keeper', 'design']) if (req[k] !== undefined && (typeof req[k] !== 'string' || !AGENT_NAME.test(req[k]))) e.push(`${folder}: ${k} must be an agent name, <role>@<Project>.<owner>`);
   const filed = (folder.match(/^(\d{4}-\d{2}-\d{2})__/) || [])[1];
+  if (req.singular !== undefined && (req.singular !== true || req.group !== 'agents')) e.push(`${folder}: singular is true, and only for an agent's site (<name>.agent.<domain>)`);
+  if (filed && filed >= SINGULAR_FROM && req.group === 'agents' && hasPages(req) && req.singular !== true) e.push(`${folder}: a new agent's site is singular: add "singular": true (<name>.agent.<domain>)`);
   if (filed && filed >= KEEPER_RULE_FROM && req.access !== 'vault' && req.group !== 'agents' && !req.from) for (const k of ['keeper', 'design']) if (req[k] === undefined) e.push(`${folder}: a public site names its ${k} (requests/README.md, "Keeper and design")`);
   // An agent home: Site__Agent__<Role>__<Provider>__<Number>, its label <role>-<provider>-<number>.
   if (req.home !== undefined) {
