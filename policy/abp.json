@@ -439,11 +439,16 @@
             "repository": "SovereignWeb-Site/Site__Delivery__F-0016__Streaming-Comedy-Movies",
             "user": "riskmandate-agent",
             "permission": "push"
+          },
+          {
+            "repository": "SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation",
+            "user": "riskmandate-agent",
+            "permission": "push"
           }
         ]
       },
       "note": "Only a grant listed both here and in org/external-collaborators.json: that repository, that login, push (write) only. It adds a missing collaborator or raises read or triage to push; a pending invitation, or push or more, is left as it is. It never removes anyone. One token per owner, limited to the listed repositories (.github/workflows/org-apply.yml).",
-      "source": "Dinis, 22 Nov 2026 ~01:11 UTC in factory.d's session: \"can you make sure the GH user diniscruz-agent is a writer on the repo PrompTugal/PrompTugal__News__Bulletins\"; ~01:16 UTC: \"App was already installed but needed updates permissions (which I did) So can you build it\". PrompTugal__News__Data: Dinis, 22 Nov 2026 ~03:53 UTC in factory.d's session: \"can you add dinisCruz-agent push access to PrompTugal/PrompTugal__News__Data\". Account C on SovereignWeb-Site: Dinis, 6 Dec 2026 14:16:50 UTC, in cl-4.services.conductor's session (read at source by cl-4.infra): \"So CL3 should also be able to push to the website, which is account C.\" Account C's sessions push as riskmandate-agent (check_repo_access in an account C session: push_denied, gate_scope identity; relayed by cl-3.maestro, Site__Agent__Maestro 3b85a86)."
+      "source": "Dinis, 22 Nov 2026 ~01:11 UTC in factory.d's session: \"can you make sure the GH user diniscruz-agent is a writer on the repo PrompTugal/PrompTugal__News__Bulletins\"; ~01:16 UTC: \"App was already installed but needed updates permissions (which I did) So can you build it\". PrompTugal__News__Data: Dinis, 22 Nov 2026 ~03:53 UTC in factory.d's session: \"can you add dinisCruz-agent push access to PrompTugal/PrompTugal__News__Data\". Account C on SovereignWeb-Site: Dinis, 6 Dec 2026 14:16:50 UTC, in cl-4.services.conductor's session (read at source by cl-4.infra): \"So CL3 should also be able to push to the website, which is account C.\" Account C's sessions push as riskmandate-agent (check_repo_access in an account C session: push_denied, gate_scope identity; relayed by cl-3.maestro, Site__Agent__Maestro 3b85a86). F-0021: Dinis, 7 Dec 2026, in cl-4.infra's session: \"yes, give account C push on F-0021 too\". Account C pushes as riskmandate-agent."
     },
     "external-pages": {
       "runs_on": [

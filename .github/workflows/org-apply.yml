@@ -125,7 +125,7 @@ jobs:
           app-id: ${{ vars.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
           owner: SovereignWeb-Site
-          repositories: Site__Factory,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0016__Streaming-Comedy-Movies
+          repositories: Site__Factory,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0016__Streaming-Comedy-Movies,Site__Delivery__F-0021__Black-Hat-Presentation
       - name: SovereignWeb-Site
         env:
           GH_TOKEN: ${{ steps.sovereignweb-site-collaborators.outputs.token }}
