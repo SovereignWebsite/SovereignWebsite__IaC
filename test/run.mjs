@@ -927,7 +927,17 @@ console.log('OK (a platform part on its own origin)');
   bad({ home: { role: 'router', provider: 'grok', number: 8 } }, /home.provider/);
   bad({ home: { role: 'router', provider: 'claude', number: 0 } }, /home.number/);
   bad({ group: 'tool' }, /agents group/);
-  bad({ pages: true }, /pages is only ever false/);
+  bad({ pages: true }, /pages is false .* or "github.io"/);
+  // A github.io site: Pages on at GitHub's own address, no custom domain, no DNS record, so no certificate (Dinis, 7 Dec 2026).
+  { const g = { label: 'router', group: 'agents', agent: 'cl-1.router@dinis', title: 't', description: 'd', kind: 'owner', singular: true, pages: 'github.io' };
+    assert.deepEqual(R.validate(g, '2026-12-07__router'), []);
+    const [x] = R.repos([{ ...g, folder: 'x', moved: false }]);
+    assert.equal(x.pages, true); assert.equal(x.cname, undefined); assert.equal(x.homepage, 'https://sovereignwebsite.github.io/Site__Agent__Router/');
+    assert.equal(x.vars.host, 'sovereignwebsite.github.io/Site__Agent__Router');
+    assert.equal(R.dnsRecords([{ ...g, folder: 'x', moved: false }]).length, 0, 'no DNS record for a github.io site');
+    const a = plan({ org: 'SovereignWebsite', defaults: {}, repos: [x] }, {}).actions.map((y) => y.action);
+    assert.ok(a.includes('pages.enable') && !a.includes('pages.set_cname'), 'a github.io site gets Pages and no domain');
+    assert.ok(R.validate({ ...g, previous: ['old.sovereignweb.site'] }, '2026-12-07__router').some((m) => /github.io site has no address/.test(m))); }
   bad({ aka: ['Bad Name'] }, /aka is a list/);
   // A written alias lets Org apply rename an existing repository.
   const renamed = R.repos([{ label: 'maestro-claude-8', group: 'agents', agent: 'cl-8.maestro@dinis', title: 't', description: 'd', kind: 'owner', home: { role: 'maestro', provider: 'claude', number: 8 }, aka: ['Site__Agent__Maestro-Claude-8'], folder: 'x', moved: false }])[0];

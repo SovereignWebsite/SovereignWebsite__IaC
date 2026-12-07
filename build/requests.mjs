@@ -114,7 +114,14 @@ export function validate(req, folder = '') {
     }
   }
   if (req.keep_address !== undefined && (req.keep_address !== true || !req.from || !req.from.address)) e.push(`${folder}: keep_address is only ever true, on a moved site with from.address`);
-  if (req.pages !== undefined && req.pages !== false) e.push(`${folder}: pages is only ever false (no website, no custom domain, no DNS record)`);
+  // "pages": "github.io": a website at GitHub's own address, sovereignwebsite.github.io/<repo>/, with no custom domain, no
+  // DNS record and so no Let's Encrypt certificate; the domain is added later, when the week's certificate count allows
+  // (Dinis, 7 Dec 2026, in cl-1.infra's session: "use GH's default site for repos that need a site, but are not critical to
+  // have one of our main domains (which we can then issue the DNS and cert when we are below a certain threshold of weekly
+  // releases)"; for routers, in cl-1.services.conductor's session: "They should not have a full-blown DNS entry ... So we
+  // should just use the normal GitHub publishing sites with SSL").
+  if (req.pages !== undefined && req.pages !== false && req.pages !== 'github.io') e.push(`${folder}: pages is false (no website) or "github.io" (a website at GitHub's own address, no custom domain)`);
+  if (req.pages === 'github.io' && (req.previous || req.keep_address)) e.push(`${folder}: a github.io site has no address to move from or keep`);
   if (req.pages === false && req.group !== 'agents') e.push(`${folder}: only an agent home goes without a website`);
   // Old repository names Org apply may rename from (it refuses any other rename, build/org-apply.mjs).
   if (req.aka !== undefined && (!Array.isArray(req.aka) || !req.aka.every((n) => typeof n === 'string' && /^(Site|Redirect)__[A-Za-z0-9-]+(__[A-Za-z0-9-]+)*$/.test(n)))) e.push(`${folder}: aka is a list of old repository names, Site__... or Redirect__...`);
@@ -194,7 +201,10 @@ export const homeLabel = (h) => `${h.role}-${h.provider}-${h.number}`;
 export const repoName = (r) => (r.home ? homeName(r.home) : r.group === 'cells' ? `AgileCell__${r.provider_label || cap(r.provider)}__${r.repo_label || cap(r.label)}` : `Site__${suffix(r)}`);
 // A site with "pages": false has no website: no Pages, no custom domain, no DNS record. Its address names the repository.
 export const hasPages = (r) => r.pages !== false;
-export const where = (r) => (hasPages(r) ? host(r) : `github.com/SovereignWebsite/${repoName(r)}`);
+// A site with "pages": "github.io" has a website but no custom domain: no DNS record, no certificate of ours.
+export const hasDomain = (r) => hasPages(r) && r.pages !== 'github.io';
+export const githubIo = (r) => `sovereignwebsite.github.io/${repoName(r)}`;
+export const where = (r) => (hasDomain(r) ? host(r) : hasPages(r) ? githubIo(r) : `github.com/SovereignWebsite/${repoName(r)}`);
 const aka = (name, ...old) => { const a = [...new Set(old)].filter((o) => o !== name); return a.length ? { aka: a } : {}; };
 
 // The sites Org apply and DNS apply look after: new ones, and moved ones once the move is recorded.
@@ -239,7 +249,7 @@ function sites(requests) {
     // A moved site may keep its old address for a while ("keep_address": true): Pages stays on from.address while the new
     // address's DNS record is added ahead of time, and the domain switches when the request drops the flag (a
     // certificate slot free under Let's Encrypt's weekly limit; Mondweep's site, 25 Nov 2026).
-    ...(hasPages(r) ? { homepage: `https://${r.keep_address ? r.from.address : host(r)}`, pages: true, cname: r.keep_address ? r.from.address : host(r) } : { pages: false }),
+    ...(hasDomain(r) ? { homepage: `https://${r.keep_address ? r.from.address : host(r)}`, pages: true, cname: r.keep_address ? r.from.address : host(r) } : hasPages(r) ? { homepage: `https://${githubIo(r)}/`, pages: true } : { pages: false }),
     ...(r.from ? { transfer_from: `${r.from.owner}/${r.from.repo}` } : { seed: !hasPages(r) ? 'seed/home-template' : r.group === 'cells' ? 'seed/cell-template' : r.agent ? 'seed/agent-template' : ACCESS[r.access || 'public'] }),
     ...(r.collaborators ? { collaborators: r.collaborators } : {}),
     // "signers_only": the agents whose keys alone may sign what this site deploys. Org apply writes
@@ -253,7 +263,7 @@ function sites(requests) {
 
 export function dnsRecords(requests) {
   return [
-    ...live(requests).filter(hasPages).map((r) => ({ zone: domain(r), name: host(r), type: 'CNAME', values: ['sovereignwebsite.github.io'], for: repoName(r) })),
+    ...live(requests).filter(hasDomain).map((r) => ({ zone: domain(r), name: host(r), type: 'CNAME', values: ['sovereignwebsite.github.io'], for: repoName(r) })),
     ...redirects(requests).map((x) => ({ zone: zoneOf(x.from), name: x.from, type: 'CNAME', values: ['sovereignwebsite.github.io'], for: x.name })),
   ];
 }
