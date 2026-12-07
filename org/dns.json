@@ -94,6 +94,25 @@
       "zone": "sovereignweb.site",
       "records": [
         {
+          "name": "sovereignweb.site",
+          "type": "A",
+          "values": [
+            "185.199.108.153",
+            "185.199.109.153",
+            "185.199.110.153",
+            "185.199.111.153"
+          ],
+          "for": "GitHub Pages apex, SovereignWebsite__Home"
+        },
+        {
+          "name": "www.sovereignweb.site",
+          "type": "CNAME",
+          "values": [
+            "sovereignwebsite.github.io"
+          ],
+          "for": "www to the same Pages site"
+        },
+        {
           "name": "hub.sovereignweb.site",
           "type": "CNAME",
           "values": [

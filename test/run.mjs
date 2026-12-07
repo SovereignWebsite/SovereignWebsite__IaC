@@ -22,13 +22,14 @@ assert.deepEqual(pl.actions, [], 'factory as Dinis made it needs nothing'); asse
 const before = plan({ ...org, repos: [org.repos[0]] }, { SovereignWebsite__Factory: live.SovereignWebsite__IaC });
 assert.deepEqual(before.actions, [{ action: 'repo.rename', target: 'SovereignWebsite__Factory', to: 'SovereignWebsite__IaC' }], 'the old name is renamed, never recreated');
 assert.deepEqual(checkActions(p, before), [], 'the rename is allowed');
-for (const n of ['SovereignWebsite__Website', 'SovereignWebsite__Org', 'SovereignWebsite__Site']) {
+for (const n of ['SovereignWebsite__Website', 'SovereignWebsite__Org', 'SovereignWebsite__Site', 'SovereignWebsite__Home']) {
   const f = seedFiles(`seed/${n}`);
   for (const must of ['.github/workflows/pages.yml', 'site/CNAME', 'site/index.html']) assert.ok(f.includes(must), `${n} seeds ${must}`);
   const order = fresh.actions.filter((a) => a.target === n).map((a) => a.action);
   assert.ok(order.indexOf('pages.enable') < order.indexOf('repo.seed') && order.indexOf('pages.set_cname') < order.indexOf('repo.seed'), 'Pages and the domain before the seed, so the one deploy serves the domain');
 }
 assert.equal(readFileSync('seed/SovereignWebsite__Org/site/CNAME', 'utf8').trim(), 'sovereignwebsite.org');
+assert.equal(readFileSync('seed/SovereignWebsite__Home/site/CNAME', 'utf8').trim(), 'sovereignweb.site', 'the bare sovereignweb.site is served by SovereignWebsite__Home');
 const { dnsPlan } = await import('../build/dns-plan.mjs');
 const dp = dnsPlan(JSON.parse(readFileSync('org/dns.json', 'utf8')), { SW_ZONE_ID_AI: 'Z1' });
 assert.deepEqual(dp.errors, []); assert.deepEqual(checkActions(p, dp.plan), [], 'DNS plan allowed');
@@ -481,7 +482,7 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
 { const R = await import('../build/requests.mjs'); for (const g of [...R.GROUPS, ...R.LEGACY_GROUPS]) assert.ok(R.GROUP_NAMES[g], `group ${g} has its capitalised name (else Site__undefined__...)`); }
 // The signer check seeded into every site (incident 2026-11-22__pushed-before-key-published).
 { const fs = await import('node:fs'); const { execFileSync: x } = await import('node:child_process'); const { tmpdir } = await import('node:os');
-  const seeds = ['site-template', 'gate-template', 'agent-template', 'redirect-template', 'SovereignWebsite__Website', 'SovereignWebsite__Org', 'SovereignWebsite__Site', 'SovereignWebsite__Hub', 'SovereignWebsite__Vault'];
+  const seeds = ['site-template', 'gate-template', 'agent-template', 'redirect-template', 'SovereignWebsite__Website', 'SovereignWebsite__Org', 'SovereignWebsite__Site', 'SovereignWebsite__Home', 'SovereignWebsite__Hub', 'SovereignWebsite__Vault'];
   const one = readFileSync('seed/site-template/.github/ci/signers.mjs', 'utf8');
   for (const t of seeds) { assert.equal(readFileSync(`seed/${t}/.github/ci/signers.mjs`, 'utf8'), one, `${t} carries the same signer check`); assert.ok(readFileSync(`seed/${t}/.github/workflows/signers.yml`, 'utf8').includes('node .github/ci/signers.mjs "$BEFORE" "$AFTER"'), `${t} runs it on every push`); }
   for (const t of ['site-template', 'gate-template', 'agent-template']) { const y = readFileSync(`seed/${t}/.github/workflows/pages.yml`, 'utf8'); assert.ok(y.indexOf('signers.mjs') > 0 && y.indexOf('signers.mjs') < y.indexOf('.github/ci/build.mjs'), `${t}: the signer check runs before the build, so a refused commit is not deployed`); }

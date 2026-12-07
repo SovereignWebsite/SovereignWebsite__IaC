@@ -1,7 +1,33 @@
 {
   "about": "The SovereignWebsite organisation's repositories, as code. org-apply creates any that are missing and keeps their settings as written here. It never deletes, transfers, archives or makes private (policy/abp.json). Each site repository is seeded with the files in its seed/ folder (only files that are missing are added), Pages on from a workflow on dev, and its apex domain. Every repository gives the teams in defaults.teams their permission (the agents' team gets push, never admin).",
   "org": "SovereignWebsite",
-  "refresh_managed": ["Site__Platform__AWS__Roles", "Site__Platform__AWS", "AgileCell__App__SGit-iOS", "AgileCell__Event__BlackHat-EU-2026", "AgileCell__Security__Cyber-Essentials", "AgileCell__Sites__Showcase", "AgileCell__Studio__Production-Office", "AgileCell__Video__ABP-Explainer", "AgileCell__Video__AWS-Debrief-01", "AgileCell__Video__Agile-Cells", "AgileCell__Video__Agile-History", "AgileCell__Video__Build-Not-Run", "AgileCell__Video__CRM", "AgileCell__Video__Data-Centres", "AgileCell__Video__Estate-Debrief", "AgileCell__Video__Higgsfield-Showreel", "AgileCell__Video__How-We-Publish", "AgileCell__Video__Newsreel", "AgileCell__Video__Padel-Plays", "AgileCell__Video__SGit", "AgileCell__Video__SSC-Folk-Heritage", "AgileCell__Video__Sealed-Secrets", "AgileCell__Video__Session-Refresh", "AgileCell__Video__Sovereign-Creation", "AgileCell__Video__Web-Summit-Galaxy"],
+  "refresh_managed": [
+    "Site__Platform__AWS__Roles",
+    "Site__Platform__AWS",
+    "AgileCell__App__SGit-iOS",
+    "AgileCell__Event__BlackHat-EU-2026",
+    "AgileCell__Security__Cyber-Essentials",
+    "AgileCell__Sites__Showcase",
+    "AgileCell__Studio__Production-Office",
+    "AgileCell__Video__ABP-Explainer",
+    "AgileCell__Video__AWS-Debrief-01",
+    "AgileCell__Video__Agile-Cells",
+    "AgileCell__Video__Agile-History",
+    "AgileCell__Video__Build-Not-Run",
+    "AgileCell__Video__CRM",
+    "AgileCell__Video__Data-Centres",
+    "AgileCell__Video__Estate-Debrief",
+    "AgileCell__Video__Higgsfield-Showreel",
+    "AgileCell__Video__How-We-Publish",
+    "AgileCell__Video__Newsreel",
+    "AgileCell__Video__Padel-Plays",
+    "AgileCell__Video__SGit",
+    "AgileCell__Video__SSC-Folk-Heritage",
+    "AgileCell__Video__Sealed-Secrets",
+    "AgileCell__Video__Session-Refresh",
+    "AgileCell__Video__Sovereign-Creation",
+    "AgileCell__Video__Web-Summit-Galaxy"
+  ],
   "defaults": {
     "visibility": "public",
     "default_branch": "dev",
@@ -50,6 +76,15 @@
       "pages": true,
       "cname": "sovereignwebsite.site",
       "seed": "seed/SovereignWebsite__Site"
+    },
+    {
+      "name": "SovereignWebsite__Home",
+      "description": "sovereignweb.site: what Sovereign Web is, what is here and where to go next (the Hub, the agents, the family of sites).",
+      "homepage": "https://sovereignweb.site",
+      "pages": true,
+      "cname": "sovereignweb.site",
+      "seed": "seed/SovereignWebsite__Home",
+      "source": "Dinis, 7 Dec 2026, in cl-4.infra's session: \"The bare sovereign web site needs to be basically providing information of what it is and what you can see. So it should be like a professional website that shows, in a way, what's in here, and then the link to the main sites and the hub and all that jazz.\""
     },
     {
       "name": "SovereignWebsite__Hub",
