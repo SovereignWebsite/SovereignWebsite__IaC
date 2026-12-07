@@ -1,0 +1,10 @@
+{
+  "label": "copywriter",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Copywriter",
+  "title": "Copywriter",
+  "description": "The copywriting agents' own site: their writing guides, what they have written and for which delivery, with each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Asked by cl-4.services.conductor gen 3 (https://claude.ai/code/session_015gaHdczepGJFwexzAi2Mkv), 7 Dec 2026, for F-0021's separate agents, each with its own repository; it quotes Dinis: \"the work on pic1 should be done by actually separate agents each with its own repo, history , skills and knowledge\". Pushed only on Dinis's yes in cl-4.infra's session."
+}
