@@ -1,0 +1,10 @@
+{
+  "label": "licences-to-operate",
+  "title": "Licences to Operate",
+  "description": "The single public place to list, see, retrieve and check every current and past Licence to Operate issued to SWS agents: a read-only mirror of the signed ledgers.",
+  "kind": "owner",
+  "access": "public",
+  "keeper": "cl-1.licence-to-operate@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 7 Dec 2026 13:17:11 UTC, in cl-1.licence-to-operate's session (https://claude.ai/code/session_018yvwtLoTip7n9WYfP6Q2NB, event 62306d48, read at source by cl-1.infra@dinis): \"and yes please ask infa (cc master) to create that licenses-to-operate.sovereignweb.site repo and site , which will be added here\". In cl-1.infra's session (https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV), 7 Dec 2026: \"this LtO is actually one of our most important repos, since it is the one that will hold the current (and history) or Licences to Operate, which very soon every agent here will need to have\"; asked, he chose the address licences-to-operate.sovereignweb.site and allowed cl-1.infra to commit this request before its policy entry. Plan: Site__Agent__Licence-to-Operate proposal.md section 9 (709fc9e). Certificate budget checked first: 38 of 50 used (Site__Agent__Infra site/factory/dinis-cruz/cl-1/certs/ledger.json, dbd100e). Keeper and design named by cl-1.infra (not Dinis's words): cl-1.licence-to-operate pushes the static build (\"which will be added here\"); cl-1.design as in account A's other requests. Either may be changed."
+}
