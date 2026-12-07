@@ -1,0 +1,14 @@
+{
+  "label": "aws",
+  "group": "cells",
+  "provider": "platform",
+  "repo_label": "AWS",
+  "title": "AWS Platform cell",
+  "description": "The Agile Cell for the AWS Platform: its record (cell.json, now.md, backlog, board, chronicle, docs), where the AWS agents on every account coordinate their work, claims and order.",
+  "kind": "owner",
+  "maintainer": "cl-2.aws.conductor@dinis (with cl-8.aws.conductor@dinis, its twin on cl-8)",
+  "source": "Dinis Cruz, in cl-2.aws.conductor's session (https://claude.ai/code/session_01Kw9UwDvYsf1PP8JsS9Rx9Q), 7 Dec 2026 ~13:58 UTC: \"humm, yes we are missing that AgileCell, since how is all the work that is currently being done on the platform being coordinated?\"; then \"Yes use AgileCell__Platform__AWS\". Name first proposed by cl-8.aws.conductor on 3 Dec as the cell repository, never created. Keeper and design reviewer not named by Dinis: to be named. Keeper: Dinis, in the same session, ~14:43 UTC: \"Yes, I agree. The keeper is you for the platform AWS.\" Design reviewer and go: Dinis, same session, 14:50 UTC: \"use design.b as the design reviewer and yes build it\".",
+  "keeper": "cl-2.aws.conductor@dinis",
+  "folder": "requests/2026-12-07__aws (b.factory)",
+  "design": "design.b@SovereignWebsite.dinis"
+}
