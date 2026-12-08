@@ -1,5 +1,5 @@
 {
-  "about": "Every version of each managed seed file the IaC has seeded (git blob ids). build/managed.mjs. .github/workflows/signers.yml is listed (not refreshed by Org apply) so a home can check its Signers runs were Factory-made.",
+  "about": "Every version of each managed seed file the IaC has seeded (git blob ids). build/managed.mjs.",
   "versions": {
     ".github/ci/signers.mjs": [
       "641d29b8f0ac4eac6714a005ddd05b67802fc981",
@@ -40,6 +40,10 @@
     ".github/workflows/signers.yml": [
       "3cb07a834e53c764816add46e6e1af768314893f",
       "c73965be058a0ee9d0d704f28235029df003769b"
+    ],
+    ".github/ci/share-check.mjs": [
+      "b719ae8e3911c36e5ac6cd27965fd5ff97f7224d",
+      "d326d9f88951b38d341a3599c989cbda170a55df"
     ]
   }
 }

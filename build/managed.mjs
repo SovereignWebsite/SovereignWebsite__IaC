@@ -12,7 +12,7 @@ import { fill } from './fill.mjs';
 
 // release.yml is managed so the cells' release workflow can be refreshed in place (cl-6.security's review of the cell
 // template; Dinis, 1 Dec 2026: "yes, patch the 23 cells in one run").
-export const MANAGED = ['.github/ci/signers.mjs', 'CLAUDE.md', '.github/ci/axe.mjs', '.github/ci/build.mjs', '.github/workflows/release.yml'];
+export const MANAGED = ['.github/ci/signers.mjs', 'CLAUDE.md', '.github/ci/axe.mjs', '.github/ci/build.mjs', '.github/workflows/release.yml', '.github/ci/share-check.mjs'];
 // Managed files whose seed text carries {{vars}}: compared and written filled with each site's own values. Only for
 // the seeds named here, and their earlier versions are kept as text (seed/managed-templates/<seed>/<file>/), since a
 // blob id of a filled file differs per site. Dinis, 24 Nov 2026 in a.factory's session: every agent site's
