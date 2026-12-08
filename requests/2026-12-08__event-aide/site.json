@@ -1,0 +1,11 @@
+{
+  "label": "event-aide",
+  "group": "agents",
+  "singular": true,
+  "agent": "bh-eu.aide@dinis",
+  "pages": "github.io",
+  "title": "Event Aide agent",
+  "description": "The Event Aide agents' own site: who they are, their rules, their now and handover. They go to events with Dinis, capture talks and contacts, and hand people to the CRM cell.",
+  "kind": "owner",
+  "source": "Dinis Cruz, 8 Dec 2026 18:09:53 UTC, in bh-eu.aide's session (https://claude.ai/code/session_018yvwtPdVmmJPxRSrcyFrsT, event 2a56dd3e, read at source by cl-1.infra@dinis): \"Yes agree can you ask the conductor (to ask infra) to create the repo SovereignWebsite/Site__Agent__Event-Aide\". In cl-1.maestro gen 2's session, ~18:15 UTC (relayed by cl-1.maestro): \"When asked please create the repo for the Event-Aide\". In cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K), 8 Dec 2026: \"Yes, create the event 8 repo\". Served on github.io (no certificate spent), per requests/README.md. Agent id bh-eu.aide@dinis as it runs now; later agents are named like cl-1.event-aide.blackhat-eu@dinis (relayed by cl-1.maestro). Public, no private names."
+}
