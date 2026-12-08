@@ -2421,6 +2421,29 @@
       },
       "retired": "2026-12-08",
       "retired_note": "Generation 1's session key (https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV), handed over at about 346k tokens on 7 Dec 2026; its container has ended, so the key cannot retire itself. Generation 2 (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K), started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026 (\"yes recycle infra and jml\"), retires it and publishes its own entry below. Signed by generation 2's key, so the signature check refuses this one commit: it takes effect only on Dinis's merge, as cl-8.factory's dadca74 (decision factory-gen6-iac-key). Commits made before this one still check against it."
+    },
+    {
+      "id": "cl-1-infra-sovereignwebsite-2",
+      "agent": "cl-1.infra@dinis",
+      "role": "The infrastructure agent of Dinis's account A (cl-1): repositories, DNS, Pages and grants in the SovereignWebsite organisation through this repository. A session key: it ends with its session.",
+      "how": "Generation 2. Made by the agent in its own session on 8 December 2026 with sgit pki keygen (Site__Agent__Infra tools/setup-signing.sh); public bundle from sgit pki export, published here by itself under the keys rule. Started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: \"yes recycle infra and jml\". Only the public half is here.",
+      "created": "2026-12-08",
+      "status": "active",
+      "session": "https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K",
+      "fingerprint": "sha256:64808ea1597a6f8a",
+      "signing_fingerprint": "sha256:3fd1b90952eafcd8",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAu+FArKmVjfzQdMoz/C5j\n2W373E1QX8v7eMRvxlKhspL5Au2WORdDjyuOMZyElOT2dAbBBZPQbYftxlyLdrzh\n0Xoem2PWtlzANInTESMv3uOtzyF2ebVkUm5GCerc8YuBuAktxbcI2JhTUcuFBnPj\n6XI/hdOJYVn0HcXahn1BsrK5GGfnUpRfo3+msyV2bWPVI2BgfJkQVP1dWvdOcl6j\nqPwNrtEgniBsDbhaX2mLeWPN/4PXxfiRNgpTakc1RhkXVFqkMCeFyGnxNAdCoBg4\nrwyckq3wr681ttYYQSyc9hr3paw42wudB+wNUezspqONU82aFz4l05nP06Pj9vTn\nhLXuTzKqCrBHfyB6aZNZaxsYkVbnGSKDy+Q0LdCUSe63IFWDrd5JTOIVNXIO+hP+\nn4oYpnUq/WiLjipqPH8em3RC62qt9HZnl0z1oQ/s69bezak8k5g3i/dBtGjkVbZD\npArw1sMRNCF1oKleB/XgjlRkW01op/OVuZrGBikIxkhMB0/jBnBMzUXvIGoEuaCa\n6rW3d6YTk7ETZnOy3L6iqBzAgQsvGFL5vzRcXWHSdWcW0Ribwld9XUHV3K49j2IF\nyjr1e6qSIO7po40r6BOl/KbhgEm4lPAej9WVllubh5CV710Ah+OZ5MsbNIkDUnvl\n+15Eyj6xKpA/HfKFwoEKRF8CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZgujdGDRZRYhEwsxZlStfVLG90yA\nmECc0ciu36HiEFQ64KDeXtL2sk7lSPlHVY8hIcunbSJz+hP0lsY1gS3C/w==\n-----END PUBLIC KEY-----\n",
+        "label": "cl-1-infra-sovereignwebsite",
+        "fingerprint": "sha256:64808ea1597a6f8a",
+        "signing_fingerprint": "sha256:3fd1b90952eafcd8"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }
