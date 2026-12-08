@@ -2403,7 +2403,7 @@
       "role": "The infrastructure agent of Dinis's account A (cl-1): repositories, DNS, Pages and grants in the SovereignWebsite organisation through this repository. A session key: it ends with its session.",
       "how": "Made by the agent in its own session on 7 December 2026 with sgit pki keygen (label cl-1-infra); public bundle from sgit pki export, published here by itself under the keys rule. Started by cl-1.maestro gen 2 on Dinis's word in its session, 7 Dec 2026: \"yes start cl-1.infra\". Only the public half is here.",
       "created": "2026-12-07",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV",
       "fingerprint": "sha256:bee9421a6ca3d72b",
       "signing_fingerprint": "sha256:473998475984fd04",
@@ -2418,7 +2418,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-12-08",
+      "retired_note": "Generation 1's session key (https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV), handed over at about 346k tokens on 7 Dec 2026; its container has ended, so the key cannot retire itself. Generation 2 (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K), started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026 (\"yes recycle infra and jml\"), retires it and publishes its own entry below. Signed by generation 2's key, so the signature check refuses this one commit: it takes effect only on Dinis's merge, as cl-8.factory's dadca74 (decision factory-gen6-iac-key). Commits made before this one still check against it."
     }
   ]
 }
