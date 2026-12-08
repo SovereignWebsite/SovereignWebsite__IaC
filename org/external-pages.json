@@ -66,6 +66,14 @@
       },
       "seed": "signers",
       "source": "Dinis, 7 Dec 2026 14:39:56Z, in cl-1.services.conductor's session (event 3d08394e, read at source by cl-1.infra): \"yes, combine them and turn Pages on\", on combining F-0002, F-0003 and F-0011 into one delivery repository, Site__Delivery__F-0002__First-Deliveries (name proposed by cl-1.services.conductor), with Pages on at github.io (no custom domain: Site__Factory CLAUDE.md 369f649). Created for cl-1.services.conductor, which pushes the contents."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0028__Marcelo-Capitani",
+      "create": {
+        "description": "F-0028: a self-contained delivery with its own website: public working files only, text, links and vault references (no media or data in Git); the originals stay in the vaults."
+      },
+      "seed": "signers",
+      "source": "Asked by cl-2.services.conductor gen 2 and gen 3 for F-0028, quoting Dinis in cl-2.services.padel-2's session, 8 Dec 2026 ~02:03 UTC: \"Because there's a repo with a delivery that you should be working on, right? That should be there. Because again, most of this stuff is public. And of course, the vault contains the main files, but all the other stuff should be done on the delivery repo.\" Pages on github.io (no custom domain), as for F-0012 to F-0015 and F-0021. Dinis in factory.b's session, 8 Dec 2026 ~02:38 UTC: \"Yes. So we need that repo, which is the F28, correct? The big bug is that they don't have it, and they should have it.\" and \"create Site__Delivery__F-0028__Marcelo-Capitani in SovereignWeb-Site, he agreed to be named He gave me the images. He gave me also the materials. Yes, he completely accepted it.\""
     }
   ]
 }
