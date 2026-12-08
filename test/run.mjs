@@ -504,6 +504,15 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.equal(res.checked, 5); assert.deepEqual(res.ok.map((s) => s.slice(0, 7)), [good.slice(0, 7)], 'a published key passes');
   assert.deepEqual(res.refused.map((s) => s.slice(0, 7)).sort(), [early.slice(0, 7), anon.slice(0, 7)].sort(), 'an unpublished key and an unverified commit are refused');
   assert.equal(res.people.length, 1, "a person's verified commit is listed"); assert.equal(res.overrides.length, 1, 'an owner override is listed, not refused');
+  // Infra overrides (org/signer-overrides.json): a named commit for this repository passes; others and other repositories do not.
+  { const S = await import('../seed/site-template/.github/ci/signers.mjs');
+    const f = `${d}/overrides.json`; fs.writeFileSync(f, JSON.stringify({ overrides: [{ repo: 'O/R', commit: early, reason: 'signed before its key was published' }, { repo: 'O/Other', commit: anon }] }));
+    process.env.SIGNERS_OVERRIDES_FILE = f; const infra = await S.readOverrides('O/R'); delete process.env.SIGNERS_OVERRIDES_FILE;
+    assert.equal(infra.size, 1, 'only this repository\'s overrides are read');
+    const ri = await checkSigners({ cwd: r, before: base, after: ov, keys: [A], personVerified: async (sha) => ({ verified: sha === person, login: 'owner', type: 'User' }), infra });
+    assert.deepEqual(ri.refused.map((s) => s.slice(0, 7)), [anon.slice(0, 7)], 'an infra override lets its named commit through; an override for another repository does not');
+    assert.equal(ri.overrides.length, 2, 'the infra override is listed with the owner override');
+    assert.equal((await S.readOverrides(undefined)).size, 0, 'no repository: nothing is overridden'); }
   assert.equal((await checkSigners({ cwd: r, before: 'f'.repeat(40), after: good, keys: [A], personVerified: async () => null })).checked, 1, 'an unknown old head (a force push) checks only the new head');
   { fs.mkdirSync(`${r}/.github/ci`, { recursive: true }); fs.writeFileSync(`${r}/.github/ci/people.json`, JSON.stringify({ people: ['Owner'] })); git('add', '-A'); git('-c', 'commit.gpgsign=false', 'commit', '-q', '-m', 'the site names its owner');
     const head0 = git('rev-parse', 'HEAD'); const own = c(null, 'the owner\'s own Claude, under the owner\'s account', 'claude');

@@ -1,0 +1,12 @@
+{
+  "about": "Commits the infra agents accept by name when they can never pass a site's signer check and its history cannot be rewritten. Read only by .github/ci/signers.mjs in each site's deploy (readOverrides), for that site's own repository. Only the infra agents may change org/ (policy/abp.json). Dinis Cruz, 8 Dec 2026 01:18 UTC, in b.maestro's session (https://claude.ai/code/session_01Kw9UwDArLLMyJmn7bdzhqF): \"So then the infrastructure needs to fix this and override it and remove that check. But only the infrastructure should be making these changes. In fact, we talked about this before, where the idea is for the infrastructure to have the ability to fix this, but just from them, and also from the CI pipeline.\"",
+  "overrides": [
+    {
+      "repo": "SovereignWebsite/Site__Agent__GCP",
+      "commit": "0c7dc6cb9db530a18d146be65fe7c08b644cefc4",
+      "reason": "The repository's first commit, by maestro.b@account-b.dinis, signed before that key was published (published later in e0ff100, alone, signed by the same key). Verified by b.maestro with ssh-keygen against site/keys/maestro.b.json.",
+      "by": "factory.b@SovereignWebsite.dinis (cl-2's infra)",
+      "date": "2026-12-08"
+    }
+  ]
+}
