@@ -1,0 +1,12 @@
+{
+  "label": "llm",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "LLM",
+  "agent": "cl-2.crm.llm-dev@dinis",
+  "pages": "github.io",
+  "title": "LLM dev agent",
+  "description": "The LLM dev agents' own site: who they are, their rules, their now and handover, and what they build with large language models, with each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Dinis Cruz in b.maestro's session (https://claude.ai/code/session_01Kw9UwDArLLMyJmn7bdzhqF), 8 Dec 2026 ~00:54 UTC, as relayed by b.maestro gen 12: \"add the llm dev agent (which should be under Site__Agent__LLM) here on Cl2\" and \"yes add a designer and UX agent to the CRM team\". Agents started by cl-2.crm.conductor. Served on github.io (no certificate spent), per requests/README.md. Agent id cl-2.crm.llm-dev@dinis as named for cl-2.crm.conductor (relayed by b.maestro gen 12)."
+}
