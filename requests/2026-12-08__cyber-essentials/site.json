@@ -1,0 +1,12 @@
+{
+  "label": "cyber-essentials",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Cyber-Essentials",
+  "agent": "b.cyber-essentials@SovereignWebsite.dinis",
+  "pages": "github.io",
+  "title": "Cyber Essentials agent",
+  "description": "The Cyber Essentials agent's own site: who it is, its rules, its now and handover, for the UK Cyber Essentials cell and standards site, with each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Dinis Cruz to b.cyber-essentials (https://claude.ai/code/session_01Kw9UwFHAPqhPxFKNShwLpz), 7 Dec 2026, as relayed: \"you're missing an agent for you. So you need to ask infrastructure to create an agent repo for you, which should be the US Cyber Essentials agent fundamentally.\" (b.cyber-essentials reads US as the UK scheme it works on.) Dinis Cruz in factory.b's session (cl-2's infra), 8 Dec 2026 ~00:27 UTC: \"And yes, create the agent repository for the Cyber Essentials.\" Served on github.io (no certificate spent), per requests/README.md."
+}

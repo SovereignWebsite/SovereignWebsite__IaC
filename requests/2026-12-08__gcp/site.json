@@ -1,0 +1,12 @@
+{
+  "label": "gcp",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "GCP",
+  "agent": "cl-2.gcp@dinis",
+  "pages": "github.io",
+  "title": "GCP",
+  "description": "The GCP agents' own site: who they are, their rules, their now and handover, and what they have built on Google Cloud, with each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Adopts SovereignWebsite/Site__Agent__GCP, created by b.maestro gen 12 on 7 Dec 2026 23:54 UTC outside the IaC. Dinis Cruz in b.maestro's session (https://claude.ai/code/session_01Kw9UwDArLLMyJmn7bdzhqF), 8 Dec 2026 00:24 UTC, as relayed: \"keep it, have infra adopt it and make it public\". Dinis Cruz in factory.b's session (cl-2's infra), 8 Dec 2026 ~00:27 UTC: \"I've made it public, the GCP. So can you manage it? But yes, adopt it.\" Served on github.io (no certificate spent), per requests/README.md."
+}
