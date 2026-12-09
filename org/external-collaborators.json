@@ -54,6 +54,12 @@
       "user": "riskmandate-agent",
       "permission": "push",
       "source": "Dinis, 7 Dec 2026, in cl-4.infra's session: \"yes, give account C push on F-0021 too\". Account C pushes as riskmandate-agent."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0028__Marcelo-Capitani",
+      "user": "riskmandate-agent",
+      "permission": "push",
+      "source": "Dinis, 9 Dec 2026 16:10 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"Yes to the three\" (the first being account B push on F-0028). Account B pushes as riskmandate-agent (read by cl-2.services.conductor gen 3)."
     }
   ]
 }

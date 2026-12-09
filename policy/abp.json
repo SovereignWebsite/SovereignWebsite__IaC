@@ -510,6 +510,11 @@
             "repository": "SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation",
             "user": "riskmandate-agent",
             "permission": "push"
+          },
+          {
+            "repository": "SovereignWeb-Site/Site__Delivery__F-0028__Marcelo-Capitani",
+            "user": "riskmandate-agent",
+            "permission": "push"
           }
         ]
       },
