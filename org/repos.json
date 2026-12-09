@@ -29,7 +29,8 @@
     "AgileCell__Video__Web-Summit-Galaxy",
     "Site__Agent__GCP",
     "Site__Agent__Cyber-Essentials",
-    "Site__Tool__CRM"
+    "Site__Tool__CRM",
+    "Site__Licences-To-Operate"
   ],
   "defaults": {
     "visibility": "public",

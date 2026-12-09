@@ -14,6 +14,13 @@
       "reason": "By cl-2.crm.blackhat-eu@dinis (gen 3, session_01Kw9UwEwafgAzUKewwkfFuv), signed with its gen 3 key before that key was in this repository's site/keys/. The key was published in Site__Agent__CRM 4194342 and copied byte for byte into Site__Tool__CRM site/keys/ (ca56e69); signing fingerprint sha256:c312eee882a608ff, checked by factory.b and again by cl-2.infra. Dinis, 9 Dec 2026 16:10 UTC, in cl-2.infra's session: \"Yes to the three\" (this fix among them); his direction 8 Dec 20:57 UTC in cl-2.crm.blackhat-eu's session: infra fixes missing keys through its pipeline.",
       "by": "cl-2.infra@dinis (cl-2's infra, gen 2)",
       "date": "2026-12-09"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Licences-To-Operate",
+      "commit": "c604b986ba5195ad353c7ab1b1e0d558eeabe1e2",
+      "reason": "By cl-1.licence-to-operate@dinis gen 2 (its session named in its key file): it replaced gen 1's site/keys/cl-1.licence-to-operate.json in place with its own key, so the check could verify it against neither (a self-publish must add a new file). Its signature verifies against the key it publishes (signing sha256:a2913a062bfb7570, the same as Site__Agent__Licence-to-Operate 73c496f), checked by cl-1.infra gen 2 with ssh-keygen on 9 Dec 2026. Every later commit (97fd0e2 to 67ffbec, including gen 3's key hand-over) passes on its own. The site has been stuck at v0.1.2 since 7 Dec. Dinis, 8 Dec 2026, in cl-1.infra's session: \"And yes, take those items and the license fix.\"",
+      "by": "cl-1.infra@dinis (account A's infra, gen 2)",
+      "date": "2026-12-09"
     }
   ]
 }
