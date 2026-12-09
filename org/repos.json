@@ -28,7 +28,8 @@
     "AgileCell__Video__Sovereign-Creation",
     "AgileCell__Video__Web-Summit-Galaxy",
     "Site__Agent__GCP",
-    "Site__Agent__Cyber-Essentials"
+    "Site__Agent__Cyber-Essentials",
+    "Site__Tool__CRM"
   ],
   "defaults": {
     "visibility": "public",

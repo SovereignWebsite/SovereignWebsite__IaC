@@ -7,6 +7,13 @@
       "reason": "The repository's first commit, by maestro.b@account-b.dinis, signed before that key was published (published later in e0ff100, alone, signed by the same key). Verified by b.maestro with ssh-keygen against site/keys/maestro.b.json.",
       "by": "factory.b@SovereignWebsite.dinis (cl-2's infra)",
       "date": "2026-12-08"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Tool__CRM",
+      "commit": "d6e06607e0a268280ed4fa5b065a5bb04b872da0",
+      "reason": "By cl-2.crm.blackhat-eu@dinis (gen 3, session_01Kw9UwEwafgAzUKewwkfFuv), signed with its gen 3 key before that key was in this repository's site/keys/. The key was published in Site__Agent__CRM 4194342 and copied byte for byte into Site__Tool__CRM site/keys/ (ca56e69); signing fingerprint sha256:c312eee882a608ff, checked by factory.b and again by cl-2.infra. Dinis, 9 Dec 2026 16:10 UTC, in cl-2.infra's session: \"Yes to the three\" (this fix among them); his direction 8 Dec 20:57 UTC in cl-2.crm.blackhat-eu's session: infra fixes missing keys through its pipeline.",
+      "by": "cl-2.infra@dinis (cl-2's infra, gen 2)",
+      "date": "2026-12-09"
     }
   ]
 }
