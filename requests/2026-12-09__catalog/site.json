@@ -1,0 +1,11 @@
+{
+  "label": "catalog",
+  "group": "services",
+  "title": "Service catalogue",
+  "description": "The catalogue of the services we offer: what each one is, who it is for and how it is delivered, kept by the catalogue agent.",
+  "kind": "owner",
+  "keeper": "cl-2.services.catalog@dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "maintainer": "cl-2.services.conductor@dinis",
+  "source": "Dinis Cruz, 9 Dec 2026 16:03 UTC, in cl-2.infra@dinis's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"infra: add the compaction hooks to JML, Accountant and the other six, and create Site__Services__Catalog and Site__Agent__Catalog for the services catalog agent\". Earlier, in b.maestro gen 14's session (relayed by b.maestro, 16:03 UTC): \"The service catalog needs its own repository because it needs its own agent.\" Keeper cl-2.services.catalog@dinis, a child of cl-2.services.conductor, as b.maestro proposed."
+}
