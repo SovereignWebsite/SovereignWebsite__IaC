@@ -1,0 +1,10 @@
+{
+  "label": "devin",
+  "group": "platform",
+  "title": "Devin",
+  "description": "What Devin (devin.ai) offers, how its tools work and how they could fit our agents, from its public material. An unofficial site, not made or endorsed by Cognition.",
+  "kind": "owner",
+  "keeper": "cl-2.devin.research@dinis",
+  "design": "design.b@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, in b.maestro gen 14's session, 9 Dec 2026 15:58 UTC: \"Yes, it's https://devin.ai\"; keeper and design named by b.maestro gen 14 at 16:00 UTC. Dinis, 9 Dec 2026 16:10 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"Yes to the three\" (the Devin site among them)."
+}
