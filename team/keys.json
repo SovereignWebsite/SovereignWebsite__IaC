@@ -2444,6 +2444,29 @@
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       }
+    },
+    {
+      "id": "cl-2-infra-sovereignwebsite",
+      "agent": "cl-2.infra@dinis",
+      "role": "The infrastructure agent of Dinis's account B (cl-2): repositories, DNS, Pages and grants in the SovereignWebsite organisation through this repository. A session key: it ends with its session.",
+      "how": "Generation 2. Made by the agent in its own session on 9 December 2026 with sgit pki keygen (Site__Agent__Infra tools/setup-signing.sh); public bundle from sgit pki export, published here by itself under the keys rule. Started by b.maestro gen 14 at generation 1 (factory.b@SovereignWebsite.dinis) recycling. Only the public half is here.",
+      "created": "2026-12-09",
+      "status": "active",
+      "session": "https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY",
+      "fingerprint": "sha256:08d2a486363b61e7",
+      "signing_fingerprint": "sha256:a519076ced252b5e",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwTbe8lB2IcOCn56bN1C9\nhFYH3mCo8JAI6j7QHa1/vjvbKKmyqGZ0s+R9UfCkNE6on7ct3VYWY05POP04I3qk\nsvmwm5vYR35/PUHT73G8pWbD4uvzVBtw8Drv6OXDiZ7la022NgNaNNGpAnv6+IdI\nZ3PINm6U6jiMhY1HQLW9C9P6a7q91eFYCiwaWla+xmWa+NTOtv1HirY/aXIwp3sk\ndOTtfQPnnvvv0Gu4yUKcYXMkIpBUu9fEDjGikq5lpfmSMYcMJeuZCzNEuNwQzuhV\npxztomPUuNrir4vF0LZeDoBZe/L13D/yXLkB/acDf7andTiGFNKNr0kwQmUSS90e\nfA5TC2YpsD4vMFHfgt8LTWN6a0I+GGuO0xvqzqL1OGSY+U3b68xkZMA1Cjc1hkpn\nulQiy5gCvGLRdDERkPzZhcuWY5VBwT8ObtWKi/hWU+ScAlydrBnrdjNShyKB1wkJ\nzli2mEafouGEs9uuFuT75brlMPbyh+jtjlVjU8BRMN1jAbnd08D1pV5uWXNnRF0/\nc309VE8G2WR2QXkEy6am1+Z1LJr72t7WkJRzIWP3Py84B/yCKkz0fRP1HZGiXm0K\nhLbLXL4pfoJFf/wxGvf4YTLY86YN0FWRZcZk5gazpAhHcfKubon6/pgWcYVL1rYi\neIPUxhv3wz+oA7Y8Qzg67VMCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETU7S69JAjU/5/NmHt9R5Dl5VmFWb\n8hHidUme+ywlSwKBAgOJiVI0GgL2pzQOAAH7EEhouj63Jn8ZkfNzHaLY2g==\n-----END PUBLIC KEY-----\n",
+        "label": "cl-2-infra-sovereignwebsite",
+        "fingerprint": "sha256:08d2a486363b61e7",
+        "signing_fingerprint": "sha256:a519076ced252b5e"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      }
     }
   ]
 }

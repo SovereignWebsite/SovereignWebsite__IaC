@@ -354,6 +354,38 @@
       ],
       "source": "Dinis Cruz in cl-8.factory's session (https://claude.ai/code/session_015gaHddopy7Uj8n2ps4xuff), 3 Dec 2026 ~14:55 UTC: \"Can't you add the policy? I authorize you to.\" Started by cl-8.maestro at Dinis's word in its session (https://claude.ai/code/session_015gaHdcBLUVvLxR1NVuC3P6, ~14:42 UTC, as relayed): \"you need to create a factory agent here\". The cl-8 (core account) twin of a.factory, limited to requests, cl-8's key entries and its own status. Takes effect only on Dinis's merge.",
       "keys_scope": "In team/keys.json cl-8.factory publishes and retires only its own entry and cl-8's (agents named cl-8.<role>@dinis), each retire only on Dinis's word or a decisions record."
+    },
+    "cl-2.infra@dinis": {
+      "session": "https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY",
+      "may_change": [
+        ".github/**",
+        "build/**",
+        "test/**",
+        "org/**",
+        "seed/**",
+        "docs/aws-oidc.md",
+        ".gitignore",
+        "policy/**",
+        "requests/**",
+        "keys/**"
+      ],
+      "needs_dinis_merge": [
+        "policy/**",
+        ".github/**",
+        "build/**",
+        "org/**",
+        "seed/**",
+        "requests/**"
+      ],
+      "branches": [
+        "dev"
+      ],
+      "never": [
+        "push to main",
+        "print or commit a key or token",
+        "name a private prospect"
+      ],
+      "source": "Account B's infra, generation 2 of factory.b@SovereignWebsite.dinis (whose entry stays until Dinis retires it), started by b.maestro gen 14. The same paths as cl-4.infra@dinis. Dinis, 9 Dec 2026 16:03 UTC in this session: \"infra: add the compaction hooks to JML, Accountant and the other six, and create Site__Services__Catalog and Site__Agent__Catalog for the services catalog agent\"."
     }
   },
   "pipelines": {
