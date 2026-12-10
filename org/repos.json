@@ -30,7 +30,11 @@
     "Site__Agent__GCP",
     "Site__Agent__Cyber-Essentials",
     "Site__Tool__CRM",
-    "Site__Licences-To-Operate"
+    "Site__Licences-To-Operate",
+    "Site__Agent__Audience-Panel",
+    "Site__Agent__WebGL",
+    "AgileCell__Studio__Workshop",
+    "Site__Agent__Conductor"
   ],
   "defaults": {
     "visibility": "public",

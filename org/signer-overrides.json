@@ -21,6 +21,461 @@
       "reason": "By cl-1.licence-to-operate@dinis gen 2 (its session named in its key file): it replaced gen 1's site/keys/cl-1.licence-to-operate.json in place with its own key, so the check could verify it against neither (a self-publish must add a new file). Its signature verifies against the key it publishes (signing sha256:a2913a062bfb7570, the same as Site__Agent__Licence-to-Operate 73c496f), checked by cl-1.infra gen 2 with ssh-keygen on 9 Dec 2026. Every later commit (97fd0e2 to 67ffbec, including gen 3's key hand-over) passes on its own. The site has been stuck at v0.1.2 since 7 Dec. Dinis, 8 Dec 2026, in cl-1.infra's session: \"And yes, take those items and the license fix.\"",
       "by": "cl-1.infra@dinis (account A's infra, gen 2)",
       "date": "2026-12-09"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "ea801e7029f6010d94ec9bfdc91fe7e4bb129d13",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "8818f5d4ab0fad2023c0f426ae0c8b86c0c62c93",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "3b0881bfb59ea0b27f358b1ce17207f8a5b586aa",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "f3a1eeb3f2ce7971ecce92a981dbd93621e66fdc",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "975210998a7262fa922a965a1d45016c53da4139",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "a6cc4178df41447696f9e82add368e55a261a246",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "1bfc7be53481d39ca34f117c04e11f320321879c",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "6d55acac8ec3aa65888b7c140ff591d4a60523a1",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "c48f6a2cee097237dca6be054c30a3cc58083999",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Audience-Panel",
+      "commit": "65eaa97a4e33ba8b286c50b872d11034adc5b32d",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Audience-Panel",
+      "commit": "570670eb8c09e887cb5ab4cd0c129dac3d78fd97",
+      "reason": "cl-4.production-office.audience-panel@dinis signed with its own key (signing sha256:01294534352635bd) published under the name without @dinis, which the check cannot read; the agent's content, no other change. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0012__Bookvault",
+      "commit": "522cba4cc2b4fa01ff08a2a587deb54a09933cf7",
+      "reason": "cl-4.services.pipeline@dinis's first key commit, signed by the container's default signer instead of its own key (recorded in the repository's SIGNING.md, 6a6b7c4).",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0012__Bookvault",
+      "commit": "a0da4ea2d3d1b248cf4f59dfbd31d4a82dd5d695",
+      "reason": "cl-4.services.pipeline@dinis moving F-0012 in from Site__Factory 7eb2494, signed by the container's default signer (SIGNING.md, 6a6b7c4).",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0012__Bookvault",
+      "commit": "26046babce089154d2cf6e6f0b6cdbef32c0b87e",
+      "reason": "cl-4.services.pipeline@dinis published its key at site/keys/ together with a README edit, so the self-publish rule (key file alone) did not apply.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__WebGL",
+      "commit": "79497d8730dae48f5813c22c678b36bc9aaaeade",
+      "reason": "Signed by cl-4.webgl@dinis's own key with Agent: cl-4.webgl@dinis, but a Claude-Session trailer naming cl-4.services.conductor's session (a typing error, recorded in 260447c).",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+      "commit": "30f6206b2ecf2d151396fcce5cc5401cc8ba0400",
+      "reason": "Signed by cl-4.workshop.editor@dinis's own key with Agent: cl-4.workshop.editor@dinis, but a Claude-Session trailer naming cl-4.services.conductor's session; one log line in productions/black-hat/final/now.md. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Workshop",
+      "commit": "33da5eb2fa2af1c6d530fec749c7a5de955892af",
+      "reason": "Signed by cl-4.workshop.editor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; one log line in productions/black-hat/final/now.md. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "0ad7588c54c4df1ad0aac260709126e568afc4d9",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "1f648bc101fa73a09a6ecedd0fafc68f56dfe0c5",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "25f80a68c0a908214306f081477b6ea4c03c5ecb",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "278f20b89e97b969e99a0a8f5acac45510d628d3",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "29a0784a9a5af23f6ba0e55f282d9c9850df6692",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "2bdd4ea82029298c1ab9d0ed08cb7fb877e729ae",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "3076a25c42a5cfb35d239dd7beac9beafa909cd9",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "347025569a88892bafc6714952a576dc19c70dab",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "36ca314f6d3d973677e43c92fb5f89b2a800e370",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "3a00273bc3e5749401f1bf8a3e17e51cce4e2c61",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "3c73a7184a92e7033d69f1f566e797858de9810c",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "3cf54fde757666c7d04580bc83de36aea491f088",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "3d588435e6cb524a388baa74176e75173a67109e",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "43e384fea8eda04b5d09d184eb125821284e492a",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "45888fccdb0ea78311a9ec084bb553cba538fe78",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "5579562c49897b7708e2df90e227321728fa3ada",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "5751c9961a9a8bfc85c0998fcaf7d08dfe84a3c8",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "5cf1373c28d5674483572a11ab5300b29a51d5e3",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "680842ebd194e1fcc89e181fcfd80dddf55335e9",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "6cfebdad1b88d2733df31ba3f50d35c0fea3deb8",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "6e59400e572149a951f83280470bf5da16d9ed55",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "7c2a7dfe45f4e902b0bd7ec4fc9e90c785df504e",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "7c66034bdb10f06c25c8972b39ac899f3dbf0d21",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "7f53a9d602f52b476fc461ec93b6015efdf1ee0a",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "8780d22d4ea4ae6b2adfe729808c9240c7f9c1e2",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "8b94b6adae65f7d6dacf1444d5465b02bf7e584d",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "8cd046860f8e3f8cad5d8ca413cadd48205c5aa1",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "8d42c0486edfef16985a6a2a11a7d1f9c401b7ee",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "8fe33fddc1b755bd15b436230943bd1d7f5fdb7b",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "9000a5eaf5a81aa707fa15dd505aade47b00da02",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "a019cb5c8981a8693125e5bc65e84954a7d7d288",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "a448a669a9ba6d4ca37f35c9be93a360a9585c53",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "a75ff48630a8b1a58a5a62dc4a7dfbc799ec1206",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "b36be2c4ef5e04d9e83633335d80fcb717d5af91",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "ba3a88c743d12bb5b6afaee107d13127722e5d9f",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "beff926a248eb1f48fba68e35ac3e40c69936602",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "c57a9dbb7c0f2e9a19a6a5e6c4ac30e1edbc0f80",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "c5ef9cf426e66873e18466386cdb9e06e254b082",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "c7aebaeacdbb28c038e90308fe25ca153f5d193c",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "d2a3b5165b7bd05106d864428a4be5b763acf372",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "db7e7a9063714193f6919d754642ccb270f34426",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "e241818cfdaed20d7fce3016b98560abfbe3703a",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "e2c47714105bddda706f0434b59a1bcb601ddbd4",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "e37c65165c4e40c5890a803aedd39e63f7c7b04a",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "e7d420e9498817b19036ffb8b59d06bec1ee4c62",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "eb05c2bb6c2b6f07095b75326d28fc8924611acf",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "f39d22d7cef1f947a86124d075039673ead359e4",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Conductor",
+      "commit": "fe0aac9ab93f4a46c96f61f312dc97acca6cdcad",
+      "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-10"
     }
   ]
 }
