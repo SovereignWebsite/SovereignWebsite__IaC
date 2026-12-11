@@ -115,6 +115,22 @@
       },
       "seed": "signers",
       "source": "Dinis Cruz, 10 Dec 2026 17:54:04Z, in writer-15's session (event b10eb229, read at source by cl-1.infra): \"Of course, you can name the company. That's fine. That's the point, right? We are working together ... And and ask the factory to start the project for that. So the delivery for us to work on that\". cl-1.decisions decision a), Site__Agent__Decisions 11e8bc4 (2026-12-10__f-0032-start-maker-and-repository). Request: Site__Factory requests/F-0032 (108e8ac, scope 6f8539d). Asked by cl-1.services.conductor gen 2, 10 Dec 2026. Pages on github.io (no custom domain), as F-0002. Contents pushed by cl-1.services.conductor and its maker cl-1.services.refund-desk@dinis. Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes to all five\" (this one among them)."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0035__Secure-File-Transfer",
+      "create": {
+        "description": "F-0035: an industry review of secure file transfer: the market now, in six months and a year, AI's impact, and an opinionated view."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 11 Dec 2026 16:28:34Z, in cl-1.maestro gen 2's session (event 40893cc4, read at source by cl-1.infra): \"let's use the industry of secure file transfer, and let's compare our offering of secure send and the multiple options that we have ... and we create an example\". cl-1.decisions b), Site__Agent__Decisions 191e813. Request: Site__Factory requests/F-0035 (2831865). Asked by cl-1.services.conductor gen 2. Pages on github.io, as F-0032. Contents pushed by cl-1.services.conductor and its maker cl-1.services.industry-review@dinis. Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes create those repos\"."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0036__Predictions-2027",
+      "create": {
+        "description": "F-0036: Predictions 2027, its materials and the site rendered from its vault."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 11 Dec 2026 20:56:51Z, in cl-1.newsroom.predictions-2027's session (event e092197a, read at source by cl-1.infra): \"you should have a delivery repo that is where you're going to put those materials. And that's where you're going to render the vault from\". Request: Site__Factory requests/F-0036 (39317fd). Asked by cl-1.services.conductor gen 2. Pages on github.io, as F-0032. Contents pushed by cl-1.newsroom.predictions-2027@dinis. Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes create those repos\"."
     }
   ]
 }
