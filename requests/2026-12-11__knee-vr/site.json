@@ -1,0 +1,14 @@
+{
+  "label": "knee-vr",
+  "group": "cells",
+  "provider": "education",
+  "repo_label": "Knee-VR",
+  "title": "Knee VR",
+  "description": "The cell building a website that uses virtual reality to help teach knee anatomy and care to students, with a partner: its board, backlog, decisions and pages.",
+  "kind": "owner",
+  "keeper": "cl-8.knee-vr.conductor@dinis",
+  "design": "cl-8.knee-vr.conductor@dinis",
+  "maintainer": "cl-8.maestro@dinis",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 11 Dec 2026 ~11:23 UTC, spoken in cl-8.maestro gen 15's session, as relayed by the maestro (verbatim in Site__Agent__Maestro e0581c8, starts/2026-12-11__knee-vr.conductor-gen1.md; not yet read at source by cl-8.infra): \"can you create a new agile cell that we're going to work with [the partner] ... a website that's going to use virtual reality to help to teach NEE [knee] students ... So if you create all the repos, create all the stuff, and then we take it from there.\" Public, no secrets in code (his standing rule). The partner is not named until he agrees. Design: the conductor until Dinis confirms a design agent for the cell."
+}
