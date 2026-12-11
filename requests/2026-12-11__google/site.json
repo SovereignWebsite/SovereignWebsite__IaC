@@ -1,0 +1,13 @@
+{
+  "label": "google",
+  "group": "cells",
+  "provider": "platform",
+  "repo_label": "Google",
+  "pages": "github.io",
+  "title": "Google Platform cell",
+  "description": "The Agile Cell for the Google Platform: its record (charter, map of the Google services we use, clean-up backlog, now.md) and the proof of concept of Google sign-up with no backend.",
+  "kind": "owner",
+  "keeper": "cl-1.google.conductor@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K), with a screenshot of the Google cell's state listing contacts.google.tool, appdata.google.tool and the Google platform cell as missing: \"you also should be receiving these to create\" and \"which is ok\". Keeper, description and shape (as AgileCell__Platform__AWS) from cl-1.google.conductor, 11 Dec 2026 14:27 UTC. github.io: records only, no OAuth origin. Design reviewer not named by Dinis: cl-1.design named by cl-1.infra, as in account A's other requests (the rules need one), open to change."
+}

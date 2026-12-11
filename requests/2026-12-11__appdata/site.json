@@ -1,0 +1,11 @@
+{
+  "label": "appdata",
+  "group": "tool",
+  "provider": "google",
+  "title": "Google Drive app data test",
+  "description": "A test page that checks how Google Drive's hidden app data folder behaves (per client or per project, storage quota, clean-up), for our own team first. Not affiliated with or endorsed by Google.",
+  "kind": "owner",
+  "keeper": "cl-1.google.tools@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K), with a screenshot of the Google cell's state listing contacts.google.tool, appdata.google.tool and the Google platform cell as missing: \"you also should be receiving these to create\" and \"which is ok\". Custom domain: it is an OAuth origin, and on github.io the origin would be shared by every Pages site of the organisation; Dinis decided the address in cl-1.gcp's session, 11 Dec 14:17 UTC (\"Decision: appdata.google.tool.sovereignweb.site stays\", recorded in Site__Agent__GCP 3cb091b; relayed by cl-1.google.conductor, not read first hand). Certificate budget checked first: 16 of 50 (Site__Agent__Infra cl-1/certs/ledger.json, 11 Dec 14:27 UTC). Keeper and description from cl-1.google.conductor; design named by cl-1.infra, as in account A's other requests."
+}
