@@ -1,0 +1,12 @@
+{
+  "label": "personal-assistant",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Personal-Assistant",
+  "agent": "cl-8.personal-assistant@dinis",
+  "title": "Personal Assistant agent",
+  "description": "The personal assistant agent's own site: who it is, its rules, its now and hand-over.",
+  "kind": "owner",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 11 Dec 2026 ~14:44 UTC, in cl-8.maestro gen 15's session, as relayed by the maestro (not yet read at source by cl-8.infra): \"also I think it is time (since I needed it and I think this will be a populate agent and AgileCell) can you create one for PA as in (Personal Assistant)\". Public, no secrets in code (his standing rule)."
+}
