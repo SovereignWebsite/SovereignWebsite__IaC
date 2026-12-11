@@ -1,0 +1,12 @@
+{
+  "label": "cloudflare",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Cloudflare",
+  "agent": "cl-8.cloudflare@dinis",
+  "title": "Cloudflare agent",
+  "description": "The Cloudflare agent's own site: who it is, its rules, its now and hand-over. Its findings reach the infrastructure as IaC requests.",
+  "kind": "owner",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 11 Dec 2026 ~14:49 to 14:50 UTC, in cl-8.maestro gen 15's session, as relayed by the maestro (not yet read at source by cl-8.infra): \"question do we have a cloudfront agent (like we have have for GCP) and if not please create one\", then \"sorry\" / \"my mistake\" / \"I meant CloudFlare\". Agent cl-8.cloudflare gen 1. Public, no secrets in code."
+}

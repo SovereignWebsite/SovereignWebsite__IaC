@@ -1,0 +1,14 @@
+{
+  "label": "personal-assistant",
+  "group": "cells",
+  "provider": "assistant",
+  "repo_label": "Personal-Assistant",
+  "title": "Personal Assistant",
+  "description": "The personal assistant cell: its board, backlog, decisions and pages. No private details of anyone are published here.",
+  "kind": "owner",
+  "keeper": "cl-8.personal-assistant@dinis",
+  "design": "cl-8.personal-assistant@dinis",
+  "maintainer": "cl-8.maestro@dinis",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 11 Dec 2026 14:41:01 UTC, in cl-8.maestro gen 15's session (event ea0b19f4, read at source by cl-8.infra gen 7): \"also I think it is time (since I needed it and I think this will be a populate agent and AgileCell) can you create one for PA as in (Personal Assistant)\". Public, no secrets in code (his standing rule). Design: the agent itself until Dinis names a design agent."
+}
