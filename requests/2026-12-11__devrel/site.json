@@ -1,0 +1,12 @@
+{
+  "label": "devrel",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "DevRel",
+  "agent": "cl-1.devrel@dinis",
+  "pages": "github.io",
+  "title": "DevRel agent",
+  "description": "The developer relations and community agents' own site: they keep every public repository well maintained, documented and easy to use.",
+  "kind": "owner",
+  "source": "Dinis Cruz, 11 Dec 2026 ~16:10 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"Yes go with DevRel\", to cl-1.maestro's proposal of Site__Agent__DevRel. Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes create those repos\". First agent cl-1.devrel@dinis. Served on github.io (no certificate spent)."
+}

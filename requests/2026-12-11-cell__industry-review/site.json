@@ -1,0 +1,13 @@
+{
+  "label": "industry-review",
+  "group": "cells",
+  "provider": "product",
+  "repo_label": "Industry-Review",
+  "pages": "github.io",
+  "title": "Industry review product cell",
+  "description": "The Agile Cell for the Industry review product: its record (charter, backlog, now.md), where the agents building and running the product coordinate.",
+  "kind": "owner",
+  "keeper": "cl-1.services.conductor@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 11 Dec 2026 ~16:28 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"can you create those two repositories? The template health check and the agile cell product health check? ... And actually, can you do the exact same thing for industry review?\". Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes create those repos\". Keeper as for the template (memo da4a143)."
+}

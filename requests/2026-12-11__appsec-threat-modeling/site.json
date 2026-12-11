@@ -1,0 +1,12 @@
+{
+  "label": "appsec-threat-modeling",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "AppSec-Threat-Modeling",
+  "agent": "cl-1.appsec.threat-modeling@dinis",
+  "pages": "github.io",
+  "title": "AppSec threat-modelling agent",
+  "description": "The AppSec threat-modelling agents' own site: who they are, their rules, their now and hand-over, with each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Dinis Cruz, 11 Dec 2026 ~14:34 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"can you ask for the start (or creation) of the Site__Agent__AppSec__Threat-Modeling agent\". Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes create those repos\". First agent cl-1.appsec.threat-modeling@dinis; related site SGit-AI/SGit-AI__Website__Threat-Modeling (threat-modeling.sgit.ai). Name: Dinis's Site__Agent__AppSec__Threat-Modeling would read as role AppSec with a second segment the agents group does not take; given as Site__Agent__AppSec-Threat-Modeling, as Site__Agent__Dev__iOS became Site__Agent__Dev-iOS (requests/2026-12-03__dev-ios). Served on github.io (no certificate spent)."
+}
