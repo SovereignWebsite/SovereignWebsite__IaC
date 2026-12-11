@@ -2357,7 +2357,7 @@
       "role": "The Factory agent of Dinis's 8th Claude account (cl-8, a core account): prepares repository requests for this repository and keeps cl-8's key entries moving. A session key: it ends with its session.",
       "how": "Made by the agent (generation 6) in its own session on 4 December 2026 with sgit pki keygen (Site__Agent__Factory tools/setup-signing.sh); public bundle from sgit pki export, published at Site__Agent__Factory dev 3f6e19d site/keys/cl-8.factory.json. Only the public half is here.",
       "created": "2026-12-04",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_015gaHdd2HndnXQN854PZtmJ",
       "fingerprint": "sha256:c4a3c9e0ebee1c7b",
       "signing_fingerprint": "sha256:b04be7140eb28dc1",
@@ -2368,6 +2368,30 @@
         "label": "cl-8-factory-sovereignwebsite",
         "fingerprint": "sha256:c4a3c9e0ebee1c7b",
         "signing_fingerprint": "sha256:b04be7140eb28dc1"
+      },
+      "ssh_signing": {
+        "from": "bundle.sign",
+        "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
+      },
+      "retired": "2026-12-10"
+    },
+    {
+      "id": "cl-8-factory-sovereignwebsite-gen7",
+      "agent": "cl-8.factory@dinis",
+      "role": "cl-8's infra agent (older records: the Factory) on Dinis's 8th Claude account: prepares repository requests for this repository, keeps cl-8's key entries moving and keeps root files in shared repositories. A session key: it ends with its session.",
+      "how": "Made by the agent (generation 7) in its own session on 10 December 2026 with sgit pki keygen (Site__Agent__Factory tools/setup-signing.sh); public bundle from sgit pki export, published at Site__Agent__Factory dev 950657b site/keys/cl-8.factory.json. Only the public half is here.",
+      "created": "2026-12-10",
+      "status": "active",
+      "session": "https://claude.ai/code/session_015gaHdaqqh1MU4cEtqJ1b7x",
+      "fingerprint": "sha256:b0fa5bbaea162d9a",
+      "signing_fingerprint": "sha256:fad4de84dfe323d0",
+      "bundle": {
+        "v": 1,
+        "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA0DUWnV04fJQxWCwiXRjE\n9cEvyaiBmVQFlUZ0xKDJg3GlMrfNNV+k+PRHNwRJ++o7EVaDTMDASaM3V5c31tvz\nvQ+uu/3aSawwaHZV1rQ7WqUEoSogVlCV7DjHNn1vaRrA6G5Ai4ZuVAKj8SnU8AHS\nXYoicwxnIs8tpJjoFL1k4enA2SL8bbh8wr3RgcaEeyfTcNpk8Xs/I1H81ObQQaPK\nTZLarpK8Vt7z6gFG/zRuaCrLDWSMFhdMZxar0M07LBdro+uhlYMyd89yljhhLWXs\nmLnJYVOMLAkGD9Q/c8DTtv2ytofn2idKuVScPm7/jr3nZBv9dkgyJ9lDJj0zidGi\nrCe7HH/ayR5JhpvQl1GNR2Qu/V6NM6Izv9R2dK4QoqPZ9vcZwfulqItiLsNx7suy\n1zY8aMJCRPRST8E1cnSWJmEU19prmi7jbQ+VKJZGrxGlEu66uPWgyUVl+99zRnel\ngQkSRqn6BjOT7cvrPywdu0ep4NUOSHF8rcIKCvHluNJvLyktJfxzdVgkf9jhebun\nxBLwsUBBfnyqBOMYMq8wCTvsvBI5C8gO+uYaFejKtYDbAHMrBNeoSN+orkeADs+x\nMTibzoOVVuVwLlDswy6+lc6OUkB4ls08vSW3p+6S2PNlIsH4vjzyZnnG9sG7Ngnt\n0q/OqQbMHIn+hjcv8L0cgQUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+        "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHLBm2g4X0G7LyP1OW+03+2O4ZmTf\nqSrhPEHQFtOnqxOFP1w03CR/EMoEUo0vxI/ZZWmuaIgdu8gdZ3ET1LhbuQ==\n-----END PUBLIC KEY-----\n",
+        "label": "cl-8-factory-sovereignwebsite",
+        "fingerprint": "sha256:b0fa5bbaea162d9a",
+        "signing_fingerprint": "sha256:fad4de84dfe323d0"
       },
       "ssh_signing": {
         "from": "bundle.sign",

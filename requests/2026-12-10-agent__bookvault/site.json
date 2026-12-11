@@ -1,0 +1,12 @@
+{
+  "label": "bookvault",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "BookVault",
+  "agent": "cl-8.services.bookvault@dinis",
+  "title": "BookVault agent",
+  "description": "The BookVault agent's own site: who it is, its rules, its now and hand-over. It makes F-0012 (bookvault.app) for the services conductor.",
+  "kind": "owner",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 10 Dec 2026 18:52:10Z, in cl-8.services.bookvault gen 1's session (event 4fa74549, read at source by cl-8.infra gen 7): \"can you ping the maestro to create your Site__Agent__BookVault repo which you will the use to capture all your work\". Also 18:52:57Z in cl-8.maestro gen 14's session (event 2df39931): agents without their repositories, \"like the bookvault one\". Rule: agent, cell and project/delivery repositories (15:29:52Z, cl-8.jml gen 4's session). Its delivery repository exists (SovereignWeb-Site/Site__Delivery__F-0012__Bookvault)."
+}

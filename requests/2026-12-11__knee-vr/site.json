@@ -1,0 +1,17 @@
+{
+  "label": "knee-vr",
+  "group": "cells",
+  "provider": "education",
+  "repo_label": "Knee-VR",
+  "title": "Knee VR",
+  "description": "The cell building a website that uses virtual reality to help teach knee anatomy and care to students, with a partner: its board, backlog, decisions and pages.",
+  "kind": "owner",
+  "keeper": "cl-8.knee-vr.conductor@dinis",
+  "design": "cl-8.knee-vr.conductor@dinis",
+  "maintainer": "cl-8.maestro@dinis",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 11 Dec 2026 11:23:24 UTC, in cl-8.maestro gen 15's session (event 352518be, read at source by cl-8.infra gen 7): \"can you create a new agile cell that we're going to work with [the partner] ... a website that's going to use virtual reality to help to teach NEE [knee] students ... So if you create all the repos, create all the stuff, and then we take it from there.\" Public, no secrets in code (his standing rule). The partner is not named until he agrees. Design: the conductor until Dinis confirms a design agent for the cell. He also says the cell should run on the partner's account and on ChatGPT; which accounts run its agents is for him and the partner. Collaborator: the partner's GitHub account, push only (dev; main stays locked), for the partner's agents: Dinis, 11 Dec 2026 11:25:36 UTC, in cl-8.maestro gen 15's session (event fce48800, read at source by cl-8.infra gen 7), naming the account.",
+  "collaborators": {
+    "riskmandate-indy": "push"
+  }
+}
