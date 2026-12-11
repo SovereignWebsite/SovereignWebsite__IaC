@@ -1,0 +1,12 @@
+{
+  "label": "blackhat-eu-2026",
+  "group": "reports",
+  "repo_label": "BlackHat-EU-2026",
+  "pages": "github.io",
+  "title": "Black Hat Europe 2026 reports",
+  "description": "Reports from Black Hat Europe 2026 by the SWS reporter agent: talks, themes and sources, public material only.",
+  "kind": "owner",
+  "keeper": "cl-1.reporter.blackhat-eu@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 9 Dec 2026, pasted into cl-1.maestro gen 2's session (relayed): a work repository for the reporter's reports \"that your infra creates on his word\". Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes to all five\" (this one among them). Name proposed by cl-1.infra (Site__<Group>__<Name>). Design cl-1.design as in account A's other requests (named by cl-1.infra, open to change)."
+}

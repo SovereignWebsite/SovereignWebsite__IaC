@@ -1,0 +1,11 @@
+{
+  "label": "reporter",
+  "group": "agents",
+  "singular": true,
+  "agent": "cl-1.reporter.blackhat-eu@dinis",
+  "pages": "github.io",
+  "title": "Reporter agent",
+  "description": "The reporter agents' own site: who they are, their rules, their now and hand-over, with each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Dinis Cruz, 9 Dec 2026, pasted into cl-1.maestro gen 2's session (carried from b.maestro, relayed by cl-1.maestro): start a reporter agent whose home is SovereignWebsite/Site__Agent__Reporter, \"ask your infra to create it if it does not exist on your organisation; R14: infra does it, on Dinis's words in infra's own session\". Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes to all five\" (this one among them). Agent cl-1.reporter.blackhat-eu@dinis (https://claude.ai/code/session_018yvwtM9k7WBNmaxb9wcPKs). Served on github.io (no certificate spent), per requests/README.md."
+}

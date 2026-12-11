@@ -1,0 +1,11 @@
+{
+  "label": "semgrep",
+  "group": "platform",
+  "pages": "github.io",
+  "title": "Semgrep",
+  "description": "What Semgrep (semgrep.dev) offers, how its tools work and how they could fit our agents, from its public material. An unofficial site, not made or endorsed by Semgrep, Inc.",
+  "kind": "owner",
+  "keeper": "cl-1.security.semgrep@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 9 Dec 2026, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"We will need repos and agents that are SemGraph specific. So you can start with the platform, I think is a platform, right? ... And then a specific agent for it\" (read by cl-1.maestro as Semgrep). Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes to all five\" (this one among them). Keeper cl-1.security.semgrep@dinis (home Site__Agent__Security), named by cl-1.maestro; design cl-1.design as in account A's other requests. Served on github.io (no certificate spent), per requests/README.md."
+}
