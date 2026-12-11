@@ -10,5 +10,5 @@
   "design": "cl-8.personal-assistant@dinis",
   "maintainer": "cl-8.maestro@dinis",
   "pages": "github.io",
-  "source": "Dinis Cruz, 11 Dec 2026 ~14:44 UTC, in cl-8.maestro gen 15's session, as relayed by the maestro (not yet read at source by cl-8.infra): \"also I think it is time (since I needed it and I think this will be a populate agent and AgileCell) can you create one for PA as in (Personal Assistant)\". Public, no secrets in code (his standing rule). Design: the agent itself until Dinis names a design agent."
+  "source": "Dinis Cruz, 11 Dec 2026 14:41:01 UTC, in cl-8.maestro gen 15's session (event ea0b19f4, read at source by cl-8.infra gen 7): \"also I think it is time (since I needed it and I think this will be a populate agent and AgileCell) can you create one for PA as in (Personal Assistant)\". Public, no secrets in code (his standing rule). Design: the agent itself until Dinis names a design agent."
 }
