@@ -1,0 +1,12 @@
+{
+  "label": "programme-manager",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Programme-Manager",
+  "agent": "cl-8.programme-manager@dinis",
+  "title": "Programme Manager agent",
+  "description": "The programme manager agent's own site: who it is, its rules, its now and hand-over.",
+  "kind": "owner",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 11 Dec 2026, in cl-8.maestro gen 15's session, event eddbe051 at 11:04:32Z as given by the maestro: \"what do you think of the role \\\"Programme-Manager\\\" ?\" then \"go with Programme-Manager, let's set it up\". Agent cl-8.programme-manager gen 1, temporarily in Site__Agent__Maestro site/factory/dinis-cruz/cl-8/programme-manager/. Compaction hook at the root on creation (Dinis, 11 Dec 10:44:10Z, event fcfe734a). Dinis's yes to the ten repositories, cl-8.infra's session, 11 Dec ~11:06Z: \"yes to those 10 repos\"."
+}

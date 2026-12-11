@@ -1,0 +1,12 @@
+{
+  "label": "visualisation",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Visualisation",
+  "agent": "cl-8.services.visualisation@dinis",
+  "title": "Visualisation agent",
+  "description": "The services visualisation agent's own site: who it is, its rules, its now and hand-over. It makes F-0014 (team visualisation).",
+  "kind": "owner",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 10 Dec 2026 18:52:57Z, in cl-8.maestro gen 14's session (event 2df39931): \"there are also a number of active agents here that don't have their respective GitHub repo ... Can you ask the infa agent to set this up\"; rule, 15:29:52Z in cl-8.jml gen 4's session (event c8eefa9f): \"The agent repo, the cell repo, and the project/delivery repo\". Survey: Site__Agent__Factory site/factory/dinis-cruz/cl-8/survey/2026-12-10__agent-repositories.md. Batch drafted by cl-8.infra gen 7 at cl-8.maestro gen 14's ask, for one yes from Dinis on the list."
+}
