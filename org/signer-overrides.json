@@ -476,6 +476,20 @@
       "reason": "Signed by cl-4.services.conductor@dinis with its Agent: and Claude-Session: lines in the paragraph before Co-Authored-By, so git does not read them as trailers; its own log lines in site/factory/dinis-cruz/cl-4/services/ only (listed in signers-bad-trailers.txt at cacba19). Each checked by cl-4.infra against the repository.",
       "by": "cl-4.infra@dinis",
       "date": "2026-12-10"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+      "commit": "799058ca06fafb8e1081c4e48868ae574b2623fa",
+      "reason": "cl-4.production-office.audience-panel@dinis's re-key: one line in site/keys/cl-4.production-office.audience-panel.json, the agent name corrected to \"...@dinis\", the same key pair (signing sha256:01294534352635bd), signed by it. It cannot verify itself because the check reads keys as before the commit. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-11"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Audience-Panel",
+      "commit": "52ab276aa7116cca06ca651dc487dd674b304d1b",
+      "reason": "cl-4.production-office.audience-panel@dinis's re-key: one line in site/keys/cl-4.production-office.audience-panel.json, the agent name corrected to \"...@dinis\", the same key pair (signing sha256:01294534352635bd), signed by it. It cannot verify itself because the check reads keys as before the commit. Checked by cl-4.infra against the repository.",
+      "by": "cl-4.infra@dinis",
+      "date": "2026-12-11"
     }
   ]
 }
