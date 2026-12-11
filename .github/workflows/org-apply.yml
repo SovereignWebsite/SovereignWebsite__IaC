@@ -161,7 +161,7 @@ jobs:
           app-id: ${{ vars.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
           owner: SovereignWeb-Site
-          repositories: Site__Factory,Site__Delivery__F-0002__First-Deliveries,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0021__Black-Hat-Presentation,Site__Delivery__F-0028__Marcelo-Capitani,Site__Delivery__F-0033__Controlled-Language,Site__Delivery__F-0034__Suno-Video-Analysis
+          repositories: Site__Factory,Site__Delivery__F-0002__First-Deliveries,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0021__Black-Hat-Presentation,Site__Delivery__F-0028__Marcelo-Capitani,Site__Delivery__F-0033__Controlled-Language,Site__Delivery__F-0034__Suno-Video-Analysis,Site__Delivery__F-0030__Yours-To-Keep,Site__Delivery__F-0032__Refund-Desk
       - name: SovereignWeb-Site
         env:
           GH_TOKEN: ${{ steps.sovereignweb-site.outputs.token }}
