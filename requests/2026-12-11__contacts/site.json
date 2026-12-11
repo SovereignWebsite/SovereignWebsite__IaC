@@ -2,11 +2,10 @@
   "label": "contacts",
   "group": "tool",
   "provider": "google",
-  "pages": "github.io",
   "title": "Google Contacts in the browser",
   "description": "Google Contacts in the browser with your own Google sign-in; tokens in memory only. Not affiliated with or endorsed by Google.",
   "kind": "owner",
   "keeper": "cl-1.google.tools@dinis",
   "design": "cl-1.design@SovereignWebsite.dinis",
-  "source": "Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K), with a screenshot of the Google cell's state listing contacts.google.tool, appdata.google.tool and the Google platform cell as missing: \"you also should be receiving these to create\" and \"which is ok\". github.io for now (no OAuth client yet); the custom domain contacts.google.tool.sovereignweb.site before it gets one (shared-origin reason). Keeper and description from cl-1.google.conductor, 11 Dec 2026 14:27 UTC; design named by cl-1.infra."
+  "source": "Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K), with a screenshot of the Google cell's state listing contacts.google.tool, appdata.google.tool and the Google platform cell as missing: \"you also should be receiving these to create\" and \"which is ok\". github.io for now (no OAuth client yet); the custom domain contacts.google.tool.sovereignweb.site before it gets one (shared-origin reason). Keeper and description from cl-1.google.conductor, 11 Dec 2026 14:27 UTC; design named by cl-1.infra. Moved to its own address contacts.google.tool.sovereignweb.site (an OAuth origin needs its own, as appdata): asked by cl-1.gcp on Dinis's words typed in its session ~21:09 UTC 11 Dec, \"So you ask for the info to create that DNS entry for you\" (relayed). Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes, to all three\" (Contacts on its own domain among them)."
 }
