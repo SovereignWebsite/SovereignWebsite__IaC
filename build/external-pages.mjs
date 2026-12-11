@@ -100,7 +100,7 @@ export async function seedSigners(repository) {
     // seeded (seed/managed-history.json); a keeper's own change is kept. Anything else that exists is never touched.
     const want = readFileSync(join(from, f));
     if (have.status === 200 && (!(history()[f] || []).includes(have.data?.sha) || have.data?.sha === blobSha(want))) continue;
-    if (have.status !== 404) throw new Error(`${repository}/${f}: cannot read (HTTP ${have.status})`);
+    if (have.status !== 404 && have.status !== 200) throw new Error(`${repository}/${f}: cannot read (HTTP ${have.status})`);
     const b = await gh('POST', `${base}/git/blobs`, { content: want.toString('base64'), encoding: 'base64' });
     if (b.status !== 201) throw new Error(`${repository}/${f}: blob HTTP ${b.status} ${b.data?.message || ''}; does the App have Contents write on ${repository.split('/')[0]}?`);
     tree.push({ path: f, mode: '100644', type: 'blob', sha: b.data.sha }); added.push(f);
