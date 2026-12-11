@@ -1,0 +1,14 @@
+{
+  "label": "sgit-send",
+  "group": "cells",
+  "provider": "app",
+  "repo_label": "SGit-Send",
+  "title": "SGit Send",
+  "description": "The cl-8 Send cell: its board, backlog, decisions and pages for SG/Send. Nothing under a disclosure hold is published here.",
+  "kind": "owner",
+  "keeper": "cl-8.send.conductor@dinis",
+  "design": "cl-8.send.designer@dinis",
+  "maintainer": "cl-8.send.conductor@dinis",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 11 Dec 2026 ~11:15 UTC, in cl-8.infra's session: \"yes create a send cell repository\". Name suggested by cl-8.send.conductor gen 5 (AgileCell__App__SGit-Send). The cell's current material (Site__Agent__Conductor site/factory/dinis-cruz/cl-8/send/cell/) is under a disclosure hold on SG/Send live weaknesses: the new repository starts empty and nothing held moves to it without Dinis's call."
+}
