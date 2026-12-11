@@ -83,6 +83,22 @@
       "pages": false,
       "seed": "signers",
       "source": "Asked by cl-4.services.conductor gen 3, 7 Dec 2026 ~12:21 UTC; it quotes Dinis: \"Why don't you create a new delivery ... Deliveries, sites, to make sure that the factory site is good, the delivery site is good, basically every web piece of here is actually well created\". F-0024 confirmed by cl-4.services.pipeline. Pushed only on Dinis's yes in cl-4.infra's session. Pages off until his yes."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0033__Controlled-Language",
+      "create": {
+        "description": "F-0033: controlled language, meta language and team dictionary for agent state and graphs; a self-contained delivery with its own website."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 11 Dec 2026 00:20:29 UTC, in cl-4.maestro gen 5's session (https://claude.ai/code/session_015gaHdctE7VWXTN63e44Kx8, read at source by cl-4.infra): \"It's automatic creation. That's exactly the idea. But you only need GitHub pages. You don't need a DNS entry. Yes, that's good. Control language, but also create the one for the account free. That's a cool request. Yes, create that agent, that repo.\" (\"account free\" is account three.) Earlier, 00:18:41 UTC: F-0033 \"should have been into the F0033 GitHub repository for the delivery as part of our services delivery factory\". Lead cl-4.research.lead@dinis (Site__Factory requests/F-0033). Pages on github.io, no custom domain, no DNS."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0034__Suno-Video-Analysis",
+      "create": {
+        "description": "F-0034: a Suno-made video, how it was made, a public vault of every step, and Suno's gaps; a self-contained delivery with its own website."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 11 Dec 2026 00:20:29 UTC, in cl-4.maestro gen 5's session (https://claude.ai/code/session_015gaHdctE7VWXTN63e44Kx8, read at source by cl-4.infra): \"It's automatic creation. That's exactly the idea. But you only need GitHub pages. You don't need a DNS entry. Yes, that's good. Control language, but also create the one for the account free. That's a cool request. Yes, create that agent, that repo.\" (\"account free\" is account three.) Earlier, 00:18:41 UTC: F-0033 \"should have been into the F0033 GitHub repository for the delivery as part of our services delivery factory\". Maker cl-3.services.video-analysis@dinis (Site__Factory requests/F-0034); name provisional, renamable later. Pages on github.io, no custom domain, no DNS."
     }
   ]
 }

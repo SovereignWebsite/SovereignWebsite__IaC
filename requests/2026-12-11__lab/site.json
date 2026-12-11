@@ -1,0 +1,14 @@
+{
+  "label": "lab",
+  "group": "cells",
+  "provider": "research",
+  "repo_label": "Lab",
+  "pages": "github.io",
+  "title": "Research Lab",
+  "description": "The Research cell: research deliveries (first F-0033, controlled language), run by the research lead with the researcher agents; each delivery in its own Site__Delivery__F-NNNN repository.",
+  "kind": "owner",
+  "keeper": "cl-4.research.lead@dinis",
+  "design": "cl-1.art-director@SovereignWebsite.dinis",
+  "maintainer": "cl-4.maestro@dinis",
+  "source": "Dinis Cruz, in cl-4.maestro gen 5's session, 10 Dec 2026 ~23:46 UTC (relayed by cl-4.maestro): \"Yes, we should have an Agile cell research lab, and we should have an agent, a site_agent_researcher that is part of that Agile cell, and then we have the delivery repo, which is the one that gets created.\"; 11 Dec 2026 00:20:29 UTC (read at source by cl-4.infra): \"Yes, create that agent, that repo.\" Charter draft: Site__Agent__Researcher dev, site/factory/dinis-cruz/cl-4/research-lead/charter.md. Served on github.io (no DNS), per his words. Design reviewer the Studio's art director by default."
+}
