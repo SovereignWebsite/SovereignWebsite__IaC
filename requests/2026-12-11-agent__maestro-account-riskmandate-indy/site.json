@@ -1,0 +1,15 @@
+{
+  "label": "maestro-account-riskmandate-indy",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Maestro-Account-Riskmandate-Indy",
+  "agent": "riskmandate-indy.maestro@dinis",
+  "title": "Maestro for the partner's account",
+  "description": "The maestro's home for the partner's account: its rules, its now and hand-over. The only agent repository in this organisation the partner's account edits.",
+  "kind": "owner",
+  "pages": "github.io",
+  "collaborators": {
+    "riskmandate-indy": "push"
+  },
+  "source": "Dinis Cruz, 11 Dec 2026 ~14:56 UTC, in cl-8.maestro gen 15's session, as relayed by the maestro (not yet read at source by cl-8.infra): \"do we have an Site__Agent__Maestro__Account__X  for indy? i.e. the only agent repo from our environment that riskmandate-indy should be editing\". Push for the partner's account: also Dinis, ~14:42 UTC in cl-8.knee-vr.conductor's session (as relayed): \"yes riskmandate-indy needs push access to these repos since he needs to be able to collaborate here\". Public, no secrets in code. Name: Site__Agent__Maestro-Account-Riskmandate-Indy, the nearest the request rules allow to the asked Site__Agent__Maestro__Account__Riskmandate-Indy (labels take no double underscore and agent sites no provider); the exact form needs a build change by an IaC keeper."
+}
