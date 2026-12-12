@@ -1,0 +1,12 @@
+{
+  "label": "medical-education-reviewer",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Medical-Education-Reviewer",
+  "agent": "cl-8.knee-vr.med-ed-reviewer@dinis",
+  "title": "Medical education reviewer agent",
+  "description": "The medical education reviewer's own site: who it is, its rules, its now and hand-over. It reviews teaching material such as the Knee VR MRI walkthrough for accuracy and clarity. Not medical advice.",
+  "kind": "owner",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 12 Dec 2026 11:38:12Z, typed in cl-8.knee-vr.conductor's session (event d242a146, read at source by cl-8.infra gen 8): \"So and yes, it's fine. Don't worry about the cost on these projects ...\", a yes to the conductor's open asks, which included \"4. Shall I ask infra for a Site__Agent__Medical-Education-Reviewer home?\" (his words do not name the repository themselves). Asked of cl-8.infra by cl-8.maestro gen 15. First agent cl-8.knee-vr.med-ed-reviewer gen 1, started by cl-8.knee-vr.conductor. Public, no secrets in code."
+}
