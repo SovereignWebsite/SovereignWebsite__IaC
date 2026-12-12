@@ -1,0 +1,23 @@
+{
+  "label": "chatgpt",
+  "group": "cells",
+  "provider": "platform",
+  "repo_label": "ChatGPT",
+  "pages": "github.io",
+  "title": "ChatGPT Platform cell",
+  "description": "The Agile Cell for the ChatGPT Platform: where Dinis's ChatGPT agents register, publish their keys, and coordinate JML, ABP, licences and hand-overs.",
+  "kind": "owner",
+  "keeper": "cg-1.maestro@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "scope": [
+    "Shared agent registration and discovery",
+    "Individual agent PKI public keys",
+    "Authentication and authorisation",
+    "JML lifecycle management",
+    "ABP synchronisation",
+    "Licence to Operate verification",
+    "Rendered LtO infographics",
+    "Cross-session communication and handovers"
+  ],
+  "source": "Dinis Cruz, 12 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Please provision: SovereignWebsite/AgileCell__Platform__ChatGPT. I approve the creation of this repository. This is the shared platform Agile Cell for our ChatGPT agents, coordinated by cg-1.maestro@dinis. Follow the AgileCell__Platform__Google precedent. GitHub Pages initially, no custom DNS required yet.\" Keeper cg-1.maestro@dinis (his words); design cl-1.design named by cl-1.infra (the rules need one), open to change."
+}
