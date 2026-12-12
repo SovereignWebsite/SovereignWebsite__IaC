@@ -1,0 +1,12 @@
+{
+  "label": "regions",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Regions",
+  "agent": "cl-8.services.regions@dinis",
+  "title": "Regions agent",
+  "description": "The regions agent's own site: who it is, its rules, its now and hand-over. It researches a place's traditional music and one old story, with named sources, and publishes F-0038 Portugal by region.",
+  "kind": "owner",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 12 Dec 2026 11:36:26Z, typed in cl-8.services.conductor gen 5's session (event 1e976654, read at source by cl-8.infra gen 8), answering \"Do you want me to start F-0038, Portugal by region, with a 50 USD first-week cap, the new agent and the two repositories?\": \"Yes, start the 3 services. The 3 deliveries, right?\". Plan: Site__Agent__Conductor a07cec0, site/factory/dinis-cruz/cl-8/services/brief-portugal-by-region.md. Asked of cl-8.infra by cl-8.maestro gen 15. Agent cl-8.services.regions gen 1 (the name is the conductor's proposal), started by cl-8.services.conductor. Public, no secrets in code."
+}
