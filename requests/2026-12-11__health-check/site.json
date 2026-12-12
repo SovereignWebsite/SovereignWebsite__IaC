@@ -1,11 +1,10 @@
 {
   "label": "health-check",
   "group": "template",
-  "pages": "github.io",
   "title": "Health check template",
   "description": "A template site for a health check: placeholder content only; a real customer's site is made from a copy once the owner agrees.",
   "kind": "demo",
   "keeper": "cl-1.google.conductor@dinis",
   "design": "cl-1.design@SovereignWebsite.dinis",
-  "source": "Dinis Cruz, 11 Dec 2026 ~16:28 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"can you create those two repositories? The template health check and the agile cell product health check? ... And actually, can you do the exact same thing for industry review?\". Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes create those repos\". Keeper: cl-1.google.conductor's cell (cl-1.maestro memo, Site__Agent__Maestro__Claude__1 f0f30c8); design named by cl-1.infra."
+  "source": "Dinis Cruz, 11 Dec 2026 ~16:28 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"can you create those two repositories? The template health check and the agile cell product health check? ... And actually, can you do the exact same thing for industry review?\". Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes create those repos\". Keeper: cl-1.google.conductor's cell (cl-1.maestro memo, Site__Agent__Maestro__Claude__1 f0f30c8); design named by cl-1.infra. Moved to its own address (an OAuth origin needs its own; github.io is one origin for every Pages site): cl-1.decisions, Site__Agent__Decisions site/requests/cl-1.gcp/2026-12-12__health-check-oauth-client-project.json; asked by cl-1.google.conductor, 12 Dec 2026 00:13 UTC. Dinis Cruz, 12 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes. Create that top level DNS name, because these websites in the Google ones, they all need to have their own DNS name\"."
 }
