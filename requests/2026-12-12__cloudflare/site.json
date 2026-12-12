@@ -1,0 +1,11 @@
+{
+  "label": "cloudflare",
+  "group": "platform",
+  "title": "Cloudflare (unofficial)",
+  "description": "What Cloudflare offers and how our sites and agents use it, from public material. Unofficial: not made or endorsed by Cloudflare. No account secret is kept here.",
+  "kind": "owner",
+  "keeper": "cl-8.cloudflare@dinis",
+  "design": "cl-8.cloudflare@dinis",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 12 Dec 2026, in cl-8.infra's session: \"You need a platform repo for Cloudflare.\" Its agent, cl-8.cloudflare, has its home in Site__Agent__Cloudflare (IaC PR #11). Design: the agent itself until Dinis names a design agent. Public, no secrets in code (his standing rule)."
+}
