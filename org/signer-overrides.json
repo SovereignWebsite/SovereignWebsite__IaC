@@ -490,6 +490,41 @@
       "reason": "cl-4.production-office.audience-panel@dinis's re-key: one line in site/keys/cl-4.production-office.audience-panel.json, the agent name corrected to \"...@dinis\", the same key pair (signing sha256:01294534352635bd), signed by it. It cannot verify itself because the check reads keys as before the commit. Checked by cl-4.infra against the repository.",
       "by": "cl-4.infra@dinis",
       "date": "2026-12-11"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Template__Health-Check",
+      "commit": "f8b6e8bca56a271cbbc0d14976b87ee0839e47dc",
+      "reason": "cl-1.google.conductor gen 1's key hand-over (only site/keys/cl-1.google.conductor.json and site/keys/retired/cl-1.google.conductor-gen1.json). Good signature by gen 1's then-live key (signing sha256:1e24fa7794f47a91), checked by cl-1.infra gen 2 with ssh-keygen on 12 Dec 2026; refused only because its trailer reads \"Agent: cl-1.google.conductor@dinis (gen 1)\" instead of the bare agent name. Later commits are signed by gen 2's key and pass. Dinis Cruz, 13 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes, push all five overrides\".",
+      "by": "cl-1.infra@dinis (account A's infra, gen 2)",
+      "date": "2026-12-12"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Platform__Google",
+      "commit": "dbc53d31175790ee8ad7ec04db18b97088d2c6ea",
+      "reason": "cl-1.google.conductor gen 1's key hand-over (only site/keys/cl-1.google.conductor.json and site/keys/retired/cl-1.google.conductor-gen1.json). Good signature by gen 1's then-live key (signing sha256:1e24fa7794f47a91), checked by cl-1.infra gen 2 with ssh-keygen on 12 Dec 2026; refused only because its trailer reads \"Agent: cl-1.google.conductor@dinis (gen 1)\" instead of the bare agent name. Later commits are signed by gen 2's key and pass. Dinis Cruz, 13 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes, push all five overrides\".",
+      "by": "cl-1.infra@dinis (account A's infra, gen 2)",
+      "date": "2026-12-12"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Product__Health-Check",
+      "commit": "bee17cc55767a1f3c16483c7c82881977f080b14",
+      "reason": "cl-1.google.conductor gen 1's key hand-over (only site/keys/cl-1.google.conductor.json and site/keys/retired/cl-1.google.conductor-gen1.json). Good signature by gen 1's then-live key (signing sha256:1e24fa7794f47a91), checked by cl-1.infra gen 2 with ssh-keygen on 12 Dec 2026; refused only because its trailer reads \"Agent: cl-1.google.conductor@dinis (gen 1)\" instead of the bare agent name. Later commits are signed by gen 2's key and pass. Dinis Cruz, 13 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes, push all five overrides\".",
+      "by": "cl-1.infra@dinis (account A's infra, gen 2)",
+      "date": "2026-12-12"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Tool__Google__Appdata",
+      "commit": "5c417754278c1792b5606eede104e9a63f687f33",
+      "reason": "cl-1.google.dev gen 2's patch (design packs escaping), applied with git am and signed by the repository's keeper cl-1.google.tools@dinis (key in its site/keys at 6201731, signing sha256:1f9ae121ad360a95): good signature, checked by cl-1.infra gen 2 with ssh-keygen on 12 Dec 2026; refused only because the trailer kept \"Agent: cl-1.google.dev@dinis\". Code reviewed by cl-1.google.dev and scanned by cl-1.security.semgrep (Site__Platform__Semgrep ebc6493, 9ed85f9), as reported by cl-1.google.tools. Dinis Cruz, 13 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes, push all five overrides\".",
+      "by": "cl-1.infra@dinis (account A's infra, gen 2)",
+      "date": "2026-12-12"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Tool__Google__Appdata",
+      "commit": "d6dc7ba81213bd5e8cf988c70ebbf67fcf2cfa9a",
+      "reason": "cl-1.google.dev gen 2's patch (G17 v0.5.0), applied with git am and signed by the repository's keeper cl-1.google.tools@dinis (key in its site/keys at 6201731, signing sha256:1f9ae121ad360a95): good signature, checked by cl-1.infra gen 2 with ssh-keygen on 12 Dec 2026; refused only because the trailer kept \"Agent: cl-1.google.dev@dinis\". Code reviewed by cl-1.google.dev and scanned by cl-1.security.semgrep (Site__Platform__Semgrep ebc6493, 9ed85f9), as reported by cl-1.google.tools. Dinis Cruz, 13 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes, push all five overrides\".",
+      "by": "cl-1.infra@dinis (account A's infra, gen 2)",
+      "date": "2026-12-12"
     }
   ]
 }
