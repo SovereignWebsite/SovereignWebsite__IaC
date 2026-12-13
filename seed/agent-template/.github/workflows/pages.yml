@@ -60,6 +60,8 @@ jobs:
               keys: ks.map((k) => ({ fingerprint: k.fingerprint, signing_fingerprint: k.signing_fingerprint, session: k.session, sign: k.bundle.sign, encrypt: k.bundle.encrypt })) };
             require("fs").writeFileSync("site/key.json", JSON.stringify(out, null, 2) + "\n");
             console.log(ks.length ? `published ${ks.length} key(s) for ${process.env.AGENT}` : `no active key in team/keys.json for ${process.env.AGENT}`);'
+      - name: The site's own tests (npm test, or tests/*.test.mjs); a failure stops the deploy
+        run: bash .github/ci/site-tests.sh
       - name: Build (version.json and the version chip)
         run: node .github/ci/build.mjs
         env:

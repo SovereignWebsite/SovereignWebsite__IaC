@@ -20,6 +20,7 @@ base=$(git rev-parse -q --verify '@{upstream}' 2>/dev/null || git rev-parse -q -
 if [ -n "$base" ]; then env -u GH_TOKEN -u REPO SIGNERS_LOCAL=1 node .github/ci/signers.mjs "$(git merge-base "$base" HEAD)" HEAD
 else echo "No origin/dev here: signers skipped (the deploy still checks every commit)."; fi
 step size;             node .github/ci/size-check.mjs
+step "site tests";   bash .github/ci/site-tests.sh
 step build;            node .github/ci/build.mjs
 step "link previews";  node .github/ci/share-check.mjs _site
 step quality;          node .github/ci/quality.mjs _site

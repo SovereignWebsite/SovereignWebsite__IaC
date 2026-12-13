@@ -47,6 +47,8 @@ jobs:
           echo "Version: v${VERSION_BASE}.${next}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: No file over 2 MB without a decision record
         run: node .github/ci/size-check.mjs
+      - name: The site's own tests (npm test, or tests/*.test.mjs); a failure stops the deploy
+        run: bash .github/ci/site-tests.sh
       - name: Build (version.json and the version chip)
         run: node .github/ci/build.mjs
         env:
