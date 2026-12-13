@@ -6,6 +6,9 @@ import { join, relative, dirname, posix } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 const dir = process.argv[2] || '_site';
 const host = existsSync(join(dir, 'CNAME')) ? readFileSync(join(dir, 'CNAME'), 'utf8').trim() : '';
+// On GitHub's address a site is served under /<repository>/ (site/CNAME holds sovereignwebsite.github.io/<repository>),
+// and build.mjs prefixes root-absolute links with it, so strip it before looking a link up in the build.
+const base = host.includes('/') ? `/${host.split('/').slice(1).join('/').replace(/^\/+|\/+$/g, '')}/` : '/';
 const files = []; const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); e.isDirectory() ? walk(p) : files.push(p); } }; walk(dir);
 const pages = files.filter((f) => f.endsWith('.html'));
 const results = []; const add = (name, errors, warnings = []) => results.push({ name, errors, warnings });
@@ -20,7 +23,8 @@ for (const p of pages) {
     if (host && u.startsWith(`https://${host}/`)) u = u.slice(`https://${host}`.length);
     if (/^https?:\/\//.test(u)) { if (!external.has(u)) external.set(u, at); continue; }
     const path = u.split('#')[0].split('?')[0]; if (!path) continue;
-    const abs = path.startsWith('/') ? path : posix.join(posix.dirname(at), path);
+    let abs = path.startsWith('/') ? path : posix.join(posix.dirname(at), path);
+    if (base !== '/' && abs.startsWith(base)) abs = '/' + abs.slice(base.length);
     const f = join(dir, decodeURI(abs)); const ok = existsSync(f) && (statSync(f).isFile() || existsSync(join(f, 'index.html')));
     if (!ok) internal.push(`${at}: ${u} is not in the site`);
   }

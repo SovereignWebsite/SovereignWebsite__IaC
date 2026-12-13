@@ -341,6 +341,22 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.equal(run(), 0, "package.json's test script is used when there is one");
   rmSync(d, { recursive: true, force: true });
 }
+// github.io sites (served under /<repository>/): build.mjs prefixes root-absolute links with the base, and quality.mjs
+// strips it before looking a link up, so a freshly seeded github.io site passes its own link check (AgileCell__Service__Health
+// 460f125 failed 95 links, 13 Dec 2026); a link the build does not have still fails.
+{
+  const { mkdtempSync, rmSync, mkdirSync: md, writeFileSync: w } = await import('node:fs');
+  const { spawnSync } = await import('node:child_process');
+  const { tmpdir } = await import('node:os');
+  const d = mkdtempSync(tmpdir() + '/base-'); md(d + '/_site/start', { recursive: true });
+  w(d + '/_site/CNAME', 'sovereignwebsite.github.io/Site__X\n'); w(d + '/_site/start/index.html', '<p>s</p>\n');
+  w(d + '/_site/index.html', '<a href="/Site__X/start/">s</a> <a href="start/">t</a>\n');
+  const q = () => spawnSync('node', [process.cwd() + '/seed/site-template/.github/ci/quality.mjs', '_site'], { cwd: d, encoding: 'utf8' });
+  assert.ok(!q().stdout.concat(q().stderr).includes('is not in the site'), 'a github.io base path link resolves');
+  w(d + '/_site/index.html', '<a href="/Site__X/missing/">m</a>\n');
+  assert.ok(q().stdout.concat(q().stderr).includes('/Site__X/missing/ is not in the site'), 'a missing page under the base still fails');
+  rmSync(d, { recursive: true, force: true });
+}
 // The site pipeline: build makes version.json and the chip on every page; quality fails on a broken internal link,
 // an em dash in visible text, the family strip or a leaked key; pages.yml versions from tags, then deploys, then tags.
 {
