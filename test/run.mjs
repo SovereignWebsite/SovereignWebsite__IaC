@@ -292,6 +292,55 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   w(d + '/site/start/index.html', r(d + '/site/start/index.html', 'utf8').replace(/<meta property="og:image" [^>]*>/, ''));
   assert.equal(check(), 1, 'a page without og:image fails the deploy');
 }
+// Asset versioning (Site__Template__Health-Check 32e5b42, 13 Dec 2026): every seed with build.mjs also seeds
+// tools/stamp-assets.mjs, and the build stamps every same-origin script, module import and data URL with one deploy id,
+// leaves vendor/ byte for byte, and still builds a site that has no tools/stamp-assets.mjs.
+{
+  const { mkdtempSync, cpSync, rmSync, mkdirSync: md, writeFileSync: w, readFileSync: r } = await import('node:fs');
+  const { execFileSync } = await import('node:child_process');
+  const { tmpdir } = await import('node:os');
+  for (const t of ['site-template', 'cell-template', 'gate-template', 'agent-template']) assert.ok(seedFiles(`seed/${t}`).includes('tools/stamp-assets.mjs'), `${t} seeds tools/stamp-assets.mjs`);
+  const d = mkdtempSync(tmpdir() + '/stamp-'); cpSync('seed/site-template', d, { recursive: true });
+  md(d + '/site/js'); md(d + '/site/vendor');
+  w(d + '/site/js/a.mjs', "import { b } from './b.mjs';\nexport const q = new URL('../data.json', import.meta.url);\nimport('../vendor/v.mjs');\n");
+  w(d + '/site/js/b.mjs', 'export const b = 1;\n'); w(d + '/site/vendor/v.mjs', "import './w.mjs';\n"); w(d + '/site/data.json', '{}\n');
+  w(d + '/site/s.html', '<!doctype html><html lang="en"><head><title>s</title><script type="module" src="js/a.mjs"></script><script src="https://x.example/e.js"></script><script src="vendor/v.mjs"></script></head><body></body></html>\n');
+  const out = execFileSync('node', ['.github/ci/build.mjs'], { cwd: d, encoding: 'utf8' });
+  const id = (out.match(/assets \?v=([0-9a-f]{12})/) || [])[1];
+  assert.ok(id, 'the build reports one deploy id');
+  const a = r(d + '/_site/js/a.mjs', 'utf8'), h = r(d + '/_site/s.html', 'utf8');
+  assert.ok(a.includes(`'./b.mjs?v=${id}'`) && a.includes(`'../data.json?v=${id}'`), 'imports and data URLs carry the deploy id');
+  assert.ok(a.includes("'../vendor/v.mjs'") && r(d + '/_site/vendor/v.mjs', 'utf8') === "import './w.mjs';\n", 'vendor/ is left byte for byte');
+  assert.ok(h.includes(`src="js/a.mjs?v=${id}"`) && h.includes('src="https://x.example/e.js"') && h.includes('src="vendor/v.mjs"'), 'page scripts: own ones stamped, other hosts and vendor/ not');
+  rmSync(d + '/tools/stamp-assets.mjs'); rmSync(d + '/_site', { recursive: true, force: true });
+  const plain = execFileSync('node', ['.github/ci/build.mjs'], { cwd: d, encoding: 'utf8' });
+  assert.ok(!plain.includes('assets ?v=') && r(d + '/_site/js/a.mjs', 'utf8').includes("'./b.mjs'"), 'a site without tools/stamp-assets.mjs builds as before');
+  rmSync(d, { recursive: true, force: true });
+}
+// A site's own tests gate its deploy (item 20, 13 Dec 2026): every seed with pages.yml runs .github/ci/site-tests.sh
+// after the signer check and before the build, and tools/check.sh runs it too. No tests: nothing runs; a failing
+// tests/*.test.mjs fails; a package.json test script is used when there is one.
+{
+  const { mkdtempSync, cpSync, rmSync, mkdirSync: md, writeFileSync: w, readFileSync: r } = await import('node:fs');
+  const { spawnSync } = await import('node:child_process');
+  const { tmpdir } = await import('node:os');
+  for (const t of ['site-template', 'cell-template', 'gate-template', 'agent-template']) {
+    assert.ok(seedFiles(`seed/${t}`).includes('.github/ci/site-tests.sh'), `${t} seeds .github/ci/site-tests.sh`);
+    const y = r(`seed/${t}/.github/workflows/pages.yml`, 'utf8'), i = y.indexOf('bash .github/ci/site-tests.sh');
+    assert.ok(i > y.indexOf('node .github/ci/signers.mjs') && i < y.indexOf('node .github/ci/build.mjs'), `${t}: the site's tests run after the signer check and before the build`);
+    assert.ok(r(`seed/${t}/tools/check.sh`, 'utf8').includes('bash .github/ci/site-tests.sh'), `${t}: tools/check.sh runs the site's tests`);
+  }
+  const d = mkdtempSync(tmpdir() + '/sitetests-'); cpSync('seed/site-template', d, { recursive: true }); rmSync(d + '/tests', { recursive: true, force: true });
+  const run = () => spawnSync('bash', ['.github/ci/site-tests.sh'], { cwd: d, encoding: 'utf8' }).status;
+  assert.equal(run(), 0, 'no tests: nothing to run');
+  md(d + '/tests'); w(d + '/tests/a.test.mjs', "import { test } from 'node:test'; import assert from 'node:assert/strict'; test('a', () => assert.equal(1, 1));\n");
+  assert.equal(run(), 0, 'passing tests pass');
+  w(d + '/tests/b.test.mjs', "import { test } from 'node:test'; import assert from 'node:assert/strict'; test('b', () => assert.equal(1, 2));\n");
+  assert.notEqual(run(), 0, 'a failing test stops the deploy');
+  w(d + '/package.json', JSON.stringify({ name: 'x', private: true, scripts: { test: 'node -e "process.exit(0)"' } }));
+  assert.equal(run(), 0, "package.json's test script is used when there is one");
+  rmSync(d, { recursive: true, force: true });
+}
 // The site pipeline: build makes version.json and the chip on every page; quality fails on a broken internal link,
 // an em dash in visible text, the family strip or a leaked key; pages.yml versions from tags, then deploys, then tags.
 {

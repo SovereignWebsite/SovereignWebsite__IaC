@@ -32,7 +32,8 @@
       "07ad543620dcda55dd74ffc9022a34fa03497cbc",
       "705977cc2001ccbeb588b79c3ae63fc65abdc028",
       "c811f45acc7b330a4f69c930482f09a75bd55dc4",
-      "0581078f256e85129cb823c40cd47bd4625809bb"
+      "0581078f256e85129cb823c40cd47bd4625809bb",
+      "7d1cb6fcc26adcc05fa53041a24cfb115dbf7329"
     ],
     ".github/workflows/release.yml": [
       "6280f1f2a38b2569e965dc66983dfca8f1e7b102",
