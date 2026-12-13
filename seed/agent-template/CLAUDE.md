@@ -6,4 +6,5 @@
 - Before every push, run `bash tools/check.sh`: it runs each check the deploy runs (build, link previews, quality, HTML validity, accessibility). Every new page needs its Open Graph and Twitter tags (copy the head of an existing page), or the deploy fails.
 - site/key.json is made at every deploy from the Factory's team/keys.json; never edit it by hand.
 - Keep your area current at every wake (agent.json, now.md, role.md, restart.md) and listed in site/factory/index.json, so others read it instead of asking. The layout: site/factory/README.md; the guidance: https://github.com/SovereignWebsite/Site__Agent__Factory/blob/dev/site/guidance/2026-11-24-every-agent-keeps-its-area.md
+- **When blocked** (a refused attach or permission, a missing key, a wait on Dinis): put 🔴 in your session title at once and tell your parent or conductor what blocks you, why, and who can clear it; record it in agent.json waiting_on. Back to 🟢 when it clears.
 - Never print, commit or read a private key or token. Never name a private person without their consent. Never invent a fact. Plain British English, no em dashes.
