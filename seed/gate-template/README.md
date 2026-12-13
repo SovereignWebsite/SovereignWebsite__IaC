@@ -7,3 +7,8 @@ A gated site at https://{{host}}: the public page is a holding page, and the sit
 Made by one request in SovereignWebsite/SovereignWebsite__IaC.
 
 The key is brought once: on first open, the page makes a key pair for this browser (the private key cannot be exported), keeps the read key only encrypted with it, and reopens the site on later visits without the QR code. "Forget on this device" removes both. Nothing leaves the browser.
+
+## Licence
+
+- Code: Apache License 2.0, see [LICENSE](LICENSE).
+- Content we create (text, documentation, pages, images and data): CC BY 4.0, see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).

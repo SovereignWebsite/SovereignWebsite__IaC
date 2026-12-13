@@ -1,0 +1,10 @@
+{
+  "label": "metrics",
+  "group": "health",
+  "title": "Health metrics",
+  "description": "Submit and follow your health metrics; your data stays in your own Google Drive, with a Google sign-in.",
+  "kind": "owner",
+  "keeper": "cl-1.health.conductor@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 13 Dec 2026, in cl-1.health.conductor's session (https://claude.ai/code/session_018yvwtNHNXqAZvY9FDKwgpT): 18:31:26Z \"Yes, send that request to the infrastructure\"; 18:33:54Z \"this should go on the domain and repo mykneescore.health.sovereignweb.site With the supplements going on supplements.health.sovereignweb.site\"; 18:36:39Z \"AgileCell__Product__Health / Site__Health / This are better names for the repos / Also isn't this a service? / AgileCell__Service__Health\". Request: Site__Agent__Conductor 69e8ff2, site/factory/dinis-cruz/cl-1/health/infra-request.md. Dinis Cruz, 13 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes, perfect. I agree now with the new names ... So please create those repos.\". Address: Dinis Cruz, 13 Dec 2026, in cl-1.infra's session: \"the metrics should be as part of the health.sovereignweb.site\", then chose metrics.health.sovereignweb.site (was github.io)."
+}
