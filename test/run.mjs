@@ -292,6 +292,31 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   w(d + '/site/start/index.html', r(d + '/site/start/index.html', 'utf8').replace(/<meta property="og:image" [^>]*>/, ''));
   assert.equal(check(), 1, 'a page without og:image fails the deploy');
 }
+// Asset versioning (Site__Template__Health-Check 32e5b42, 13 Dec 2026): every seed with build.mjs also seeds
+// tools/stamp-assets.mjs, and the build stamps every same-origin script, module import and data URL with one deploy id,
+// leaves vendor/ byte for byte, and still builds a site that has no tools/stamp-assets.mjs.
+{
+  const { mkdtempSync, cpSync, rmSync, mkdirSync: md, writeFileSync: w, readFileSync: r } = await import('node:fs');
+  const { execFileSync } = await import('node:child_process');
+  const { tmpdir } = await import('node:os');
+  for (const t of ['site-template', 'cell-template', 'gate-template', 'agent-template']) assert.ok(seedFiles(`seed/${t}`).includes('tools/stamp-assets.mjs'), `${t} seeds tools/stamp-assets.mjs`);
+  const d = mkdtempSync(tmpdir() + '/stamp-'); cpSync('seed/site-template', d, { recursive: true });
+  md(d + '/site/js'); md(d + '/site/vendor');
+  w(d + '/site/js/a.mjs', "import { b } from './b.mjs';\nexport const q = new URL('../data.json', import.meta.url);\nimport('../vendor/v.mjs');\n");
+  w(d + '/site/js/b.mjs', 'export const b = 1;\n'); w(d + '/site/vendor/v.mjs', "import './w.mjs';\n"); w(d + '/site/data.json', '{}\n');
+  w(d + '/site/s.html', '<!doctype html><html lang="en"><head><title>s</title><script type="module" src="js/a.mjs"></script><script src="https://x.example/e.js"></script><script src="vendor/v.mjs"></script></head><body></body></html>\n');
+  const out = execFileSync('node', ['.github/ci/build.mjs'], { cwd: d, encoding: 'utf8' });
+  const id = (out.match(/assets \?v=([0-9a-f]{12})/) || [])[1];
+  assert.ok(id, 'the build reports one deploy id');
+  const a = r(d + '/_site/js/a.mjs', 'utf8'), h = r(d + '/_site/s.html', 'utf8');
+  assert.ok(a.includes(`'./b.mjs?v=${id}'`) && a.includes(`'../data.json?v=${id}'`), 'imports and data URLs carry the deploy id');
+  assert.ok(a.includes("'../vendor/v.mjs'") && r(d + '/_site/vendor/v.mjs', 'utf8') === "import './w.mjs';\n", 'vendor/ is left byte for byte');
+  assert.ok(h.includes(`src="js/a.mjs?v=${id}"`) && h.includes('src="https://x.example/e.js"') && h.includes('src="vendor/v.mjs"'), 'page scripts: own ones stamped, other hosts and vendor/ not');
+  rmSync(d + '/tools/stamp-assets.mjs'); rmSync(d + '/_site', { recursive: true, force: true });
+  const plain = execFileSync('node', ['.github/ci/build.mjs'], { cwd: d, encoding: 'utf8' });
+  assert.ok(!plain.includes('assets ?v=') && r(d + '/_site/js/a.mjs', 'utf8').includes("'./b.mjs'"), 'a site without tools/stamp-assets.mjs builds as before');
+  rmSync(d, { recursive: true, force: true });
+}
 // The site pipeline: build makes version.json and the chip on every page; quality fails on a broken internal link,
 // an em dash in visible text, the family strip or a leaked key; pages.yml versions from tags, then deploys, then tags.
 {
