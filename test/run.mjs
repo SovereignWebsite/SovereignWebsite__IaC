@@ -357,6 +357,32 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.ok(q().stdout.concat(q().stderr).includes('/Site__X/missing/ is not in the site'), 'a missing page under the base still fails');
   rmSync(d, { recursive: true, force: true });
 }
+// The post-deploy check (14 Dec 2026): every seed with pages.yml writes a deploy manifest in the build and, after
+// deploy-pages, checks the live site against it, deploys once more if a file is short, then checks again.
+{
+  const { mkdtempSync, rmSync, mkdirSync: md, writeFileSync: w, readFileSync: r } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  for (const t of ['site-template', 'cell-template', 'gate-template', 'agent-template']) {
+    assert.ok(seedFiles(`seed/${t}`).includes('.github/ci/verify-live.mjs'), `${t} seeds .github/ci/verify-live.mjs`);
+    const y = r(`seed/${t}/.github/workflows/pages.yml`, 'utf8');
+    assert.ok(y.indexOf('verify-live.mjs manifest _site') > y.indexOf('node .github/ci/axe.mjs') && y.indexOf('verify-live.mjs manifest _site') < y.indexOf('upload-pages-artifact'), `${t}: the manifest is written after the checks and before the upload`);
+    const live = y.indexOf('id: live'), again = y.indexOf('id: redeploy');
+    assert.ok(live > y.indexOf('id: retry') && again > live && y.lastIndexOf('verify-live.mjs check') > again, `${t}: check, one more deploy, check again`);
+  }
+  const V = await import('../seed/site-template/.github/ci/verify-live.mjs');
+  const d = mkdtempSync(tmpdir() + '/live-'); md(d + '/js');
+  w(d + '/index.html', '<p>x</p>\n'); w(d + '/js/a.mjs', 'export const a = 1;\n'); w(d + '/CNAME', 'x.example\n');
+  const m = V.manifest(d, 'v1.2.3');
+  assert.deepEqual(m.files.map((f) => f.path), ['index.html', 'js/a.mjs'], 'the manifest lists every file but itself and CNAME');
+  const site = (over = {}) => async (url) => { const p = decodeURIComponent(new URL(url).pathname.slice(1)); const b = over[p] ?? (() => { try { return r(d + '/' + p); } catch { return null; } })(); return b === null ? { status: 404, body: Buffer.alloc(0) } : { status: 200, body: Buffer.from(b) }; };
+  const o = { expect: 'v1.2.3', waitMs: 0, retryMs: 0, pause: 1 };
+  assert.equal((await V.check('https://x.example/', { ...o, fetcher: site() })).ok, true, 'a whole site passes');
+  const empty = await V.check('https://x.example/', { ...o, fetcher: site({ 'js/a.mjs': '' }) });
+  assert.ok(!empty.ok && empty.bad.some((b) => b.startsWith('js/a.mjs: 200, 0 bytes')), 'a 0-byte file fails');
+  const old = await V.check('https://x.example/', { ...o, expect: 'v1.2.4', fetcher: site() });
+  assert.ok(!old.ok && old.bad[0].includes('v1.2.4'), 'an older deploy still live fails after the wait');
+  rmSync(d, { recursive: true, force: true });
+}
 // The site pipeline: build makes version.json and the chip on every page; quality fails on a broken internal link,
 // an em dash in visible text, the family strip or a leaked key; pages.yml versions from tags, then deploys, then tags.
 {
