@@ -312,6 +312,17 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.ok(a.includes(`'./b.mjs?v=${id}'`) && a.includes(`'../data.json?v=${id}'`), 'imports and data URLs carry the deploy id');
   assert.ok(a.includes("'../vendor/v.mjs'") && r(d + '/_site/vendor/v.mjs', 'utf8') === "import './w.mjs';\n", 'vendor/ is left byte for byte');
   assert.ok(h.includes(`src="js/a.mjs?v=${id}"`) && h.includes('src="https://x.example/e.js"') && h.includes('src="vendor/v.mjs"'), 'page scripts: own ones stamped, other hosts and vendor/ not');
+  // A released API version (api/vN/vN.M/ with manifest.json) and a G17 copy (g17/vN/) keep their bytes, and references
+  // into them keep their exact URLs; api/latest/ is stamped (Site__Template__Health-Check 3172831, 14 Dec 2026).
+  rmSync(d + '/_site', { recursive: true, force: true });
+  md(d + '/site/api/v0/v0.1/g17/v1', { recursive: true }); md(d + '/site/api/latest');
+  w(d + '/site/api/v0/v0.1/manifest.json', '{}\n'); w(d + '/site/api/v0/v0.1/store.mjs', "import './g17/v1/g.mjs';\n"); w(d + '/site/api/v0/v0.1/g17/v1/g.mjs', "import './h.mjs';\n");
+  w(d + '/site/api/latest/store.mjs', "import './x.mjs';\n"); w(d + '/site/js/use.mjs', "import '../api/v0/v0.1/store.mjs';\nimport '../api/latest/store.mjs';\n");
+  const out2 = execFileSync('node', ['.github/ci/build.mjs'], { cwd: d, encoding: 'utf8' }), id2 = (out2.match(/assets \?v=([0-9a-f]{12})/) || [])[1];
+  assert.equal(r(d + '/_site/api/v0/v0.1/store.mjs', 'utf8'), "import './g17/v1/g.mjs';\n", 'a released API version is left byte for byte');
+  assert.equal(r(d + '/_site/api/v0/v0.1/g17/v1/g.mjs', 'utf8'), "import './h.mjs';\n", 'a G17 copy is left byte for byte');
+  const use = r(d + '/_site/js/use.mjs', 'utf8');
+  assert.ok(use.includes("'../api/v0/v0.1/store.mjs'") && use.includes(`'../api/latest/store.mjs?v=${id2}'`), 'a reference into a release keeps its URL; api/latest is stamped');
   rmSync(d + '/tools/stamp-assets.mjs'); rmSync(d + '/_site', { recursive: true, force: true });
   const plain = execFileSync('node', ['.github/ci/build.mjs'], { cwd: d, encoding: 'utf8' });
   assert.ok(!plain.includes('assets ?v=') && r(d + '/_site/js/a.mjs', 'utf8').includes("'./b.mjs'"), 'a site without tools/stamp-assets.mjs builds as before');
