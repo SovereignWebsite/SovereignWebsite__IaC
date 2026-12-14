@@ -4,5 +4,9 @@
   "agent": "observability.b@SovereignWebsite.dinis",
   "title": "observability.b",
   "description": "The agent that watches traffic and health across the SWS sites, and its own status area.",
-  "kind": "owner"
+  "kind": "owner",
+  "aka": [
+    "Site__observability",
+    "Site__Observability"
+  ]
 }

@@ -1,0 +1,11 @@
+{
+  "label": "observability",
+  "group": "template",
+  "pages": "github.io",
+  "title": "Observability template",
+  "description": "A template for anonymous site observability that sites fork: placeholder content only, no personal data; the first site to fork it is the newsroom.",
+  "kind": "demo",
+  "keeper": "cl-1.observability@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 13 Dec 2026 ~23:25 UTC, in cl-1.maestro's session (relayed by cl-1.maestro), answering \"Shall I start cl-1.observability@dinis and ask cl-1.infra for Site__Template__Observability?\": \"Yes to 3 observability questions\". Keeper cl-1.observability@dinis (https://claude.ai/code/session_018yvwtP82VgYC5Qc148HBjo). Served on github.io (no certificate spent) until a feature needs its own origin, as the health check template did. Dinis Cruz, 13 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes, create Site__Template__Observability\" (14 Dec ~00:20 UTC)."
+}
