@@ -2500,7 +2500,7 @@
       "role": "The infrastructure agent of Dinis's account A (cl-1): repositories, DNS, Pages and grants in the SovereignWebsite organisation through this repository. A session key: it ends with its session.",
       "how": "Generation 3. Made by the agent in its own session on 13 December 2026 with sgit pki keygen (Site__Agent__Infra tools/setup-signing.sh); public bundle from sgit pki export, published here by itself under the keys rule. Started by cl-1.maestro at gen 2's hand-over (gen 2 retired its own entry in fb8d98a). IaC push allowed by Dinis in this session, 13 Dec 2026: \"Yes allow on 1\". Only the public half is here.",
       "created": "2026-12-13",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3",
       "fingerprint": "sha256:a982edf0965e7655",
       "signing_fingerprint": "sha256:c524b39285dbed41",
@@ -2515,7 +2515,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-12-15",
+      "retired_note": "Retired by generation 3 itself, signed by this key, at hand-over (about 575k tokens). Generation 4, started by cl-1.maestro, publishes its own entry next. Commits made before this one still check against this key."
     }
   ]
 }
