@@ -1,0 +1,10 @@
+{
+  "label": "pa",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "PA",
+  "title": "PA agent",
+  "description": "The PA agents' own site: the personal assistant role for every account, its rules, guidance and work, with each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Dinis Cruz, 14 Dec 2026 ~13:30 UTC, in cl-2.pa's session (https://claude.ai/code/session_01Kw9UwCsNbyVtoENeqw376S, read at source by cl-2.infra@dinis): \"hi (note you name should be .pa@ like on pic1) and actually I just noticed that both of you (here on cl-2 and cl-1) don't have the repo for you agent role, which is Site__Agent__PA\". Relayed by b.maestro gen 14. Pushed only on Dinis's line in cl-2.infra's session."
+}
