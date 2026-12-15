@@ -1,0 +1,12 @@
+{
+  "label": "crm-chatgpt",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "CRM-ChatGPT",
+  "agent": "cg-1.crm.conductor@dinis",
+  "title": "CRM agent on ChatGPT",
+  "description": "The home of cg-1.crm.conductor, ChatGPT's CRM agent: its key, rules and area. Its work goes to Site__Tool__CRM by branches and pull requests.",
+  "kind": "owner",
+  "pages": false,
+  "source": "Dinis Cruz, 15 Dec 2026, in b.maestro gen 14's session (https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x, read at source by cl-2.infra@dinis), ~15:12 UTC: \"Hi I'm adding ChatGPT to the CRM team , which repo (and its name) should we give that agent/team?\"; 15:17 UTC: \"yes but we don't need the __1 let's go with just Site__Agent__CRM__ChatGPT\". The request pipeline cannot make that exact name (agent homes end in __<number>; a repo_label keeps the label's letters), so in cl-2.infra's session, 15:20 UTC: \"use CRM-ChatGPT\". Its work reaches Site__Tool__CRM by branches and pull requests, reviewed and landed by account B's CRM team."
+}
