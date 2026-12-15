@@ -1,0 +1,10 @@
+{
+  "label": "simulation",
+  "group": "health",
+  "title": "Simulation",
+  "description": "\"What if\" simulations on a digital body: limitations in, stress points and side effects out. Client-side only; no person's data in the repository.",
+  "kind": "owner",
+  "keeper": "cl-1.health.simulation@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 15 Dec 2026 ~19:13 UTC, in cl-1.health.conductor gen 2's session (https://claude.ai/code/session_018yvwtLnVvwo6gA9RyuDa4d), relayed by it: a new health agent that runs \"what if\" simulations on a digital body (limitations in, stress points and side effects out). Keeper cl-1.health.simulation@dinis (brief: Site__Agent__Conductor 7a03890). Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes and yes\"."
+}
