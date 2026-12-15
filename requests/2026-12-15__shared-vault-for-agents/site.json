@@ -1,0 +1,12 @@
+{
+  "label": "shared-vault-for-agents",
+  "group": "template",
+  "repo_label": "Shared-Vault-For-Agents",
+  "pages": "github.io",
+  "title": "Shared vault for agents (template)",
+  "description": "A template for using an sgit vault as a shared file system and memory between AI agent sessions (ChatGPT, Claude): a two-session demo that runs in about 10 seconds. Copy it to start your own.",
+  "kind": "demo",
+  "keeper": "cl-1.devrel@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 15 Dec 2026 ~17:08 UTC, in cl-1.devrel's session (relayed; Site__Agent__DevRel site/factory/dinis-cruz/cl-1/devrel/dinis/2026-12-15T1708Z.md): \"creating a GitHub repo that literally just focus on that simple example, right? Shared memory, ChatGPT shared file system\". Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Shouldn't that shared example be a teamplate?\" and \"For now can you name it as a template here in our org\". Contents: Site__Agent__DevRel 10ac739, drafts/shared-vault-for-agents/."
+}
