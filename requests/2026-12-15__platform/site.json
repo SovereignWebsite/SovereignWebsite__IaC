@@ -1,0 +1,10 @@
+{
+  "label": "platform",
+  "group": "health",
+  "title": "Platform",
+  "description": "The Sovereignty Health platform: the templates, the agents and the setup it offers, moved out of the health hub. Client-side only; no person's data in the repository.",
+  "kind": "owner",
+  "keeper": "cl-1.health.platform@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 15 Dec 2026 ~22:52 UTC, in cl-1.health.conductor gen 2's session (https://claude.ai/code/session_018yvwtLnVvwo6gA9RyuDa4d), relayed by it (transcribed speech; full text Site__Agent__Conductor site/factory/dinis-cruz/cl-1/health/decisions.md): \"what I call the hub is basically the health.sovereign website, and then you have the platform.sovereign website as a separate website, which then we move all that information to it, and then we have a keeper for each one, and then a new address, platform.health, I think. And the platform sells the templates and sells the agents and sells the setup of this, right? ... And Charles gets a keeper.\" (\"Charles\" is the transcription of \"shoulder\".) Dinis Cruz, 15 Dec 2026 ~22:58 UTC, in cl-1.infra's session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf), on Site__Health__Platform at platform.health.sovereignweb.site and Site__Health__Shoulder at shoulder.health.sovereignweb.site: \"Okay, yes, you need to attach that and you need to create those repositories.\""
+}
