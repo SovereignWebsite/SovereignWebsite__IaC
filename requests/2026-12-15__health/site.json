@@ -1,0 +1,11 @@
+{
+  "label": "health",
+  "group": "agents",
+  "singular": true,
+  "agent": "cl-1.health.template@dinis",
+  "pages": "github.io",
+  "title": "Health agents",
+  "description": "The health agents' own site: who they are, their rules, their now and hand-over, with each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Dinis Cruz, 15 Dec 2026 ~15:15 UTC, in cl-1.health.template's session (https://claude.ai/code/session_018yvwtMSUwP2sEEbWeiifEJ), read at source by cl-1.infra: \"so your agent home should be Site__Agent__Health ... if that repo doesn't exist, ask Maestro and infra to create it\". Served on github.io (no certificate spent), as the other agent homes. Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes to all of them\"."
+}

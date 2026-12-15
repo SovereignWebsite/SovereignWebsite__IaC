@@ -1,0 +1,10 @@
+{
+  "label": "ankle",
+  "group": "health",
+  "title": "Ankle",
+  "description": "Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person's data in the repository.",
+  "kind": "owner",
+  "keeper": "cl-1.health.conductor@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 15 Dec 2026 ~17:18 UTC, in cl-1.health.conductor gen 2's session (https://claude.ai/code/session_018yvwtLnVvwo6gA9RyuDa4d), relayed by it: \"can you create another repo just for the elbow and the arm? ... go for elbow, and actually create another one for ankle. So let's start to have these specialized repos and specialized kind of zoomed in diagrams and animations.\" Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes to all of them\"."
+}
