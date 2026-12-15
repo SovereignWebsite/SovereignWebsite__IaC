@@ -131,6 +131,14 @@
       },
       "seed": "signers",
       "source": "Dinis Cruz, 11 Dec 2026 20:56:51Z, in cl-1.newsroom.predictions-2027's session (event e092197a, read at source by cl-1.infra): \"you should have a delivery repo that is where you're going to put those materials. And that's where you're going to render the vault from\". Request: Site__Factory requests/F-0036 (39317fd). Asked by cl-1.services.conductor gen 2. Pages on github.io, as F-0032. Contents pushed by cl-1.newsroom.predictions-2027@dinis. Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"Yes create those repos\"."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0042__ChatGPT-Blender",
+      "create": {
+        "description": "F-0042: a self-contained delivery with its own website: public working files only, text, links and vault references (no media or data in Git); the originals stay in the vaults."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 15 Dec 2026 01:02 UTC, in cl-2.services.video's session (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb, read at source by cl-2.infra@dinis): \"Can you create a new session and delivery repo to capture sone pretty spectacular work that ChatGPT just did with blender\". F-0042 filed in Site__Factory 524a124; name suggested by cl-2.services.conductor gen 4, Dinis may rename. Account B pushes as riskmandate-agent."
     }
   ]
 }
