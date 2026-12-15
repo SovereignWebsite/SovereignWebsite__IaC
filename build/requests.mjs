@@ -11,7 +11,7 @@ export const LABEL = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
 export const FROM_OWNERS = ['AgentiCCells'];
 // Groups of sites under their own subdomain: <label>.<group>.sovereignweb.site. The official list (requests/README.md),
 // agreed by Dinis on 20 Nov 2026 ~12:02 UTC: "I agree with, can you put that on our official guidance"; more will be added.
-export const GROUPS = ['artist', 'cv', 'company', 'organisation', 'invest', 'agents', 'designer', 'tool', 'founder', 'startups', 'demo', 'provider', 'talent', 'author', 'platform', 'frameworks', 'presentations', 'manager', 'services', 'sport', 'business', 'template', 'history', 'cells', 'standards', 'reports', 'health'];
+export const GROUPS = ['artist', 'cv', 'company', 'organisation', 'invest', 'agents', 'designer', 'tool', 'founder', 'startups', 'demo', 'provider', 'talent', 'author', 'platform', 'frameworks', 'presentations', 'manager', 'services', 'sport', 'business', 'template', 'history', 'cells', 'standards', 'reports', 'health', 'learn'];
 // Kept only while a live site still uses it, until that site moves.
 export const LEGACY_GROUPS = ['artists'];
 export const NO_GROUP = {
@@ -59,7 +59,9 @@ export const PROVIDER_GROUPS = ['tool', 'organisation', 'author', 'sport', 'temp
 // in; a moved site lists its old address in "previous", which keeps working through a redirect site.
 export const SINGULAR_FROM = '2026-12-07';
 const groupPart = (r) => (r.group === 'agents' && r.singular === true ? 'agent' : r.group);
-export const host = (r) => `${r.label}.${r.provider ? `${r.provider}.` : ''}${r.group ? `${groupPart(r)}.` : ''}${domain(r)}`;
+// A cell may serve its site in another group ("serve_in"): knee-vr.learn.sovereignweb.site, not knee-vr.education.cells
+// (Dinis, 15 Dec 2026: "the cells is a bit redundant in this particular case"). Its repository keeps its cell name.
+export const host = (r) => (r.serve_in ? `${r.label}.${r.serve_in}.${domain(r)}` : `${r.label}.${r.provider ? `${r.provider}.` : ''}${r.group ? `${groupPart(r)}.` : ''}${domain(r)}`);
 
 export function validate(req, folder = '') {
   const e = [];
@@ -69,6 +71,7 @@ export function validate(req, folder = '') {
   if (!req.group && RESERVED.has(req.label) && !GROUPS.includes(req.label)) e.push(`${folder}: label ${req.label} is reserved`);
   if (folder && !folder.endsWith(`__${req.label}`)) e.push(`${folder}: folder must end with __${req.label}`);
   // A GitHub template repository ("Use this template") and its topics (Dinis, 15 Dec 2026: "Shouldn't that shared example be a teamplate?").
+  if (req.serve_in !== undefined && (req.group !== 'cells' || !GROUPS.includes(req.serve_in) || ['cells', 'agents'].includes(req.serve_in))) e.push(`${folder}: serve_in is for a cell only, and names another group (not cells or agents)`);
   if (req.template !== undefined && req.template !== true) e.push(`${folder}: template is true or left out`);
   if (req.topics !== undefined && (!Array.isArray(req.topics) || req.topics.length > 20 || !req.topics.every((t) => typeof t === 'string' && /^[a-z0-9][a-z0-9-]{0,49}$/.test(t)))) e.push(`${folder}: topics are up to 20 GitHub topics (lower case, digits, hyphens)`);
   if (!req.title || req.title.length > 80) e.push(`${folder}: title is required, at most 80 characters`);
@@ -188,7 +191,7 @@ export function load(dir = 'requests') {
 // Repository names are indexed by type, capitalised (Dinis, 20 Nov 2026 ~12:28 UTC: "the repo should be
 // Site__Organisation__Algarve-Evolution, Site__Artist__Emily-Cruz (note the capitalisation on the names)").
 // A site without a group is Site__<Name>. The old name, Site__<label>, is kept as aka so Org apply renames it.
-export const GROUP_NAMES = { artist: 'Artist', cv: 'CV', company: 'Company', organisation: 'Organisation', invest: 'Invest', agents: 'Agent', designer: 'Designer', tool: 'Tool', founder: 'Founder', startups: 'Startups', demo: 'Demo', provider: 'Provider', talent: 'Talent', author: 'Author', platform: 'Platform', frameworks: 'Frameworks', artists: 'Artist' , presentations: 'Presentations', manager: 'Manager', services: 'Services', sport: 'Sport', business: 'Business', template: 'Template', history: 'History', cells: 'Cell', standards: 'Standards', reports: 'Reports', health: 'Health' };
+export const GROUP_NAMES = { artist: 'Artist', cv: 'CV', company: 'Company', organisation: 'Organisation', invest: 'Invest', agents: 'Agent', designer: 'Designer', tool: 'Tool', founder: 'Founder', startups: 'Startups', demo: 'Demo', provider: 'Provider', talent: 'Talent', author: 'Author', platform: 'Platform', frameworks: 'Frameworks', artists: 'Artist' , presentations: 'Presentations', manager: 'Manager', services: 'Services', sport: 'Sport', business: 'Business', template: 'Template', history: 'History', cells: 'Cell', standards: 'Standards', reports: 'Reports', health: 'Health', learn: 'Learn' };
 export const cap = (label) => label.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('-');
 // provider_label: the provider's own capitals in the repository name, same letters (AWS, not Aws); a cell's topic too
 // (AgileCell__CRM__Design-Agencies, a child of the CRM cell: Dinis, 5 Dec 2026 in cl-4.crm.conductor's session).
