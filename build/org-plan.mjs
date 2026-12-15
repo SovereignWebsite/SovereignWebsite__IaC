@@ -57,6 +57,9 @@ export function plan(org, live) {
       else if (stale.length) actions.push({ action: 'repo.refresh_managed', target: r.name, files: stale, from: Object.fromEntries(stale.map((f) => [f, l.managed_shas[f]])) });
       for (const f of kept) notes.push(`${r.name}: ${f} differs from the seed and is not a version the IaC seeded; kept as the keeper made it`);
     }
+    // A domain moving to another repository (release_cname in org/repos.json): cleared here first, so the new repository,
+    // later in the list, can take it in the same run (Site__SovereignWeb__Site from SovereignWebsite__Home, 15 Dec 2026).
+    if (!r.cname && r.release_cname && l.cname) actions.push({ action: 'pages.clear_cname', target: r.name, cname: l.cname });
     if (r.cname && l.cname !== r.cname) actions.push({ action: 'pages.set_cname', target: r.name });
     for (const [t, perm] of Object.entries(r.teams || {})) if (perm === 'push' && !(l.teams || {})[t]) actions.push({ action: 'team.grant_push', target: r.name, team: t });
     // A person a request names gets push only, by invitation; an unknown login is reported, never invited.

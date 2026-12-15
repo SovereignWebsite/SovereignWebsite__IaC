@@ -94,6 +94,7 @@ for (const a of p.actions) {
     const pol = await gh('GET', `${base}/environments/github-pages/deployment-branch-policies`);
     if (!(pol.data?.branch_policies || []).some((b) => b.name === 'dev')) must(await gh('POST', `${base}/environments/github-pages/deployment-branch-policies`, { name: 'dev', type: 'branch' }), `github-pages deploys from dev only on ${a.target}`);
   } else if (a.action === 'pages.enforce_https') must(await gh('PUT', `${base}/pages`, { cname: r.cname, https_enforced: true }), `HTTPS enforced on ${r.cname}`);
+  else if (a.action === 'pages.clear_cname') must(await gh('PUT', `${base}/pages`, { cname: null }), `custom domain ${a.cname} released from ${a.target}`);
   else if (a.action === 'pages.nudge_certificate') {
     // Remove the custom domain and set it again: GitHub then re-checks DNS and requests the certificate.
     must(await gh('PUT', `${base}/pages`, { cname: null }), `custom domain cleared on ${a.target}`);
