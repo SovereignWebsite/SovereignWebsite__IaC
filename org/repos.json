@@ -88,11 +88,11 @@
     {
       "name": "SovereignWebsite__Home",
       "description": "sovereignweb.site: what Sovereign Web is, what is here and where to go next (the Hub, the agents, the family of sites).",
-      "homepage": "https://sovereignweb.site",
+      "homepage": "https://sovereignwebsite.github.io/SovereignWebsite__Home/",
       "pages": true,
-      "cname": "sovereignweb.site",
       "seed": "seed/SovereignWebsite__Home",
-      "source": "Dinis, 7 Dec 2026, in cl-4.infra's session: \"The bare sovereign web site needs to be basically providing information of what it is and what you can see. So it should be like a professional website that shows, in a way, what's in here, and then the link to the main sites and the hub and all that jazz.\""
+      "source": "Dinis, 7 Dec 2026, in cl-4.infra's session: \"The bare sovereign web site needs to be basically providing information of what it is and what you can see. So it should be like a professional website that shows, in a way, what's in here, and then the link to the main sites and the hub and all that jazz.\" Its domain sovereignweb.site moved to Site__SovereignWeb__Site: Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes to all of them\", to creating Site__SovereignWeb__Site and moving sovereignweb.site to it (starting from Home's content, cl-1.infra's recommendation) and Site__SovereignWeb__Org (sovereignweb.org once its Route 53 zone id is in IaC). Names: Dinis in cl-1.maestro's session, 14 Dec 2026, relayed: \"Site__SovereignWeb__Site and Site__SovereignWeb__Org\".",
+      "release_cname": true
     },
     {
       "name": "SovereignWebsite__Hub",
@@ -123,6 +123,31 @@
         "to": "hub.sovereignweb.site",
         "label": "hub"
       }
+    },
+    {
+      "name": "Site__SovereignWeb__Site",
+      "description": "sovereignweb.site: what Sovereign Web is, what is here and where to go next (the Hub, the agents, the family of sites).",
+      "homepage": "https://sovereignweb.site",
+      "pages": true,
+      "cname": "sovereignweb.site",
+      "seed": "seed/SovereignWebsite__Home",
+      "source": "Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes to all of them\", to creating Site__SovereignWeb__Site and moving sovereignweb.site to it (starting from Home's content, cl-1.infra's recommendation) and Site__SovereignWeb__Org (sovereignweb.org once its Route 53 zone id is in IaC). Names: Dinis in cl-1.maestro's session, 14 Dec 2026, relayed: \"Site__SovereignWeb__Site and Site__SovereignWeb__Org\"."
+    },
+    {
+      "name": "Site__SovereignWeb__Org",
+      "description": "sovereignweb.org: the Sovereign Web site on .org. Served on GitHub's address until sovereignweb.org's DNS is in IaC.",
+      "homepage": "https://sovereignwebsite.github.io/Site__SovereignWeb__Org/",
+      "pages": true,
+      "seed": "seed/site-template",
+      "vars": {
+        "label": "sovereignweb-org",
+        "repo": "Site__SovereignWeb__Org",
+        "host": "sovereignwebsite.github.io/Site__SovereignWeb__Org",
+        "title": "Sovereign Web (.org)",
+        "description": "The Sovereign Web site on .org.",
+        "kind": "owner"
+      },
+      "source": "Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes to all of them\", to creating Site__SovereignWeb__Site and moving sovereignweb.site to it (starting from Home's content, cl-1.infra's recommendation) and Site__SovereignWeb__Org (sovereignweb.org once its Route 53 zone id is in IaC). Names: Dinis in cl-1.maestro's session, 14 Dec 2026, relayed: \"Site__SovereignWeb__Site and Site__SovereignWeb__Org\"."
     }
   ]
 }

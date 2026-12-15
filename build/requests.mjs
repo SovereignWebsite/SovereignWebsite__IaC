@@ -68,6 +68,9 @@ export function validate(req, folder = '') {
   // Reserved names guard the top level only; a group's own home page (label = group, no group) is allowed.
   if (!req.group && RESERVED.has(req.label) && !GROUPS.includes(req.label)) e.push(`${folder}: label ${req.label} is reserved`);
   if (folder && !folder.endsWith(`__${req.label}`)) e.push(`${folder}: folder must end with __${req.label}`);
+  // A GitHub template repository ("Use this template") and its topics (Dinis, 15 Dec 2026: "Shouldn't that shared example be a teamplate?").
+  if (req.template !== undefined && req.template !== true) e.push(`${folder}: template is true or left out`);
+  if (req.topics !== undefined && (!Array.isArray(req.topics) || req.topics.length > 20 || !req.topics.every((t) => typeof t === 'string' && /^[a-z0-9][a-z0-9-]{0,49}$/.test(t)))) e.push(`${folder}: topics are up to 20 GitHub topics (lower case, digits, hyphens)`);
   if (!req.title || req.title.length > 80) e.push(`${folder}: title is required, at most 80 characters`);
   if (!req.description || req.description.length > 200) e.push(`${folder}: description is required, at most 200 characters`);
   // Every site has a group (Dinis, 20 Nov 2026 ~21:05 UTC: "Everything should have a group for now"), but for the two
@@ -253,6 +256,8 @@ function sites(requests) {
     ...(hasDomain(r) ? { homepage: `https://${r.keep_address ? r.from.address : host(r)}`, pages: true, cname: r.keep_address ? r.from.address : host(r) } : hasPages(r) ? { homepage: `https://${githubIo(r)}/`, pages: true } : { pages: false }),
     ...(r.from ? { transfer_from: `${r.from.owner}/${r.from.repo}` } : { seed: !hasPages(r) ? 'seed/home-template' : r.group === 'cells' ? 'seed/cell-template' : r.agent ? 'seed/agent-template' : ACCESS[r.access || 'public'] }),
     ...(r.collaborators ? { collaborators: r.collaborators } : {}),
+    ...(r.template ? { is_template: true } : {}),
+    ...(r.topics ? { topics: [...r.topics].sort() } : {}),
     // "signers_only": the agents whose keys alone may sign what this site deploys. Org apply writes
     // .github/ci/signers-pin.json (only if missing) and limits Pages to deploy from dev. On GitHub several agents share
     // one owner's login, so a signature is what tells them apart (security.aws.a, 30 Nov 2026, roles.aws.platform;

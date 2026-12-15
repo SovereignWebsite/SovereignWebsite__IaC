@@ -34,13 +34,14 @@ export function plan(org, live) {
       if (r.pages) actions.push({ action: 'pages.enable', target: r.name });
       if (r.cname) actions.push({ action: 'pages.set_cname', target: r.name });
       if (r.seed) actions.push({ action: 'repo.seed', target: r.name });
+      if (r.topics) actions.push({ action: 'repo.set_topics', target: r.name, topics: r.topics });
       for (const [t, perm] of Object.entries(r.teams || {})) if (perm === 'push') actions.push({ action: 'team.grant_push', target: r.name, team: t });
       if (r.protect) actions.push({ action: 'repo.protect_branches', target: r.name });
       if (r.signers_only) actions.push({ action: 'repo.pin_signers', target: r.name, agents: r.signers_only });
       for (const [u, perm] of Object.entries(r.collaborators || {})) actions.push({ action: 'repo.invite_collaborator', target: r.name, user: u, permission: perm });
       continue;
     }
-    const diff = ['description', 'has_wiki', 'has_projects', 'delete_branch_on_merge', 'allow_merge_commit', 'allow_squash_merge', 'allow_rebase_merge', 'homepage'].filter((k) => r[k] !== undefined && (l[k] ?? null) !== (r[k] ?? null));
+    const diff = ['description', 'has_wiki', 'has_projects', 'delete_branch_on_merge', 'allow_merge_commit', 'allow_squash_merge', 'allow_rebase_merge', 'homepage', 'is_template'].filter((k) => r[k] !== undefined && (l[k] ?? null) !== (r[k] ?? null));
     if (diff.length) actions.push({ action: 'repo.update_settings', target: r.name, fields: diff });
     if (l.default_branch !== r.default_branch) {
       if (!l.has_dev) actions.push({ action: 'branch.create_dev', target: r.name });
@@ -57,7 +58,11 @@ export function plan(org, live) {
       else if (stale.length) actions.push({ action: 'repo.refresh_managed', target: r.name, files: stale, from: Object.fromEntries(stale.map((f) => [f, l.managed_shas[f]])) });
       for (const f of kept) notes.push(`${r.name}: ${f} differs from the seed and is not a version the IaC seeded; kept as the keeper made it`);
     }
+    // A domain moving to another repository (release_cname in org/repos.json): cleared here first, so the new repository,
+    // later in the list, can take it in the same run (Site__SovereignWeb__Site from SovereignWebsite__Home, 15 Dec 2026).
+    if (!r.cname && r.release_cname && l.cname) actions.push({ action: 'pages.clear_cname', target: r.name, cname: l.cname });
     if (r.cname && l.cname !== r.cname) actions.push({ action: 'pages.set_cname', target: r.name });
+    if (r.topics && [...(l.topics || [])].sort().join(',') !== r.topics.join(',')) actions.push({ action: 'repo.set_topics', target: r.name, topics: r.topics });
     for (const [t, perm] of Object.entries(r.teams || {})) if (perm === 'push' && !(l.teams || {})[t]) actions.push({ action: 'team.grant_push', target: r.name, team: t });
     // A person a request names gets push only, by invitation; an unknown login is reported, never invited.
     for (const [u, perm] of Object.entries(r.collaborators || {})) {

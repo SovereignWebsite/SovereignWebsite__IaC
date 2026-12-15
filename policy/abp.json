@@ -421,6 +421,8 @@
         "repo.protect_branches",
         "pages.enforce_https",
         "pages.nudge_certificate",
+        "pages.clear_cname",
+        "repo.set_topics",
         "repo.rename",
         "repo.invite_collaborator",
         "repo.refresh_managed"
@@ -437,7 +439,7 @@
         "ruleset.delete",
         "ruleset.weaken"
       ],
-      "note": "A repository that exists but is not in org/repos.json is reported, never deleted. repo.seed only adds files that are missing on dev, never overwrites. repo.refresh_managed replaces only the files listed in build/managed.mjs (today .github/ci/signers.mjs), and only when the site has exactly an earlier version the IaC seeded (seed/managed-history.json); a keeper's own change is kept and reported. pages.nudge_certificate re-sets the same custom domain only when Pages has no certificate or a failed one, so GitHub retries issuing it; it never runs while a certificate is pending.",
+      "note": "A repository that exists but is not in org/repos.json is reported, never deleted. repo.seed only adds files that are missing on dev, never overwrites. repo.refresh_managed replaces only the files listed in build/managed.mjs (today .github/ci/signers.mjs), and only when the site has exactly an earlier version the IaC seeded (seed/managed-history.json); a keeper's own change is kept and reported. pages.nudge_certificate re-sets the same custom domain only when Pages has no certificate or a failed one, so GitHub retries issuing it; it never runs while a certificate is pending. pages.clear_cname removes a custom domain only from a repository whose org/repos.json entry says release_cname (a domain moving to another repository, Dinis's word recorded there).",
       "protection": {
         "main": "no deletion, no force push, no direct update; only organisation admins (Dinis) bypass, so main moves only when Dinis merges a release",
         "dev": "no deletion, no force push; agents push here, and every push runs Checks including the policy path check"

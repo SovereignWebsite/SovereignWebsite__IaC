@@ -394,6 +394,26 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.ok(!old.ok && old.bad[0].includes('v1.2.4'), 'an older deploy still live fails after the wait');
   rmSync(d, { recursive: true, force: true });
 }
+// A domain moving between repositories (15 Dec 2026): the old one, marked release_cname, is cleared before the new
+// one, later in org/repos.json, takes the domain in the same run; without release_cname nothing is ever cleared.
+{
+  const org = { defaults: { default_branch: 'dev' }, repos: [{ name: 'Old', pages: true, release_cname: true }, { name: 'New', pages: true, cname: 'x.example' }] };
+  const live = { Old: { default_branch: 'dev', has_dev: true, has_pages: true, cname: 'x.example' } };
+  const a = plan(org, live).actions.map((x) => `${x.action} ${x.target}`);
+  assert.ok(a.indexOf('pages.clear_cname Old') >= 0 && a.indexOf('pages.clear_cname Old') < a.indexOf('pages.set_cname New'), 'the old repository releases the domain before the new one takes it');
+  const keep = plan({ ...org, repos: [{ name: 'Old', pages: true }] }, live).actions.map((x) => x.action);
+  assert.ok(!keep.includes('pages.clear_cname'), 'without release_cname a domain is never cleared');
+}
+// A request may make its repository a GitHub template ("template": true) and give it topics (15 Dec 2026).
+{
+  const R = await import('../build/requests.mjs');
+  assert.deepEqual(R.validate({ label: 'x', group: 'template', title: 't', description: 'd', kind: 'demo', keeper: 'a.b@c.dinis', design: 'd.e@f.dinis', template: true, topics: ['ai-agents', 'sgit'] }, '2026-12-15__x'), [], 'template and topics validate');
+  assert.ok(R.validate({ label: 'x', group: 'template', title: 't', description: 'd', kind: 'demo', keeper: 'a.b@c.dinis', design: 'd.e@f.dinis', template: 'yes', topics: ['Bad Topic'] }, '2026-12-15__x').length === 2, 'a bad template flag and topic are refused');
+  const org = { defaults: { default_branch: 'dev' }, repos: [{ name: 'T', is_template: true, topics: ['a', 'b'] }] };
+  const acts = plan(org, { T: { default_branch: 'dev', has_dev: true, is_template: false, topics: ['a'] } }).actions;
+  assert.ok(acts.some((x) => x.action === 'repo.update_settings' && x.fields.includes('is_template')) && acts.some((x) => x.action === 'repo.set_topics' && x.topics.join() === 'a,b'), 'an existing repository becomes a template and gets its topics');
+  assert.equal(plan(org, { T: { default_branch: 'dev', has_dev: true, is_template: true, topics: ['b', 'a'] } }).actions.length, 0, 'nothing to do once they match');
+}
 // The site pipeline: build makes version.json and the chip on every page; quality fails on a broken internal link,
 // an em dash in visible text, the family strip or a leaked key; pages.yml versions from tags, then deploys, then tags.
 {

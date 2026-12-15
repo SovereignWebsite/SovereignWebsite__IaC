@@ -1,0 +1,10 @@
+{
+  "label": "skeleton",
+  "group": "health",
+  "title": "Skeleton",
+  "description": "A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.",
+  "kind": "owner",
+  "keeper": "cl-1.health.conductor@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 15 Dec 2026 ~17:14 UTC, in cl-1.health.conductor gen 2's session (https://claude.ai/code/session_018yvwtLnVvwo6gA9RyuDa4d), relayed by it: \"start a new healthcare delivery ... a back ... we need a 3D element ... a back skeleton ... focus on biomechanics ... maybe we have skeleton and then we have back ... let's kickstart it\". Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes to all of them\"."
+}
