@@ -414,6 +414,15 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   assert.ok(acts.some((x) => x.action === 'repo.update_settings' && x.fields.includes('is_template')) && acts.some((x) => x.action === 'repo.set_topics' && x.topics.join() === 'a,b'), 'an existing repository becomes a template and gets its topics');
   assert.equal(plan(org, { T: { default_branch: 'dev', has_dev: true, is_template: true, topics: ['b', 'a'] } }).actions.length, 0, 'nothing to do once they match');
 }
+// A cell served in another group (15 Dec 2026): its repository keeps its cell name, its site takes <label>.<group>.
+{
+  const R = await import('../build/requests.mjs');
+  const c = { label: 'knee-vr', group: 'cells', provider: 'education', repo_label: 'Knee-VR', title: 't', description: 'd', kind: 'owner', keeper: 'a.b@c.dinis', design: 'd.e@f.dinis', serve_in: 'learn' };
+  assert.deepEqual(R.validate(c, '2026-12-11__knee-vr'), [], 'a cell may serve in learn');
+  assert.equal(R.repoName(c), 'AgileCell__Education__Knee-VR'); assert.equal(R.host(c), 'knee-vr.learn.sovereignweb.site');
+  assert.ok(R.validate({ ...c, group: 'tool', provider: undefined }, '2026-12-11__knee-vr').some((e) => e.includes('serve_in')), 'only a cell may');
+  assert.ok(R.validate({ ...c, serve_in: 'agents' }, '2026-12-11__knee-vr').some((e) => e.includes('serve_in')), 'not into agents');
+}
 // The site pipeline: build makes version.json and the chip on every page; quality fails on a broken internal link,
 // an em dash in visible text, the family strip or a leaked key; pages.yml versions from tags, then deploys, then tags.
 {
