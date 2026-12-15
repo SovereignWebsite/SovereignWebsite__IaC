@@ -8,5 +8,15 @@
   "kind": "demo",
   "keeper": "cl-1.devrel@dinis",
   "design": "cl-1.design@SovereignWebsite.dinis",
-  "source": "Dinis Cruz, 15 Dec 2026 ~17:08 UTC, in cl-1.devrel's session (relayed; Site__Agent__DevRel site/factory/dinis-cruz/cl-1/devrel/dinis/2026-12-15T1708Z.md): \"creating a GitHub repo that literally just focus on that simple example, right? Shared memory, ChatGPT shared file system\". Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Shouldn't that shared example be a teamplate?\" and \"For now can you name it as a template here in our org\". Contents: Site__Agent__DevRel 10ac739, drafts/shared-vault-for-agents/."
+  "source": "Dinis Cruz, 15 Dec 2026 ~17:08 UTC, in cl-1.devrel's session (relayed; Site__Agent__DevRel site/factory/dinis-cruz/cl-1/devrel/dinis/2026-12-15T1708Z.md): \"creating a GitHub repo that literally just focus on that simple example, right? Shared memory, ChatGPT shared file system\". Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Shouldn't that shared example be a teamplate?\" and \"For now can you name it as a template here in our org\". Contents: Site__Agent__DevRel 10ac739, drafts/shared-vault-for-agents/. Template flag and topics asked by cl-1.devrel (15 Dec 17:37 UTC), on Dinis's \"Shouldn't that shared example be a teamplate?\".",
+  "template": true,
+  "topics": [
+    "ai-agents",
+    "chatgpt",
+    "claude",
+    "shared-memory",
+    "sgit",
+    "encryption",
+    "agent-skills"
+  ]
 }

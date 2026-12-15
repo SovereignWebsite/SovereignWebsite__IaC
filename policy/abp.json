@@ -422,6 +422,7 @@
         "pages.enforce_https",
         "pages.nudge_certificate",
         "pages.clear_cname",
+        "repo.set_topics",
         "repo.rename",
         "repo.invite_collaborator",
         "repo.refresh_managed"

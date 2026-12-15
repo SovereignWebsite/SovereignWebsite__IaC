@@ -14,7 +14,7 @@ const refused = checkActions(load(), p);
 if (refused.length) { console.error(refused.join('\n')); process.exit(1); }
 const org = withRequests(JSON.parse(readFileSync('org/repos.json', 'utf8')));
 const spec = Object.fromEntries(wanted(org).map((r) => [r.name, r]));
-const settings = (r) => ({ description: r.description, homepage: r.homepage, has_wiki: r.has_wiki, has_projects: r.has_projects, delete_branch_on_merge: r.delete_branch_on_merge, allow_merge_commit: r.allow_merge_commit, allow_squash_merge: r.allow_squash_merge, allow_rebase_merge: r.allow_rebase_merge });
+const settings = (r) => ({ description: r.description, homepage: r.homepage, has_wiki: r.has_wiki, has_projects: r.has_projects, delete_branch_on_merge: r.delete_branch_on_merge, allow_merge_commit: r.allow_merge_commit, allow_squash_merge: r.allow_squash_merge, allow_rebase_merge: r.allow_rebase_merge, ...(r.is_template !== undefined ? { is_template: r.is_template } : {}) });
 const must = (r, what, ok = [200, 201, 204]) => { if (!ok.includes(r.status)) throw new Error(`${what}: HTTP ${r.status} ${r.data?.message || ''}`); console.log(`done: ${what}`); };
 
 for (const a of p.actions) {
@@ -94,6 +94,7 @@ for (const a of p.actions) {
     const pol = await gh('GET', `${base}/environments/github-pages/deployment-branch-policies`);
     if (!(pol.data?.branch_policies || []).some((b) => b.name === 'dev')) must(await gh('POST', `${base}/environments/github-pages/deployment-branch-policies`, { name: 'dev', type: 'branch' }), `github-pages deploys from dev only on ${a.target}`);
   } else if (a.action === 'pages.enforce_https') must(await gh('PUT', `${base}/pages`, { cname: r.cname, https_enforced: true }), `HTTPS enforced on ${r.cname}`);
+  else if (a.action === 'repo.set_topics') must(await gh('PUT', `${base}/topics`, { names: a.topics }), `topics ${a.topics.join(', ')} on ${a.target}`);
   else if (a.action === 'pages.clear_cname') must(await gh('PUT', `${base}/pages`, { cname: null }), `custom domain ${a.cname} released from ${a.target}`);
   else if (a.action === 'pages.nudge_certificate') {
     // Remove the custom domain and set it again: GitHub then re-checks DNS and requests the certificate.
