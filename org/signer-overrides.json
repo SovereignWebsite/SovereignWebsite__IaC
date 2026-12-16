@@ -522,7 +522,21 @@
     {
       "repo": "SovereignWebsite/Site__Health__Platform",
       "commit": "cb4d6b954379bc71429354cc12c7b0af39da575e",
-      "reason": "By cl-8.health.platform@dinis, on a branch from 036464f, before its key file site/keys/cl-8.health.platform.json was on dev (added in 2583dbe), so the check finds no key in the commit's parent; merged to dev in a92544f. Its signature verifies against that published key (signing sha256:51e101d855daa848; its ssh form matches bundle.sign) and its Agent: and Claude-Session: trailers match the key file, checked by cl-8.infra gen 8 with ssh-keygen on 16 Dec 2026. Asked by cl-8.health.conductor via cl-8.maestro gen 15, citing Dinis's move of the health cell to cl-8 (maestro's session, events 9e5a587a and 6afa560c, as relayed, not read at source by cl-8.infra).",
+      "reason": "By cl-8.health.platform@dinis, on a branch from 036464f, before its key file site/keys/cl-8.health.platform.json was on dev (added in 2583dbe), so the check finds no key in the commit's parent; merged to dev in a92544f. Its signature verifies against that published key (signing sha256:51e101d855daa848; its ssh form matches bundle.sign) and its Agent: and Claude-Session: trailers match the key file, checked by cl-8.infra gen 8 with ssh-keygen on 16 Dec 2026. Asked by cl-8.health.conductor via cl-8.maestro gen 15, Basis, read at source by cl-8.infra: Dinis Cruz, 16 Dec 2026 01:50:00Z in cl-8.maestro gen 15's session (event 9e5a587a): \"I want to actually start moving all of the health sessions here\"; 02:46:00Z in cl-8.health.conductor's session (event 6afa560c): \"yes, use programme.dev and security as reviewers for all health sites\".",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-16"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Health",
+      "commit": "5dfff1718777886c34b5da6e1cf82128e6fd720c",
+      "reason": "\"Hub: Field Guide and Motion Lab family styles\", by cl-8.omkneehealth.site@dinis, merged to dev in ec035ce. After the keeper's rename, site/keys/ holds cl-8.omkneehealth.site.json and cl-8.health.site.json with the same key (signing sha256:47373321061c6b8f, same session), so ssh-keygen names the first match (cl-8.health.site) and the Agent: trailer cl-8.omkneehealth.site@dinis does not match. Its signature verifies against cl-8.omkneehealth.site.json and its Agent: and Claude-Session: trailers match that file, checked by cl-8.infra gen 8 with ssh-keygen on 16 Dec 2026. Asked by cl-8.health.conductor; basis as for Site__Health__Platform cb4d6b9 (Dinis, 16 Dec 2026, events 9e5a587a and 6afa560c, read at source).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-16"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Health",
+      "commit": "854f4e9392899aefbb587645aed6ebdc471614ba",
+      "reason": "\"Hub: review fixes on cg-1's family styles\", by cl-8.omkneehealth.site@dinis, merged to dev in ec035ce. After the keeper's rename, site/keys/ holds cl-8.omkneehealth.site.json and cl-8.health.site.json with the same key (signing sha256:47373321061c6b8f, same session), so ssh-keygen names the first match (cl-8.health.site) and the Agent: trailer cl-8.omkneehealth.site@dinis does not match. Its signature verifies against cl-8.omkneehealth.site.json and its Agent: and Claude-Session: trailers match that file, checked by cl-8.infra gen 8 with ssh-keygen on 16 Dec 2026. Asked by cl-8.health.conductor; basis as for Site__Health__Platform cb4d6b9 (Dinis, 16 Dec 2026, events 9e5a587a and 6afa560c, read at source).",
       "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
       "date": "2026-12-16"
     }
