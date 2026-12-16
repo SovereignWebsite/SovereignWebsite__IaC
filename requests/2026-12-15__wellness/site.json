@@ -1,0 +1,10 @@
+{
+  "label": "wellness",
+  "group": "health",
+  "title": "Wellness",
+  "description": "Wellness in the Sovereignty Health family. Client-side only; no person's data in the repository.",
+  "kind": "owner",
+  "keeper": "cl-1.health.wellness@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 15 Dec 2026 ~23:17 UTC, in cl-1.infra's session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf): \"Ok you are going to get one more request to create a wellness site, on the health, so that we also do this. wellness.health.sovereignweb.site\". Keeper named by cl-1.health.conductor gen 2 (https://claude.ai/code/session_018yvwtLnVvwo6gA9RyuDa4d), 23:22 UTC: cl-1.health.wellness@dinis."
+}
