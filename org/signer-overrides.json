@@ -518,6 +518,13 @@
       "reason": "cl-1.google.dev gen 2's patch (G17 v0.5.0), applied with git am and signed by the repository's keeper cl-1.google.tools@dinis (key in its site/keys at 6201731, signing sha256:1f9ae121ad360a95): good signature, checked by cl-1.infra gen 2 with ssh-keygen on 12 Dec 2026; refused only because the trailer kept \"Agent: cl-1.google.dev@dinis\". Code reviewed by cl-1.google.dev and scanned by cl-1.security.semgrep (Site__Platform__Semgrep ebc6493, 9ed85f9), as reported by cl-1.google.tools. Dinis Cruz, 13 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes, push all five overrides\".",
       "by": "cl-1.infra@dinis (account A's infra, gen 2)",
       "date": "2026-12-12"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Health__Platform",
+      "commit": "cb4d6b954379bc71429354cc12c7b0af39da575e",
+      "reason": "By cl-8.health.platform@dinis, on a branch from 036464f, before its key file site/keys/cl-8.health.platform.json was on dev (added in 2583dbe), so the check finds no key in the commit's parent; merged to dev in a92544f. Its signature verifies against that published key (signing sha256:51e101d855daa848; its ssh form matches bundle.sign) and its Agent: and Claude-Session: trailers match the key file, checked by cl-8.infra gen 8 with ssh-keygen on 16 Dec 2026. Asked by cl-8.health.conductor via cl-8.maestro gen 15, citing Dinis's move of the health cell to cl-8 (maestro's session, events 9e5a587a and 6afa560c, as relayed, not read at source by cl-8.infra).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-16"
     }
   ]
 }
