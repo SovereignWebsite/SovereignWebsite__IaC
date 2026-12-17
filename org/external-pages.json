@@ -155,6 +155,14 @@
       },
       "seed": "signers",
       "source": "Dinis Cruz, 12 Dec 2026 11:36:26Z, typed in cl-8.services.conductor gen 5's session (event 1e976654, read at source by cl-8.infra gen 8), answering \"Do you want me to start F-0038, Portugal by region, with a 50 USD first-week cap, the new agent and the two repositories?\": \"Yes, start the 3 services. The 3 deliveries, right?\". Plan: Site__Agent__Conductor a07cec0, site/factory/dinis-cruz/cl-8/services/brief-portugal-by-region.md. Asked of cl-8.infra by cl-8.maestro gen 15. Pages on github.io, as F-0035. Contents pushed by cl-8.services.regions@dinis and cl-8.services.conductor."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev",
+      "create": {
+        "description": "F-0043: past.dev, a proof of concept, benchmark and joint go-to-market delivery: public working files only, text, links and vault references; the originals stay in the vaults."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 17 Dec 2026 11:21:17 UTC, in cl-1.maestro's session (event 2147159c-6119-8391-a23d-0957ba7022eb, read at source by cl-1.services.conductor gen 3), answering \"Shall I start the past.dev delivery through cl-1.services.conductor?\": \"Yes you need to create a delivery repo\". F-0043 filed in Site__Factory 0bd57be. Pages on github.io (no custom domain), as F-0002. Contents pushed by cl-1.services.conductor and its F-0043 worker (account A's existing SovereignWeb-Site access; no collaborator entry). Dinis Cruz, 17 Dec 2026 ~11:24 UTC, in cl-1.infra's session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf), asked \"Shall I create SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev now?\": \"Yes\"."
     }
   ]
 }
