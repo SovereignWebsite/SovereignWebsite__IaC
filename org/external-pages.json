@@ -163,6 +163,14 @@
       },
       "seed": "signers",
       "source": "Dinis Cruz, 17 Dec 2026 11:21:17 UTC, in cl-1.maestro's session (event 2147159c-6119-8391-a23d-0957ba7022eb, read at source by cl-1.services.conductor gen 3), answering \"Shall I start the past.dev delivery through cl-1.services.conductor?\": \"Yes you need to create a delivery repo\". F-0043 filed in Site__Factory 0bd57be. Pages on github.io (no custom domain), as F-0002. Contents pushed by cl-1.services.conductor and its F-0043 worker (account A's existing SovereignWeb-Site access; no collaborator entry). Dinis Cruz, 17 Dec 2026 ~11:24 UTC, in cl-1.infra's session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf), asked \"Shall I create SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev now?\": \"Yes\"."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "create": {
+        "description": "F-0044: RiskMandate in practice, a demo and presentation delivery: public working files only, text, links and vault references; the originals stay in the vaults."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 17 Dec 2026 ~11:30 UTC, in cl-1.maestro's session (relayed by cl-1.maestro): yes to a second delivery, \"RiskMandate in practice: demo and presentation\", to start now. F-0044 and name from cl-1.services.conductor gen 3 (11:28 UTC). Pages on github.io (no custom domain), as F-0002. Contents pushed by cl-1.services.conductor and its workers (account A's existing SovereignWeb-Site access; no collaborator entry). Dinis Cruz, 17 Dec 2026 ~11:43 UTC, in cl-1.infra's session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf), asked \"Shall I create Site__Delivery__F-0044__RiskMandate-In-Practice now?\": \"Yes\"."
     }
   ]
 }
