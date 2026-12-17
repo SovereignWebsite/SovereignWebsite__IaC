@@ -539,6 +539,125 @@
       "reason": "\"Hub: review fixes on cg-1's family styles\", by cl-8.omkneehealth.site@dinis, merged to dev in ec035ce. After the keeper's rename, site/keys/ holds cl-8.omkneehealth.site.json and cl-8.health.site.json with the same key (signing sha256:47373321061c6b8f, same session), so ssh-keygen names the first match (cl-8.health.site) and the Agent: trailer cl-8.omkneehealth.site@dinis does not match. Its signature verifies against cl-8.omkneehealth.site.json and its Agent: and Claude-Session: trailers match that file, checked by cl-8.infra gen 8 with ssh-keygen on 16 Dec 2026. Asked by cl-8.health.conductor; basis as for Site__Health__Platform cb4d6b9 (Dinis, 16 Dec 2026, events 9e5a587a and 6afa560c, read at source).",
       "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
       "date": "2026-12-16"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "3cb91e20a390c4cf307110e23e87c6c79b3df92b",
+      "reason": "F-0044 dev, editor: publish key: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "0fea32127270af8a34d68ddc39b71ea2b60bebb1",
+      "reason": "F-0044 dev, editor: review: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "8fd47e3834433ec45c3d1fef041dc592b4ae2ee9",
+      "reason": "F-0044 dev, editor: review: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "25a560d1f53b682e9a7df3bfd299c5cce08aa897",
+      "reason": "F-0044 dev, editor: review: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "bd6975d9b62b15bd633f7eaf7fc1f8dd23d1cce2",
+      "reason": "F-0044 dev, dev: publish key: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "81502bac1c7e924c736fa5ad443adc080d1abb93",
+      "reason": "F-0044 dev, dev: pages.yml: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "8b993444404c3576d8f46f13d21da6ec9bbf963c",
+      "reason": "F-0044 dev, dev: talk: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "f802deb507f41a1f960e42ce8dab66541ba2d153",
+      "reason": "F-0044 dev, designer: key: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "fdc0ef80e0fb37c3a266e5c39e1a2d89ad840eed",
+      "reason": "F-0044 dev, designer: slides v0.5: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "65cd9191fa374dcd658a8611f257ab569f6bb679",
+      "reason": "F-0044 dev, designer: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "commit": "e88746e68175ef18566596eb4e24dc36c41bef6b",
+      "reason": "F-0044 dev, designer: signed by the cloud environment's own ED25519 signer (SHA256:32dP45eS..., in no published key): /root/.gitconfig sets gpg.ssh.program=/tmp/code-sign and this clone had not set ssh-keygen locally (tools/setup-signing.sh does). Signers checks everything since the last deploy (48cf953). All five F-0044 agents now verify with their own keys (dev 473bb47, 02b4716; editor d5a711f; outreach 74450db; designer 76eabc8). Checked by clone by b.maestro gen 14 and services.conductor, 17 Dec 2026; history not rewritten (no force-push). Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos",
+      "commit": "a79de86408f8e04481c3f7df9ba7c59db4259443",
+      "reason": "F-0041 dev, Signers red since 690cb68: a key rotation: one commit changes site/keys/<name>.json to the new generation's key and retires the old one, so signers.mjs checks it against the parent's key and refuses it (no rotation path yet; services.conductor makes no rotations there until there is one). editor-4 gen 2 key.SHAs resolved by clone by services.conductor, relayed by b.maestro gen 14, 17 Dec 2026; history not rewritten. Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos",
+      "commit": "a6c19eae9b58ce4a3f55ee830c01774d9647d33f",
+      "reason": "F-0041 dev, Signers red since 690cb68: a key rotation: one commit changes site/keys/<name>.json to the new generation's key and retires the old one, so signers.mjs checks it against the parent's key and refuses it (no rotation path yet; services.conductor makes no rotations there until there is one). editor-5 gen 2 key.SHAs resolved by clone by services.conductor, relayed by b.maestro gen 14, 17 Dec 2026; history not rewritten. Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos",
+      "commit": "5b7e918bc81b831c009ce2783c1c74d65ce2afdc",
+      "reason": "F-0041 dev, Signers red since 690cb68: a key rotation: one commit changes site/keys/<name>.json to the new generation's key and retires the old one, so signers.mjs checks it against the parent's key and refuses it (no rotation path yet; services.conductor makes no rotations there until there is one). editor-2 gen 2 key.SHAs resolved by clone by services.conductor, relayed by b.maestro gen 14, 17 Dec 2026; history not rewritten. Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos",
+      "commit": "96179f8d5d0770d68537a6dc0e0c421485df2403",
+      "reason": "F-0041 dev, Signers red since 690cb68: signed before editor-2 gen 1's key was published in the repository. SHAs resolved by clone by services.conductor, relayed by b.maestro gen 14, 17 Dec 2026; history not rewritten. Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos",
+      "commit": "544c33b1d30fb277caf4d02c470692b5108ef6ef",
+      "reason": "F-0041 dev, Signers red since 690cb68: signed before editor-2 gen 1's key was published in the repository. SHAs resolved by clone by services.conductor, relayed by b.maestro gen 14, 17 Dec 2026; history not rewritten. Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos",
+      "commit": "96f892fbace9dcaaf58538a012bcbde2b755c8fc",
+      "reason": "F-0041 dev, Signers red since 690cb68: signed before editor-2 gen 1's key was published in the repository. SHAs resolved by clone by services.conductor, relayed by b.maestro gen 14, 17 Dec 2026; history not rewritten. Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
+      "by": "cl-2.infra@dinis (gen 2)",
+      "date": "2026-12-17"
     }
   ]
 }
