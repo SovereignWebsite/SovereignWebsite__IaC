@@ -527,6 +527,11 @@
             "repository": "SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos",
             "user": "riskmandate-agent",
             "permission": "push"
+          },
+          {
+            "repository": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+            "user": "riskmandate-agent",
+            "permission": "push"
           }
         ]
       },

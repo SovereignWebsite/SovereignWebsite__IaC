@@ -1207,5 +1207,35 @@ console.log('OK (signers_only plans the pin)');
   const f = await check(tip, [run(other), run(base)]); assert.equal(f.since, base, 'a marker that is not an ancestor is skipped for one that is'); assert.equal(f.res.refused.length, 1, 'a force push is checked in full since the last deployed ancestor');
   fs.rmSync(d, { recursive: true, force: true }); }
 console.log('OK (R-031: checked since the last deployed commit, from the Actions API)');
+// Key rotation (Dinis, 17 Dec 2026, in cl-2.infra's session: "go ahead with the rotation path design"): an existing
+// site/keys/<name>.json changes only by its own key, a voucher it names, or an infra agent with a Factory key.
+{ const fs = await import('node:fs'); const { execFileSync: x } = await import('node:child_process'); const { tmpdir } = await import('node:os');
+  const S = await import('../seed/site-template/.github/ci/signers.mjs');
+  const d = fs.mkdtempSync(`${tmpdir()}/rotate-`), r = `${d}/r`, git = (...a) => x('git', ['-C', r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'gpg.format=ssh', '-c', 'gpg.ssh.program=ssh-keygen', ...a], { encoding: 'utf8' }).trim();
+  const key = (n, agent = `${n}@X.y`) => { x('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/${n}`]); return { n, agent, status: 'active', session: `https://claude.ai/code/session_${n}`, bundle: { sign: x('ssh-keygen', ['-e', '-m', 'PKCS8', '-f', `${d}/${n}.pub`], { encoding: 'utf8' }) } }; };
+  const V = key('v'), X = key('x'), I = key('i', 'cl-9.infra@X.y'), E1 = key('e1', 'e@X.y'), E2 = key('e2', 'e@X.y'), F = key('f', 'cl-7.infra@X.y');
+  const factory = [V, X, I];
+  const file = (k, extra = {}) => JSON.stringify({ agent: k.agent, status: 'active', session: k.session, bundle: k.bundle, ...extra });
+  const commit = (by, files, msg) => { fs.mkdirSync(`${r}/site/keys`, { recursive: true }); for (const [f, t] of Object.entries(files)) fs.writeFileSync(`${r}/${f}`, t); git('add', '-A');
+    git('-c', `user.signingkey=${d}/${by.n}`, 'commit', '-q', '-S', '-m', msg, '-m', `Agent: ${by.agent}\nClaude-Session: ${by.session}`); return git('rev-parse', 'HEAD'); };
+  const check = async (c) => S.checkSigners({ cwd: r, before: `${c}^`, after: c, keys: factory, personVerified: async () => null });
+  x('git', ['init', '-q', r]); fs.writeFileSync(`${r}/README`, 'r'); commit(V, {}, 'start');
+  const pub = commit(E1, { 'site/keys/e.json': file(E1, { vouchers: ['v@X.y'] }) }, 'e gen 1 publishes its key');
+  assert.deepEqual((await check(pub)).refused, [], 'publishing your own key alone still passes');
+  const rot = { 'site/keys/e.json': file(E2, { vouchers: ['v@X.y'] }) };
+  const self = commit(E2, rot, 'e gen 2 rotates its own key'); assert.equal((await check(self)).refused.length, 1, 'a new key cannot vouch for itself'); git('reset', '-q', '--hard', pub);
+  const other = commit(X, rot, 'x, not a voucher, replaces e\'s key'); const o = await check(other);
+  assert.equal(o.refused.length, 1, 'any other keyed agent replacing a site key is refused (it passed before)'); assert.ok(o.refused[0].includes("e@X.y's key"), o.refused[0]); git('reset', '-q', '--hard', pub);
+  const fake = commit(F, { 'site/keys/cl-7.infra.json': file(F) }, 'a site key named like infra');
+  assert.equal((await check(commit(F, rot, 'it tries to rotate e'))).refused.length, 1, 'an infra-like name with only a site key is not infra'); git('reset', '-q', '--hard', pub); void fake;
+  const old = commit(E1, rot, 'e gen 1 hands over to gen 2'); assert.deepEqual((await check(old)).refused, [], 'the outgoing key hands over'); git('reset', '-q', '--hard', pub);
+  const inf = commit(I, rot, 'infra rotates e'); assert.deepEqual((await check(inf)).refused, [], 'an infra agent with a Factory key rotates'); git('reset', '-q', '--hard', pub);
+  const vou = commit(V, rot, 'the voucher rotates e'); assert.deepEqual((await check(vou)).refused, [], 'a voucher the file names rotates');
+  fs.writeFileSync(`${r}/README`, 'by gen 2'); const next = commit(E2, {}, 'e gen 2 works'); assert.deepEqual((await check(next)).refused, [], 'gen 2 signs once its key is in');
+  const gone = (() => { fs.rmSync(`${r}/site/keys/e.json`); git('add', '-A'); git('-c', `user.signingkey=${d}/x`, 'commit', '-q', '-S', '-m', 'x deletes e', '-m', `Agent: ${X.agent}\nClaude-Session: ${X.session}`); return git('rev-parse', 'HEAD'); })();
+  assert.equal((await check(gone)).refused.length, 1, 'retiring (deleting) another agent\'s key is refused too');
+  assert.ok(S.summary(await check(gone)).includes('rotat'), 'the summary says how to rotate');
+  fs.rmSync(d, { recursive: true, force: true }); }
+console.log('OK (a site key is rotated only by its own key, a voucher it names, or infra)');
 
 

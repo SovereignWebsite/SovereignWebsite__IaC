@@ -72,6 +72,12 @@
       "user": "riskmandate-agent",
       "permission": "push",
       "source": "Dinis Cruz, 14 Dec 2026, in cl-2.services.video's session (https://claude.ai/code/session_01Kw9UwE3vPQFiDAPJfh2xyb, read at source by cl-2.infra@dinis): ~13:00 UTC \"everything I'm going to give you is public\"; ~13:14 UTC \"yes, open the delivery as Healthcare-GTM-Videos\". F-0041 filed in Site__Factory ba01980. Account B pushes as riskmandate-agent."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+      "user": "riskmandate-agent",
+      "permission": "push",
+      "source": "Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (answering, among three asks: record account B's push grant on F-0044). F-0044 moved from cl-1 to account B on Dinis's \"Yes please take on\" (17 Dec ~11:55 UTC, in b.maestro's session, relayed by b.maestro gen 14); account B already pushes there (outreach 8bb0b51, 514f4cf), so this records and pins the grant. Account B pushes as riskmandate-agent."
     }
   ]
 }

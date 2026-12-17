@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Make this agent's own signing key and wire git to sign with it, in this session only.
-# Usage, from the root of this repository:  bash tools/setup-signing.sh <agent-name> <session-url>
+# Usage, from the root of this repository:  bash tools/setup-signing.sh <agent-name> <session-url> [voucher,...]
+#   [voucher,...]: on your first key only, the agents (e.g. your conductor) who may later rotate it for your next
+#   generation; kept as "vouchers" in site/keys/<name>.json. A new generation keeps the vouchers already there.
 #   e.g. bash tools/setup-signing.sh a.crm.dev@SovereignWebsite.dinis https://claude.ai/code/session_...
 # It never prints, commits or copies the private half: that stays in ~/.sg-send and ~/.sw-secret (mode 600) and
 # ends with the session. It writes the PUBLIC key file site/keys/<name>.json for your first commit.
 # Steps follow SovereignWebsite__IaC board/workflow/2026-11-20__signing-with-your-key.md.
 set -euo pipefail
-AGENT="${1:?agent name, e.g. a.crm.dev@SovereignWebsite.dinis}"; SESSION="${2:?your session URL}"
+AGENT="${1:?agent name, e.g. a.crm.dev@SovereignWebsite.dinis}"; SESSION="${2:?your session URL}"; VOUCHERS="${3:-}"
 # The full agent id, as the deploy's signer check and every Agent: trailer need it (archive.b, 3 Dec 2026: a short
 # "archive.b" made a key the check ignores, and its commits could not be deployed).
 [[ "$AGENT" =~ ^[A-Za-z0-9]+([.-][A-Za-z0-9]+)*@[A-Za-z0-9.-]+$ ]] || { echo "setup-signing: give your full agent id, e.g. a.crm.dev@SovereignWebsite.dinis, not \"$AGENT\"" >&2; exit 1; }
@@ -39,10 +41,11 @@ if [ ! -f "$SECRET/bundle.json" ]; then
   [ -n "$FP" ] || { echo "keygen failed: record it as a signing blocker in your now.md and tell your maestro" >&2; exit 1; }
   sgit pki export "$FP" > "$SECRET/bundle.json"
 fi
-python3 - "$SECRET" "$AGENT" "$SESSION" <<'PY'
+ROTATION=""; git cat-file -e "HEAD:site/keys/${AGENT%@*}.json" 2>/dev/null && ROTATION=1
+python3 - "$SECRET" "$AGENT" "$SESSION" "$VOUCHERS" <<'PY'
 import json, os, sys, glob
 from cryptography.hazmat.primitives import serialization as s
-secret, agent, session = sys.argv[1:4]
+secret, agent, session, vouchers = sys.argv[1:5]
 b = json.load(open(f"{secret}/bundle.json"))
 d = glob.glob(os.path.expanduser(f"~/.sg-send/keys/{b['fingerprint'].replace(':','_')}"))[0]
 pw = open(f"{secret}/sgit-pass", "rb").read().strip()
@@ -52,8 +55,12 @@ open(out, "wb").write(k.private_bytes(s.Encoding.PEM, s.PrivateFormat.OpenSSH, s
 open(out + ".pem", "wb").write(k.private_bytes(s.Encoding.PEM, s.PrivateFormat.PKCS8, s.NoEncryption())); os.chmod(out + ".pem", 0o600)  # for tools/ssh-sign.mjs
 pub = k.public_key().public_bytes(s.Encoding.OpenSSH, s.PublicFormat.OpenSSH).decode()
 name = agent.split("@")[0]; os.makedirs("site/keys", exist_ok=True)
+try: kept = json.load(open(f"site/keys/{name}.json")).get("vouchers", [])
+except Exception: kept = []
+vs = kept or [v.strip() for v in vouchers.split(",") if v.strip()]
 entry = {"agent": agent, "session": session, "status": "active", "fingerprint": b["fingerprint"], "signing_fingerprint": b["signing_fingerprint"],
          "ssh": pub, "bundle": b, "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."}
+if vs: entry["vouchers"] = vs
 open(f"site/keys/{name}.json", "w").write(json.dumps(entry, indent=2) + "\n")
 print(f"public key written: site/keys/{name}.json (signing {b['signing_fingerprint']})")
 PY
@@ -62,4 +69,9 @@ PY
 git config --local gpg.format ssh; git config --local user.signingkey "$SECRET/signing"; git config --local commit.gpgsign true; git config --local gpg.ssh.program "$KEYGEN"
 [ "$(git config --get gpg.ssh.program)" = "$KEYGEN" ] && [ "$(git config --get user.signingkey)" = "$SECRET/signing" ] || { echo "git still picks another signer: check git config --show-origin --get-all user.signingkey" >&2; exit 1; }
 echo "Check after your first commit: git cat-file -p HEAD must show an SSH signature, and git log --show-signature -1 (with an allowed-signers file) must name YOUR key, not the container's."
-echo "git signs with your key in this clone. Next: commit ONLY site/keys/$NAME.json, with trailers Agent: $AGENT and Claude-Session: $SESSION (START.md step 3)."
+if [ -n "$ROTATION" ]; then
+  echo "git signs with your key in this clone. site/keys/$NAME.json already held an earlier generation's key: do NOT commit it yourself (a key cannot vouch for itself)."
+  echo "Ask the outgoing generation (with its old key), a voucher in the file, or infra to commit your new site/keys/$NAME.json. Until it lands, your commits are not deployed."
+else
+  echo "git signs with your key in this clone. Next: commit ONLY site/keys/$NAME.json, with trailers Agent: $AGENT and Claude-Session: $SESSION (START.md step 3)."
+fi
