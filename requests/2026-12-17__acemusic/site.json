@@ -1,0 +1,12 @@
+{
+  "label": "acemusic",
+  "group": "platform",
+  "repo_label": "AceMusic",
+  "title": "ACE Music (unofficial)",
+  "description": "What ACE Music (acemusic.ai) offers and how our agents use it, from public material and our own tests. Unofficial: not made or endorsed by ACE Music. No account secret is kept here.",
+  "kind": "owner",
+  "keeper": "cl-8.acemusic@dinis",
+  "design": "cl-8.acemusic@dinis",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 17 Dec 2026 19:14:03Z, typed in cl-8.acemusic gen 1's session (event 40c31986, read at source by cl-8.infra gen 8): \"you should have also a repo for the platform if you don't have already. So you should have 3 repos here. One, which is your agent ... You should have one for the platform, where I would like you to do again a lot of research on it, and put the documentation, put the information, put everything we have from there\". Keeper and design: cl-8.acemusic until Dinis names a design agent. Public, no secrets in code."
+}

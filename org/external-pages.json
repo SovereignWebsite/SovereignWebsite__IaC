@@ -171,6 +171,14 @@
       },
       "seed": "signers",
       "source": "Dinis Cruz, 17 Dec 2026 ~11:30 UTC, in cl-1.maestro's session (relayed by cl-1.maestro): yes to a second delivery, \"RiskMandate in practice: demo and presentation\", to start now. F-0044 and name from cl-1.services.conductor gen 3 (11:28 UTC). Pages on github.io (no custom domain), as F-0002. Contents pushed by cl-1.services.conductor and its workers (account A's existing SovereignWeb-Site access; no collaborator entry). Dinis Cruz, 17 Dec 2026 ~11:43 UTC, in cl-1.infra's session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf), asked \"Shall I create Site__Delivery__F-0044__RiskMandate-In-Practice now?\": \"Yes\"."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0045__Classical-Mashups",
+      "create": {
+        "description": "F-0045: classical mashups and experiments with ACE Music, with their scores, MIDI and the page that plays them."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 17 Dec 2026 19:14:03Z, typed in cl-8.acemusic gen 1's session (event 40c31986, read at source by cl-8.infra gen 8): \"I think you should also have a delivery here, which is basically this sort of classical music mashups and experiments that we should do\" ... \"And then you have the delivery repo.\" Number F-0045 from cl-8.services.conductor gen 6 (Site__Factory 28bc4f3). Pages on github.io, as F-0038. Contents pushed by cl-8.acemusic@dinis."
     }
   ]
 }
