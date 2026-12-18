@@ -121,6 +121,30 @@
           "for": "SovereignWebsite__Hub, the showroom of SWS sites"
         }
       ]
+    },
+    {
+      "zone": "sovereignweb.org",
+      "records": [
+        {
+          "name": "sovereignweb.org",
+          "type": "A",
+          "values": [
+            "185.199.108.153",
+            "185.199.109.153",
+            "185.199.110.153",
+            "185.199.111.153"
+          ],
+          "for": "GitHub Pages apex, Site__SovereignWeb__Org (written once SW_ZONE_ID_WEB_ORG is set; skipped until then)"
+        },
+        {
+          "name": "www.sovereignweb.org",
+          "type": "CNAME",
+          "values": [
+            "sovereignwebsite.github.io"
+          ],
+          "for": "www to the same Pages site"
+        }
+      ]
     }
   ]
 }

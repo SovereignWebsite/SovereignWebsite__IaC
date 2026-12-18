@@ -671,9 +671,10 @@
         "sovereignwebsite.ai",
         "sovereignwebsite.org",
         "sovereignwebsite.site",
-        "sovereignweb.site"
+        "sovereignweb.site",
+        "sovereignweb.org"
       ],
-      "zones_source": "Dinis, 20 Nov 2026 ~11:38 UTC in the sites.b session: \"we are going to be using sovereignweb.site since that is a better domain (which I just wired up to AWS Hosted Zone)\". Its records are written only once SW_ZONE_ID_WEB_SITE is set and the AWS role allows the zone (docs/aws-oidc.md)."
+      "zones_source": "Dinis Cruz, 18 Dec 2026 19:50 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"I agree with all the other bits ... I haven't done those AWS steps, so do what you can without it, and then I'll do that a bit later\", to infra managing sovereignweb.org (asked in cl-2.sovereignweb.conductor's session ~16:04 UTC 17 Dec: \"also can you ask the Infra to also be able to manage that domain\"). Dinis, 20 Nov 2026 ~11:38 UTC in the sites.b session: \"we are going to be using sovereignweb.site since that is a better domain (which I just wired up to AWS Hosted Zone)\". Its records are written only once SW_ZONE_ID_WEB_SITE is set and the AWS role allows the zone (docs/aws-oidc.md)."
     },
     "org-status": {
       "runs_on": [
@@ -725,7 +726,8 @@
         "controlled_domains": [
           "agenticcells.site",
           "sovereignwebsite.site",
-          "sovereignweb.site"
+          "sovereignweb.site",
+          "sovereignweb.org"
         ]
       },
       "needs": [
@@ -785,7 +787,7 @@
     },
     {
       "holder": "aws-role:sovereignwebsite-factory-dns",
-      "permission": "route53:ChangeResourceRecordSets (UPSERT; A, AAAA, CNAME, TXT) on the three sovereignwebsite zones and the sovereignweb.site zone; route53:ListResourceRecordSets, route53:GetHostedZone, route53:GetChange",
+      "permission": "route53:ChangeResourceRecordSets (UPSERT; A, AAAA, CNAME, TXT) on the three sovereignwebsite zones, the sovereignweb.site zone and (once Dinis adds it to the role) the sovereignweb.org zone; route53:ListResourceRecordSets, route53:GetHostedZone, route53:GetChange",
       "why": "dns-apply: write org/dns.json to Route 53",
       "state": "active for all four zones, sovereignweb.site included (DNS apply run 45211861879, 23 Nov 2026)"
     },

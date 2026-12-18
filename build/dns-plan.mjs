@@ -1,5 +1,5 @@
 // Plan DNS: turn org/dns.json into one Route 53 change batch per zone (UPSERT only) and a plan for the policy check.
-// Zone IDs come from the apply environment: SW_ZONE_ID_AI, SW_ZONE_ID_ORG, SW_ZONE_ID_SITE, SW_ZONE_ID_WEB_SITE.
+// Zone IDs come from the apply environment: SW_ZONE_ID_AI, SW_ZONE_ID_ORG, SW_ZONE_ID_SITE, SW_ZONE_ID_WEB_SITE, SW_ZONE_ID_WEB_ORG.
 // A zone whose ID is not set is planned but skipped by the workflow.
 // Usage: node build/dns-plan.mjs <outdir>   writes <outdir>/plan.json and <outdir>/<zone>.json, prints a Markdown plan.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load as loadRequests, dnsRecords } from './requests.mjs';
 
-export const ZONE_VAR = { 'sovereignwebsite.ai': 'SW_ZONE_ID_AI', 'sovereignwebsite.org': 'SW_ZONE_ID_ORG', 'sovereignwebsite.site': 'SW_ZONE_ID_SITE', 'sovereignweb.site': 'SW_ZONE_ID_WEB_SITE' };
+export const ZONE_VAR = { 'sovereignwebsite.ai': 'SW_ZONE_ID_AI', 'sovereignwebsite.org': 'SW_ZONE_ID_ORG', 'sovereignwebsite.site': 'SW_ZONE_ID_SITE', 'sovereignweb.site': 'SW_ZONE_ID_WEB_SITE', 'sovereignweb.org': 'SW_ZONE_ID_WEB_ORG' };
 
 // Each request's CNAME goes into the zone of its domain.
 export function addRequests(dns, records) {

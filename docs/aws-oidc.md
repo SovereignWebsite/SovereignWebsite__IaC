@@ -90,3 +90,12 @@ Dinis, about 11:38 UTC in the sites.b session: "we are going to be using soverei
 Until steps 2 and 3 are done, DNS apply plans the sovereignweb.site records and skips them ("SW_ZONE_ID_WEB_SITE not set"); the other zones are unaffected. Until step 1 propagates, the records are written but not served.
 
 **Done.** All three steps are in place. DNS apply run 45211861879 (23 Nov 2026, 16:02 UTC) assumed `sovereignwebsite-factory-dns` through OIDC and wrote all four zones, sovereignweb.site included: each returned PENDING from Route 53, none was skipped and none was refused. The sites under sovereignweb.site answer on their addresses.
+
+## 5. Adding sovereignweb.org (18 December 2026)
+
+Dinis Cruz, 18 Dec 2026 19:50 UTC, in cl-2.infra's session: "I agree with all the other bits ... I haven't done those AWS steps, so do what you can without it, and then I'll do that a bit later". The registrar already delegates sovereignweb.org to its Route 53 zone (ns-522.awsdns-01.net, ns-488.awsdns-61.com, ns-1343.awsdns-39.org, ns-1800.awsdns-33.co.uk, seen in public DNS on 17 Dec), so no nameserver change is needed. In this repository, `org/dns.json` already holds the records (the four GitHub Pages A records on the apex and `www` as a CNAME to sovereignwebsite.github.io), and DNS apply already reads `SW_ZONE_ID_WEB_ORG`. Two steps are Dinis's:
+
+1. **The role:** add `arn:aws:route53:::hostedzone/<the sovereignweb.org zone ID>` to the `Resource` list of both the `UpsertOurRecords` and `ReadOurZones` statements above. If the zone is in an AWS account other than the one these four are in, the role there needs the same trust policy; ask infra first.
+2. **The variable:** set `SW_ZONE_ID_WEB_ORG` to that zone ID in this repository's `apply` environment.
+
+Until then, DNS apply plans the sovereignweb.org records and skips them ("SW_ZONE_ID_WEB_ORG not set"); the other zones are unaffected. Once the records answer, infra gives Site__SovereignWeb__Org the custom domain sovereignweb.org in `org/repos.json` (org apply then writes its CNAME file, sets the Pages domain and enforces HTTPS when GitHub's certificate is issued). That step waits for the records, because a custom domain that does not resolve takes the site off its GitHub address too. Optional: verify sovereignweb.org for the SovereignWebsite organisation in GitHub (organisation settings, Verified domains); infra adds the TXT record it gives.

@@ -98,6 +98,7 @@ const { addRequests, ZONE_VAR } = await import('../build/dns-plan.mjs');
 const dz = addRequests({ zones: [{ zone: 'sovereignwebsite.site', records: [] }] }, R.dnsRecords([sv, good]));
 assert.deepEqual(dz.zones.map((z) => [z.zone, z.records.map((r) => r.name)]), [['sovereignwebsite.site', ['pipeline-demo.sovereignwebsite.site']], ['sovereignweb.site', ['sotavento.invest.sovereignweb.site']]], 'each CNAME in its own zone');
 assert.equal(ZONE_VAR['sovereignweb.site'], 'SW_ZONE_ID_WEB_SITE');
+assert.equal(ZONE_VAR['sovereignweb.org'], 'SW_ZONE_ID_WEB_ORG');
 assert.deepEqual(dnsPlan(dz).errors, [], 'the new zone is one of ours');
 assert.ok(p.pipelines['transfer-apply'].limits.controlled_domains.includes('sovereignweb.site'), 'the new domain is ours for moves too');
 // Moves: the old address gets a redirect site, listed after every site so its domain is freed first.
