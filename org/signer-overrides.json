@@ -658,6 +658,69 @@
       "reason": "F-0041 dev, Signers red since 690cb68: signed before editor-2 gen 1's key was published in the repository. SHAs resolved by clone by services.conductor, relayed by b.maestro gen 14, 17 Dec 2026; history not rewritten. Basis: Dinis Cruz, 17 Dec 2026 12:30 UTC, in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY): \"All of them\" (the 17 signer overrides).",
       "by": "cl-2.infra@dinis (gen 2)",
       "date": "2026-12-17"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Acemusic",
+      "commit": "74ba6eb50842b770377ccf954ac2e95b5e0a76f7",
+      "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Acemusic",
+      "commit": "3e93119614ac12d0bd984c1b336b7947f3246fe9",
+      "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Acemusic",
+      "commit": "1b02f7781fbfa6fa232c377e69b49255c87ecc04",
+      "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Acemusic",
+      "commit": "fdd0a87b421169fba477960d011f5ece32625812",
+      "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Acemusic",
+      "commit": "5bcd28aa2fc9981ad65748e50452cb8eff84d0de",
+      "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Acemusic",
+      "commit": "8ec7adcb105b0d5a91eec8ef477c13378f039197",
+      "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__Acemusic",
+      "commit": "c87261a441f4972d9452f29dd139eddbc8d17e35",
+      "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Platform__AceMusic",
+      "commit": "13fe1a139098ebf095cadc162a70c5b3d1847e1b",
+      "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Platform__AceMusic",
+      "commit": "57211e9a7c55bde6a78cadf1b8f3fc4913128e7f",
+      "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
     }
   ]
 }
