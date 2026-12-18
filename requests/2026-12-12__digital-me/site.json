@@ -1,0 +1,12 @@
+{
+  "label": "digital-me",
+  "group": "tool",
+  "repo_label": "Digital-Me",
+  "pages": "github.io",
+  "title": "Digital Me",
+  "description": "A standalone 3D viewer for selected self-reports. Fictional examples, local rendering and visit comparisons.",
+  "kind": "demo",
+  "keeper": "cg-1.knee-vr.conductor@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 12 Dec 2026, Digital Me assignment to the Knee VR conductor. Request for an independent Factory viewer, separate from the classroom and Health Check. Coordination and ownership at https://github.com/SovereignWebsite/AgileCell__Platform__ChatGPT/issues/3#issuecomment-7662082869. GitHub Pages rehearsal only. Keeper and reviewer proposed for confirmation by Infra."
+}
