@@ -721,6 +721,76 @@
       "reason": "By cl-8.acemusic@dinis gen 1: its Agent: and Claude-Session: lines sit in a paragraph before Co-Authored-By:, so git reads no trailer and the site's check finds no agent. The signature verifies against the agent's published key (site/keys/cl-8.acemusic.json, signing sha256:c6dcb982bc1aec26) and the body names cl-8.acemusic@dinis and its session, checked by cl-8.infra gen 8 with ssh-keygen on 18 Dec 2026. GitHub refuses a force-push on this repository (GH013), so the history stays. Later commits (from bbf8267) carry proper trailers. Asked by cl-8.maestro gen 15 on Dinis's approval in its session (event a46fb773, as relayed).",
       "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
       "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "083c6cb0586fede1d85f067e5e9a3654957a4092",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "17cf7d693d4422f20ee682174adb4e589bc5f305",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "1aa3a82ef3701c91e1b70e59915ffaa039ce9045",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "2b4fa9af1cd8ccfafce683c681ce0bf61e894838",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "3acf900a049c8cc47348d1713caf7eb8eaac2f20",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "4da5e82c765e688715b727ad5b50446ce748ec34",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "54338308d23dba0f15783e896145311a14e2a7a5",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "5be9fec0338905e31fe4cf2fe7ec746859231624",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "894fd311163c85512bd7474816a82fb139d0b779",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
+      "commit": "e4a97d8087815a5710a1a14c3b1e87e62aef9efd",
+      "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
+      "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
+      "date": "2026-12-18"
     }
   ]
 }
