@@ -49,7 +49,10 @@ export const zoneOf = (h) => DOMAINS.find((d) => h.endsWith(`.${d}`)) || null;
 // AgileCell__Tool__CRM (Dinis, 3 Dec 2026 in factory.d's session: "use AgileCell__Tool__CRM and AgileCell__Tool__Gmail, make the change").
 // A platform site's part on its own origin names its platform: <part>.<platform>.platform (Dinis, 30 Nov 2026 23:17 UTC,
 // in a.conductor.aws's session: "yes, give the admin page its own subdomain"), Site__Platform__AWS__Roles.
-export const PROVIDER_GROUPS = ['tool', 'organisation', 'author', 'sport', 'template', 'cells', 'platform'];
+// A health site's part on its own origin names its parent health site: <part>.<parent>.health, Site__Health__<Parent>__<Part>
+// (Dinis, 19 Dec 2026, in cl-8.health.conductor's session: "separate domains give us a really cool level of isolation";
+// "local.storage, and then G drive.storage").
+export const PROVIDER_GROUPS = ['tool', 'organisation', 'author', 'sport', 'template', 'cells', 'platform', 'health'];
 // A template's provider is the area it is a template for, which is a group name (Dinis, 25 Nov 2026:
 // "Site__Template__Business__Moving-Van ... we could have templates for other types of areas and types of sites").
 // One agent type's site is singular, <name>.agent.<domain>, like its repository Site__Agent__<Name>; the plural, agents.<domain>,
@@ -85,7 +88,7 @@ export function validate(req, folder = '') {
   if (req.signers_only !== undefined && (!Array.isArray(req.signers_only) || !req.signers_only.length || req.signers_only.some((a) => typeof a !== 'string' || !/^[a-z0-9.-]+@[A-Za-z0-9.-]+$/.test(a)))) e.push(`${folder}: signers_only is a list of one or more agent names (<role>@<Project>.<owner>)`);
   if (req.provider_label !== undefined && (typeof req.provider !== 'string' || typeof req.provider_label !== 'string' || !/^[A-Za-z0-9-]+$/.test(req.provider_label) || req.provider_label.toLowerCase() !== req.provider)) e.push(`${folder}: provider_label must be the provider's own letters, only the capitals changed`);
   if (req.group === 'cells' && typeof req.provider !== 'string') e.push(`${folder}: a cell names its topic as provider (for example "video")`);
-  if (req.provider !== undefined && (!PROVIDER_GROUPS.includes(req.group) || typeof req.provider !== 'string' || !/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(req.provider) || (RESERVED.has(req.provider) && !((req.group === 'template' || req.group === 'cells') && GROUPS.includes(req.provider))))) e.push(`${folder}: provider is the third party's name in lower case (letters, digits, hyphens), for a tool site, the parent of an organisation's chapter, the author of an author's work, or the sport of a coach or club`);
+  if (req.provider !== undefined && (!PROVIDER_GROUPS.includes(req.group) || typeof req.provider !== 'string' || !/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(req.provider) || (RESERVED.has(req.provider) && !((req.group === 'template' || req.group === 'cells' || req.group === 'health') && GROUPS.includes(req.provider))))) e.push(`${folder}: provider is the third party's name in lower case (letters, digits, hyphens), for a tool site, the parent of an organisation's chapter, the author of an author's work, or the sport of a coach or club, or a health site's parent (rand-36.standards.health)`);
   if (req.domain !== undefined && !DOMAINS.includes(req.domain)) e.push(`${folder}: domain must be one of ${DOMAINS.join(', ')}`);
   // design.b's brief for the site's first build (block 2026-11-24__block-03): optional when the request lands, so the
   // repository is never held up; the keeper's first real build waits for it, and Org status lists requests without one.
