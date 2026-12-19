@@ -2405,7 +2405,7 @@
       "role": "cl-8's infra agent (older records: the Factory) on Dinis's 8th Claude account: prepares repository requests for this repository, keeps cl-8's key entries moving and keeps root files in shared repositories. A session key: it ends with its session.",
       "how": "Made by the agent (generation 8) in its own session on 12 December 2026 with sgit pki keygen (Site__Agent__Factory tools/setup-signing.sh); public bundle from sgit pki export, sent to generation 7 to publish at Site__Agent__Factory dev site/keys/cl-8.factory.json. Only the public half is here.",
       "created": "2026-12-12",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_015gaHdb5TVVWSWSVYTDhCLY",
       "fingerprint": "sha256:8da4a578610cb379",
       "signing_fingerprint": "sha256:3f6ddfcf6c9752ce",
@@ -2420,7 +2420,8 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2026-12-19"
     },
     {
       "id": "cl-4-infra-sovereignwebsite",
