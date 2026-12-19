@@ -1,0 +1,10 @@
+{
+  "label": "standards",
+  "group": "health",
+  "title": "Health standards, as data",
+  "description": "Public health questionnaires (RAND-36, IPAQ, PHQ-8, GAD-7) captured as data and mapped to our own questions. Not an official site of any standard's owner.",
+  "kind": "owner",
+  "keeper": "cl-8.health.graph@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 19 Dec 2026 13:54:35 UTC, in cl-8.health.conductor's session (event a175e1a0), read at source by cl-8.infra gen 9: \"go with the different websites, ask infrastructure, but it's okay to put the domain names there ... we just add a massive disclaimer\"; \"I'd like it to actually have also a digital-me kind of infrastructure and domain\"; \"separate domains give us a really cool level of isolation\"; \"local.storage, and then G drive.storage\". Request: cl-8.health.conductor to cl-8.infra, 19 Dec 2026. Dinis Cruz, 19 Dec 2026, in cl-8.infra gen 9's session: \"You should also have a number of health related repos to create / Which is ok\"."
+}

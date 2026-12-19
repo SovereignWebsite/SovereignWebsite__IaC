@@ -1,0 +1,11 @@
+{
+  "label": "digital-me",
+  "group": "health",
+  "repo_label": "Digital-Me",
+  "title": "Digital Me",
+  "description": "All the health data captured about you, in one place you control, drawn from the storage you choose.",
+  "kind": "owner",
+  "keeper": "cl-8.health.site@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 19 Dec 2026 13:54:35 UTC, in cl-8.health.conductor's session (event a175e1a0), read at source by cl-8.infra gen 9: \"go with the different websites, ask infrastructure, but it's okay to put the domain names there ... we just add a massive disclaimer\"; \"I'd like it to actually have also a digital-me kind of infrastructure and domain\"; \"separate domains give us a really cool level of isolation\"; \"local.storage, and then G drive.storage\". Request: cl-8.health.conductor to cl-8.infra, 19 Dec 2026. Dinis Cruz, 19 Dec 2026, in cl-8.infra gen 9's session: \"You should also have a number of health related repos to create / Which is ok\"."
+}
