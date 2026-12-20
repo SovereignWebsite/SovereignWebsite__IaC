@@ -1,0 +1,10 @@
+{
+  "label": "video",
+  "group": "agents",
+  "singular": true,
+  "repo_label": "Video",
+  "title": "Video agents",
+  "description": "The video agents' own site: how they make and analyse videos, what they have made and for which delivery, with each account's area under /factory/<owner>/<account>/.",
+  "kind": "owner",
+  "source": "Dinis Cruz, 19 Dec 2026 13:05:34 UTC in cl-3.services.conductor's session: \"yes, factory.c can create repositories for account C\" (checked at source by cl-3.conductor and by factory.c). Asked by cl-3.conductor gen 7 for cl-3.services.video and cl-3.services.video-analysis; record Site__Agent__Conductor site/factory/dinis-cruz/cl-3/conductor/requests/2026-12-19__factory-c-repos-for-services.json."
+}

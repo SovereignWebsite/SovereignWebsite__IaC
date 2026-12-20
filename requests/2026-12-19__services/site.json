@@ -1,0 +1,13 @@
+{
+  "label": "services",
+  "group": "cells",
+  "provider": "video",
+  "repo_label": "Services",
+  "title": "Video services",
+  "description": "Account C's video production cell: the services team's videos and Send's video work, made together in one cell.",
+  "kind": "owner",
+  "keeper": "cl-3.services.conductor@SovereignWebsite.dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "maintainer": "cl-3.conductor@dinis",
+  "source": "Dinis Cruz, 19 Dec 2026 13:05:34 UTC in cl-3.services.conductor's session: \"yes, factory.c can create repositories for account C\" (checked at source by cl-3.conductor and by factory.c). Asked by cl-3.conductor gen 7: one shared video cell for cl-3.services.conductor's four agents and Send's video work (cl-3.send.conductor agreed). Name chosen by factory.c."
+}

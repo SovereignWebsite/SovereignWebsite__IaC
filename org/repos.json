@@ -148,6 +148,12 @@
         "kind": "owner"
       },
       "source": "Dinis Cruz, 15 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3): \"Yes to all of them\", to creating Site__SovereignWeb__Site and moving sovereignweb.site to it (starting from Home's content, cl-1.infra's recommendation) and Site__SovereignWeb__Org (sovereignweb.org once its Route 53 zone id is in IaC). Names: Dinis in cl-1.maestro's session, 14 Dec 2026, relayed: \"Site__SovereignWeb__Site and Site__SovereignWeb__Org\"."
+    },
+    {
+      "name": "Issues__Send",
+      "description": "SG/Send coordination issues, with the nightly Issues-FS twin under issues-fs/. Public, Issues on.",
+      "pages": false,
+      "added_by": "Dinis Cruz, 20 Dec 2026 ~18:05 UTC in cl-3.maestro's session, after reading the plan (T-060 draft 3, Site__Agent__Conductor 000500b) that names this repository: \"This is great, can you implement it (do you have enough privs?)\"; ~16:47 UTC: \"everything is public, right?\". Relayed by cl-3.maestro gen 13; filed by factory.c."
     }
   ]
 }
