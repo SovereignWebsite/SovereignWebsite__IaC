@@ -1,0 +1,14 @@
+{
+  "label": "sgit-send",
+  "group": "cells",
+  "provider": "docs",
+  "repo_label": "SGit-Send",
+  "title": "SGit Send docs",
+  "description": "The SG/Send QA and documentation cell: its board, backlog, decisions and pages. Nothing under a disclosure hold is published here.",
+  "kind": "owner",
+  "keeper": "cl-3.send.conductor@dinis",
+  "design": "cl-3.send.conductor@dinis",
+  "maintainer": "cl-3.conductor@dinis",
+  "pages": "github.io",
+  "source": "Dinis Cruz, 19 Dec 2026 12:13:33 UTC in cl-3.services.conductor's session (event 3d236a2d, checked at source by factory.c): \"I'd like us to have one agentic team here that is focusing on the sort of the back end side of things, and then document it really well\"; and 13:05:34 UTC (event 49e658c8, checked at source): \"yes, factory.c can create repositories for account C\". Also relayed: Dinis 11:44:17 UTC in cl-3.maestro's session (event 58dac1bb). Drafted by cl-2.infra (Site__Agent__Maestro e23ecfc), filed by factory.c on cl-3.conductor's ask."
+}

@@ -1,0 +1,13 @@
+{
+  "label": "account-c",
+  "group": "cells",
+  "provider": "management",
+  "repo_label": "Account-C",
+  "title": "Account C management",
+  "description": "Account C's management cell: the PA's briefs for Dinis and the visualisation of how the account's agent teams fit together.",
+  "kind": "owner",
+  "keeper": "cl-3.conductor@dinis",
+  "design": "design.c@SovereignWebsite.dinis",
+  "maintainer": "cl-3.conductor@dinis",
+  "source": "Dinis Cruz, 19 Dec 2026 13:09:53 UTC in cl-3.services.conductor's session (event e4d5da36, checked at source by factory.c): \"there should be an agent here that's kind of responsible for that [a visualization of the multiple agentic teams]\" and \"can you also start the PA agent here, which is fundamentally the one that is going to be focusing on creating like the briefs for me\"; and 13:05:34 UTC: \"yes, factory.c can create repositories for account C\". The cell itself is cl-3.conductor's proposal; keeper proposed (cl-3.maestro or cl-3.conductor, as Dinis prefers). Members cl-3.pa and cl-3.visualisation."
+}
