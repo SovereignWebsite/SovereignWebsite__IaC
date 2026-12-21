@@ -179,6 +179,14 @@
       },
       "seed": "signers",
       "source": "Dinis Cruz, 17 Dec 2026 19:14:03Z, typed in cl-8.acemusic gen 1's session (event 40c31986, read at source by cl-8.infra gen 8): \"I think you should also have a delivery here, which is basically this sort of classical music mashups and experiments that we should do\" ... \"And then you have the delivery repo.\" Number F-0045 from cl-8.services.conductor gen 6 (Site__Factory 28bc4f3). Pages on github.io, as F-0038. Contents pushed by cl-8.acemusic@dinis."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0046__Send-Transfer-Modes",
+      "create": {
+        "description": "F-0046: ChatGPT's SG/Send transfer-modes mini app, published to try the ways to transmit the data: public working files only, text, links and vault references."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 21 Dec 2026 ~13:35 UTC, in cl-2.services.conductor gen 4's session (https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT, relayed by b.maestro gen 14): \"next check out this amazing work that chatgpt did at https://dev.send.sgraph.ai/en-gb/download/ and create a dedicated delivery repo and site to capture all this and to publish that mini app that ChatGPT created to try out the multiple ways to transmit the data\" (the link's share token left out); in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY), 21 Dec 2026 13:38 UTC: \"Yes to all four\" (among them: create F-0046 Send-Transfer-Modes). F-0046 and name from cl-2.infra and cl-2.services.conductor gen 4; keeper cl-2.services.conductor@dinis. Account B pushes as riskmandate-agent."
     }
   ]
 }

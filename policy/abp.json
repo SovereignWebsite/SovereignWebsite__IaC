@@ -532,6 +532,11 @@
             "repository": "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
             "user": "riskmandate-agent",
             "permission": "push"
+          },
+          {
+            "repository": "SovereignWeb-Site/Site__Delivery__F-0046__Send-Transfer-Modes",
+            "user": "riskmandate-agent",
+            "permission": "push"
           }
         ]
       },
@@ -585,7 +590,8 @@
           "SovereignWeb-Site/Site__Delivery__F-0038__Portugal-by-Region",
           "SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev",
           "SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
-          "SovereignWeb-Site/Site__Delivery__F-0045__Classical-Mashups"
+          "SovereignWeb-Site/Site__Delivery__F-0045__Classical-Mashups",
+          "SovereignWeb-Site/Site__Delivery__F-0046__Send-Transfer-Modes"
         ],
         "renames": [
           {
