@@ -187,6 +187,14 @@
       },
       "seed": "signers",
       "source": "Dinis Cruz, 21 Dec 2026 ~13:35 UTC, in cl-2.services.conductor gen 4's session (https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT, relayed by b.maestro gen 14): \"next check out this amazing work that chatgpt did at https://dev.send.sgraph.ai/en-gb/download/ and create a dedicated delivery repo and site to capture all this and to publish that mini app that ChatGPT created to try out the multiple ways to transmit the data\" (the link's share token left out); in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY), 21 Dec 2026 13:38 UTC: \"Yes to all four\" (among them: create F-0046 Send-Transfer-Modes). F-0046 and name from cl-2.infra and cl-2.services.conductor gen 4; keeper cl-2.services.conductor@dinis. Account B pushes as riskmandate-agent."
+    },
+    {
+      "repository": "SovereignWeb-Site/Site__Delivery__F-0047__Knee-Clinic-Sites",
+      "create": {
+        "description": "F-0047: a cell reviewing and improving the content of the knee clinic sites (childrensknee.com, Chiswick Knee Clinic), with design, dev and explainer videos: public working files only, text, links and vault references."
+      },
+      "seed": "signers",
+      "source": "Dinis Cruz, 21 Dec 2026 13:40:41 UTC, in cl-2.services.conductor gen 4's session (https://claude.ai/code/session_01Kw9UwBEqdtEvxnQVDNDzxT, event 37811807, read at source by cl-2.infra): \"next can you start another delivery that is going to create team focused on www.childrensknee.com and or www.Chiswickkneeclinic.com to review the site content, create and use an AgileCell ... create videos that explain what it does\"; in cl-2.infra's session (https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY), 21 Dec 2026 ~13:52 UTC: \"yes, create F-0047 Knee-Clinic-Sites\". Keeper cl-2.f-0047.conductor@dinis (Dinis chose its own conductor, relayed by b.maestro gen 14), maintainer cl-2.services.conductor@dinis. Account B pushes as riskmandate-agent."
     }
   ]
 }
