@@ -152,8 +152,15 @@
     {
       "name": "Issues__Send",
       "description": "SG/Send coordination issues, with the nightly Issues-FS twin under issues-fs/. Public, Issues on.",
+      "pages": true,
+      "added_by": "Dinis Cruz, 20 Dec 2026 ~18:05 UTC in cl-3.maestro's session, after reading the plan (T-060 draft 3, Site__Agent__Conductor 000500b) that names this repository: \"This is great, can you implement it (do you have enough privs?)\"; ~16:47 UTC: \"everything is public, right?\". Relayed by cl-3.maestro gen 13; filed by factory.c.",
+      "pages_note": "GitHub Pages at https://sovereignwebsite.github.io/Issues__Send/ (no custom domain), built and deployed by the repository's .github/workflows/site.yml. Asked by cl-1.send.conductor@dinis, 22 Dec 2026 (Dinis in its session ~14:21 UTC: \"we should have GitHub pages here\", relayed); Dinis in cl-1.infra's session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf), 22 Dec 2026 ~16:52 UTC: \"Yes all four\"."
+    },
+    {
+      "name": "GitHub-Issues-FS",
+      "description": "GitHub Issues as files: the tool that checks and builds Issues__Send's issue records and site. Public, Apache 2.0.",
       "pages": false,
-      "added_by": "Dinis Cruz, 20 Dec 2026 ~18:05 UTC in cl-3.maestro's session, after reading the plan (T-060 draft 3, Site__Agent__Conductor 000500b) that names this repository: \"This is great, can you implement it (do you have enough privs?)\"; ~16:47 UTC: \"everything is public, right?\". Relayed by cl-3.maestro gen 13; filed by factory.c."
+      "added_by": "Dinis Cruz, 22 Dec 2026 ~14:33 UTC in cl-1.send.conductor@dinis's session (https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R, relayed): \"you ask infrastructure to create that repo, um, which is basically can literally be GitHub dash issues dash FS\". Dinis in cl-1.infra's session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf), 22 Dec 2026 ~16:52 UTC, asked \"Shall I do all four, with the new repository named SovereignWebsite/GitHub-Issues-FS?\": \"Yes all four\". Name kept as spoken (no <Category>__ prefix), by his word. Content copied in by cl-1.send.conductor from Issues__Send GitHub-Issues-FS/."
     }
   ]
 }
