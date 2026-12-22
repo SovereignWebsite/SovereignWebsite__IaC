@@ -1,0 +1,97 @@
+name: Release
+# A reusable workflow that makes a GitHub release when a repository merges into main, so no agent has to (agent
+# sessions are refused when they create a release). Dinis, 22 Dec 2026, in cl-1.send.conductor's session (relayed):
+# "To use infra to create the the releases. And to manage that"; in cl-1.infra's session: "Yes all four". Kept by
+# cl-1.infra@dinis.
+#
+# The release is described in a folder, by default in SovereignWebsite/Issues__Send:
+#   releases/<product>/vN.X.0/release.json   ("version", "repository": the caller, e.g. SGit-AI/SGit-AI__Website__Send)
+#   releases/<product>/vN.X.0/README.md      (the release notes)
+# On a push to main it takes the newest such folder for the calling repository and compares it with the calling
+# repository's latest release. Newer by the second number (v0.1.x to v0.2.0): tag the merged commit if the tag is not
+# there yet, and publish the release with the folder's README.md as its notes. The same version, already released:
+# nothing to do. Anything else (older, or the third number not 0) fails the run.
+#
+# Call it from the repository being released, on push to main only:
+#   on:
+#     push:
+#       branches: [main]
+#   jobs:
+#     release:
+#       permissions:
+#         contents: write
+#       uses: SovereignWebsite/SovereignWebsite__IaC/.github/workflows/release.yml@dev
+#       with:
+#         product: send.sgit.ai
+on:
+  workflow_call:
+    inputs:
+      product:
+        description: 'The folder under releases/, e.g. send.sgit.ai'
+        required: true
+        type: string
+      notes_repository:
+        description: 'The public repository that holds releases/'
+        required: false
+        type: string
+        default: SovereignWebsite/Issues__Send
+      notes_ref:
+        description: 'The branch of notes_repository to read'
+        required: false
+        type: string
+        default: dev
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Read the release folders
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ${{ inputs.notes_repository }}
+          ref: ${{ inputs.notes_ref }}
+          path: notes
+          sparse-checkout: releases/${{ inputs.product }}
+          persist-credentials: false
+      - name: Check the version and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCT: ${{ inputs.product }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          dir="notes/releases/$PRODUCT"
+          [ -d "$dir" ] || { echo "::error::No release folder $dir"; exit 1; }
+          # The newest vN.X.0 folder whose release.json names this repository.
+          new=""
+          for d in $(ls -1 "$dir" | grep -E '^v[0-9]+\.[0-9]+\.0$' | sort -V); do
+            f="$dir/$d/release.json"
+            [ -f "$f" ] || continue
+            repo=$(python3 -c 'import json,sys; j=json.load(open(sys.argv[1])); print(j.get("repository","")); assert j.get("version")==sys.argv[2], "version in release.json differs from its folder"' "$f" "$d")
+            [ "$repo" = "$REPO" ] && new="$d"
+          done
+          [ -n "$new" ] || { echo "::error::No vN.X.0 release folder in $dir names $REPO"; exit 1; }
+          [ -f "$dir/$new/README.md" ] || { echo "::error::$dir/$new has no README.md for the notes"; exit 1; }
+          last=$(gh release list --repo "$REPO" --exclude-drafts --limit 100 --json tagName --jq '.[].tagName' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)
+          echo "Release folder: $new; latest release: ${last:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$new" = "$last" ]; then echo "Already released: nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if [ -n "$last" ]; then
+            IFS=. read -r la lb lc <<< "${last#v}"; IFS=. read -r na nb nc <<< "${new#v}"
+            if [ "$na" -ne "$la" ] || [ "$nb" -le "$lb" ]; then
+              echo "::error::$new does not raise the second number over $last (the first number does not move)"; exit 1
+            fi
+          fi
+          if gh api "repos/$REPO/git/ref/tags/$new" >/dev/null 2>&1; then
+            echo "Tag $new exists; the release uses it."
+          else
+            gh api -X POST "repos/$REPO/git/refs" -f ref="refs/tags/$new" -f sha="$SHA" >/dev/null
+            echo "Tagged $SHA as $new"
+          fi
+          gh release create "$new" --repo "$REPO" --verify-tag --latest --title "$PRODUCT $new" --notes-file "$dir/$new/README.md"
+          echo "Released $PRODUCT $new" | tee -a "$GITHUB_STEP_SUMMARY"
