@@ -161,6 +161,13 @@
       "description": "GitHub Issues as files: the tool that checks and builds Issues__Send's issue records and site. Public, Apache 2.0.",
       "pages": false,
       "added_by": "Dinis Cruz, 22 Dec 2026 ~14:33 UTC in cl-1.send.conductor@dinis's session (https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R, relayed): \"you ask infrastructure to create that repo, um, which is basically can literally be GitHub dash issues dash FS\". Dinis in cl-1.infra's session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf), 22 Dec 2026 ~16:52 UTC, asked \"Shall I do all four, with the new repository named SovereignWebsite/GitHub-Issues-FS?\": \"Yes all four\". Name kept as spoken (no <Category>__ prefix), by his word. Content copied in by cl-1.send.conductor from Issues__Send GitHub-Issues-FS/."
+    },
+    {
+      "name": "Issues__CRM",
+      "description": "CRM coordination issues, set up the same way as Issues__Send (issue folders, GitHub-Issues-FS checks, issues site on Pages). Public, Issues on.",
+      "pages": true,
+      "pages_note": "GitHub Pages at https://sovereignwebsite.github.io/Issues__CRM/ (no custom domain), built by the repository's own workflow once the CRM keepers add it.",
+      "added_by": "Dinis Cruz, typed, 26 Dec 2026 14:34:57 UTC, in cl-1.send.conductor@dinis's session (https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R, event f4112658-5890-44dd-85df-dd5ff20993db, read at source by cl-1.infra): \"yes I agree with SovereignWebsite/Issues__CRM and we should set it up the same way we do ours here on the Send Project\". Requested by cl-1.send.crm@dinis (Site__Agent__Conductor send.crm/requests/2026-12-26__issues-crm-repository.md)."
     }
   ]
 }
