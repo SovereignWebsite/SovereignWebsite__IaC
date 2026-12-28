@@ -2590,7 +2590,7 @@
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
       },
       "retired": "2026-12-28",
-      "retired_note": "Retired by generation 4 itself, signed by this key, at hand-over (about 570k tokens). Generation 5 (session_018yvwtPq7mqf4SJn5RRkWAa), started by cl-1.maestro, publishes its own entry next. Commits made before this one still check against this key."
+      "retired_note": "Retired by generation 4 itself, signed by this key, at hand-over (about 570k tokens). Generation 5, started by cl-1.maestro, publishes its own entry next. Commits made before this one still check against this key."
     }
   ]
 }
