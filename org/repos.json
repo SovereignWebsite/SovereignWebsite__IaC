@@ -168,6 +168,13 @@
       "pages": true,
       "pages_note": "GitHub Pages at https://sovereignwebsite.github.io/Issues__CRM/ (no custom domain), built by the repository's own workflow once the CRM keepers add it.",
       "added_by": "Dinis Cruz, typed, 26 Dec 2026 14:34:57 UTC, in cl-1.send.conductor@dinis's session (https://claude.ai/code/session_018yvwtN5qVuGEcxh5KuyA1R, event f4112658-5890-44dd-85df-dd5ff20993db, read at source by cl-1.infra): \"yes I agree with SovereignWebsite/Issues__CRM and we should set it up the same way we do ours here on the Send Project\". Requested by cl-1.send.crm@dinis (Site__Agent__Conductor send.crm/requests/2026-12-26__issues-crm-repository.md)."
+    },
+    {
+      "name": "Issues__RiskMandate",
+      "description": "RiskMandate coordination issues, set up the same way as Issues__Send (issue folders, GitHub-Issues-FS checks, issues site on Pages). Public, Issues on.",
+      "pages": true,
+      "pages_note": "GitHub Pages at https://sovereignwebsite.github.io/Issues__RiskMandate/ (no custom domain), built by the repository's own workflow once its keeper adds it.",
+      "added_by": "Dinis Cruz, 29 Dec 2026, in cl-1.maestro@dinis gen 2's session (https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC, read at source by cl-1.infra): 22:44:38 UTC (event bbd6c118-820c-8148-9723-387b2af660ae) \"I think we might need to also do the issues creation. So let's ask Infra for that, for risk mandate\"; 22:47:09 UTC (event 4ac27a5e-6ddf-84cf-92f0-70ee40d49bf3) \"I believe We will need a new repo for rm issues\". In cl-1.infra's session (https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa), 22:48:14 UTC (event aa62736f-2bf2-89a8-99a3-89614b4307aa): \"When asked please create the repos for the new rm (risk mandate) multi account team we are setting up\". Requested by cl-1.maestro@dinis, which chose the name on the pattern of Issues__Send and Issues__CRM. Keeper cl-1.rm.conductor@dinis."
     }
   ]
 }
