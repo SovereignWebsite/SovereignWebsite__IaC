@@ -1,0 +1,10 @@
+{
+  "label": "tool",
+  "title": "Sovereign Website tools",
+  "description": "The tools of Sovereign Website that work in your browser, on one page.",
+  "kind": "owner",
+  "keeper": "cl-1.send.tools@dinis",
+  "design": "cl-1.send.design@dinis",
+  "source": "Dinis Cruz, 29 Dec 2026, 22:43:00 UTC, typed in cl-1.infra's session (https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, event 48548c27-77d4-8ba7-9640-69d88462ece5): \"Yes create a home repo and site for all tools\", in answer to the question that named tool.sovereignweb.site and the repository Site__Tool. First asked in cl-1.send.tools's session, 29 Dec 2026, 16:14:23 UTC (event 34d38862-b07f-46eb-93ab-fe95cf5cd030): a main tools page, with a URL and a way to go back and forth between the tools.",
+  "note": "The page lists all the tools, from several keepers. It says how it differs from tools.agenticcells.site, the hub of another organisation."
+}
