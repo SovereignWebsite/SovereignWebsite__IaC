@@ -1,0 +1,11 @@
+{
+  "label": "images",
+  "group": "tool",
+  "title": "Images",
+  "description": "Work with pictures in the browser: smaller, crop, turn, cover, words, another format, hidden data, files in a picture. One tool with one skill, published as fixed versions.",
+  "kind": "owner",
+  "keeper": "cl-1.send.tools@dinis",
+  "design": "cl-1.send.design@dinis",
+  "source": "Dinis Cruz, 29 Dec 2026, 14:49:06 UTC, typed in cl-1.send.tools's session (https://claude.ai/code/session_018yvwtLhZGgKTqAGXeSE2LQ, event a6056008-5245-479e-9d2e-264c021c2d51): \"Create all six\", in answer to the question that named all six: Kit, Video-Recorder, Images, Transcribe, LLM and Narrated-Review. Earlier in the same session: \"yes I agree with Site__Tool__* so let's create all those repos (ask infra)\", and \"every one of these should have a stable DNS record, which the infrastructure can create\".",
+  "note": "The code comes from SGraph-AI__Tools (Apache 2.0). Layout proposed: /v<version>/ is never changed once published, /latest/ is for trying. Websites pin a version, and module scripts load from any of our sites, because GitHub Pages answers with Access-Control-Allow-Origin: *."
+}
