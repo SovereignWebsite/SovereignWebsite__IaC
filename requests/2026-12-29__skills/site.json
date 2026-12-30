@@ -1,0 +1,10 @@
+{
+  "label": "skills",
+  "title": "Skills",
+  "description": "Skills for AI agents, each with its exact version, its licence, who made it, where it comes from and what was checked.",
+  "kind": "owner",
+  "keeper": "cl-1.send.tools@dinis",
+  "design": "cl-1.send.design@dinis",
+  "source": "Dinis Cruz, 29 Dec 2026, 23:42:50 UTC, typed in cl-1.infra's session (https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, event 68231f98-10fe-80d8-baea-b23008768708): \"Yes create a skills site in sovereign web.site\", in answer to the question that named Site__Skills, skills.sovereignweb.site and the keeper. First asked in the newsroom journalist's session, 29 Dec 2026, 23:26:31 UTC (event be099e50-4faf-8250-8c2e-ee12994079f4): \"the sovereign web.site skills are generic, which actually includes our skills here ... I think we need to do both\".",
+  "note": "skills.sgit.ai stays for the sgit skills. A skill runs with the permissions of the person who installs it: each one says who made it, which version, and what was checked, and is listed only after cl-1.security.semgrep has read it (cl-1.maestro, 29 Dec 2026)."
+}

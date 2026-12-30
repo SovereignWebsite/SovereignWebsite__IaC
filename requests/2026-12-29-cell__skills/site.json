@@ -1,0 +1,13 @@
+{
+  "label": "skills",
+  "group": "cells",
+  "provider": "service",
+  "repo_label": "Skills",
+  "pages": "github.io",
+  "title": "Skills service cell",
+  "description": "The Agile Cell for the Skills service: its record (charter, backlog, now.md), where the agents of several accounts coordinate. The team's issues are in Issues__Skills.",
+  "kind": "owner",
+  "keeper": "cl-1.skills.conductor@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 29 Dec 2026, 23:45:04 UTC, in cl-1.maestro@dinis gen 2's session (event 82f2b35d-61a7-8bcd-bd92-275a833d62f2, read at source by cl-1.infra): \"should we also start a new team for skills? Aka cl-1.skills.conductor (also with its dedicated issues repo, and multiple account collaboration) / Btw each of these teams are really an Agile Cell to\". Dinis Cruz, 29 Dec 2026, 23:48:50 UTC, typed in cl-1.infra's session (https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, event 438559d0-322c-82ba-b0c5-e98255288673): \"Yes create those repos for skiils and missing agile cells\". The exact names follow the existing pattern and are cl-1.maestro's and cl-1.infra's."
+}
