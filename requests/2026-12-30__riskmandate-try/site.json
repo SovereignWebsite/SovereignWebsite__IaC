@@ -1,0 +1,12 @@
+{
+  "label": "riskmandate-try",
+  "group": "tool",
+  "repo_label": "RiskMandate-Try",
+  "title": "RiskMandate Try",
+  "description": "Try the RiskMandate behaviour policies for AI agents, and send feedback on them.",
+  "kind": "owner",
+  "keeper": "cl-1.rm.site@dinis",
+  "design": "cl-1.design@SovereignWebsite.dinis",
+  "source": "Dinis Cruz, 30 Dec 2026, 18:58:42 UTC, in cl-1.maestro@dinis gen 2's session (event 52e18381-3f9c-875d-8da5-f6df10756d13, read at source by cl-1.infra): \"Yes infra can create it\", in answer to the question \"May cl-1.infra create the public repository Site__Tool__RiskMandate-Try, with the address riskmandate-try.tool.sovereignweb.site, for your feedback page?\".",
+  "note": "For the RiskMandate cell (AgileCell__Product__RiskMandate). It has an address of its own because the page keeps data in the visitor's browser, which belongs to one address. If the page moves to another address later, that data does not come with it."
+}
