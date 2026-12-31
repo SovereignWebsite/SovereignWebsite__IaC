@@ -1240,3 +1240,13 @@ console.log('OK (R-031: checked since the last deployed commit, from the Actions
 console.log('OK (a site key is rotated only by its own key, a voucher it names, or infra)');
 
 
+
+// The cell seed's pip list with hashes: only its exact hash lines pass the leak scan (cl-1.security.semgrep, 30 Dec 2026).
+{ const L = await import('../build/leak-scan.mjs'); const f = 'seed/cell-template/.github/ci/sgit-requirements.txt'; const text = readFileSync(f, 'utf8');
+  assert.deepEqual(L.scanText(f, text), [], 'the list passes');
+  for (const [i, l] of text.split('\n').entries()) assert.ok(l === '' || /^# /.test(l) || /^[a-z0-9-]+==[0-9.]+ \\$/.test(l) || /^ {4}--hash=sha256:[0-9a-f]{64}(?: \\)?$/.test(l), `${f}:${i + 1}: only a comment, "name==version \\" or a hash`);
+  const hex = (await import('node:crypto')).createHash('sha256').update('made up').digest('hex');
+  assert.ok(L.scanText(f, `${text}# ${hex}\n`).length, 'a hash in a comment is still found');
+  assert.ok(L.scanText(f, `${text}    --hash=sha256:${hex} ${hex}\n`).length, 'more than one hash on a line is still found');
+  assert.ok(L.scanText('seed/cell-template/other.txt', `    --hash=sha256:${hex}\n`).length, 'another file has no exception'); }
+console.log('OK (a pip list with hashes passes the leak scan, and nothing else in it)');
