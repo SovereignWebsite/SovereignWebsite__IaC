@@ -37,10 +37,10 @@ jobs:
     runs-on: ubuntu-latest
     environment: apply
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - run: node test/run.mjs && node build/abp.mjs validate
@@ -66,7 +66,7 @@ jobs:
           echo "only=$only" >> "$GITHUB_OUTPUT"; echo "skip=$skip" >> "$GITHUB_OUTPUT"
       - id: app
         if: steps.scope.outputs.skip != 'true'
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
         with:
           app-id: ${{ vars.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
@@ -103,13 +103,13 @@ jobs:
     runs-on: ubuntu-latest
     environment: apply
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - run: node test/run.mjs && node build/abp.mjs validate && node build/external-collaborators.mjs check
       - id: promptugal
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
         with:
           app-id: ${{ vars.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
@@ -120,7 +120,7 @@ jobs:
           GH_TOKEN: ${{ steps.promptugal.outputs.token }}
         run: node build/external-collaborators.mjs apply PrompTugal | tee -a "$GITHUB_STEP_SUMMARY"
       - id: sovereignweb-site-collaborators
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
         with:
           app-id: ${{ vars.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
@@ -138,15 +138,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: apply
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - run: node test/run.mjs && node build/abp.mjs validate && node build/external-pages.mjs check
       # Creating needs a token for the owner: a repository that does not exist yet cannot be named. The script makes
       # only the "create" entries in org/external-pages.json that the policy also lists, and nothing else.
       - id: sovereignweb-site-create
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
         with:
           app-id: ${{ vars.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
@@ -156,7 +156,7 @@ jobs:
           GH_TOKEN: ${{ steps.sovereignweb-site-create.outputs.token }}
         run: node build/external-pages.mjs create SovereignWeb-Site | tee -a "$GITHUB_STEP_SUMMARY"
       - id: sovereignweb-site
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
         with:
           app-id: ${{ vars.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
