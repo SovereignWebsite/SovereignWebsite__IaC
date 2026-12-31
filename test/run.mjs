@@ -477,7 +477,8 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   const { execFileSync } = await import('node:child_process');
   const { tmpdir } = await import('node:os');
   const { randomBytes, crc32 } = await import('node:crypto').then((c) => ({ randomBytes: c.randomBytes })).then(async (o) => ({ ...o, crc32: (await import('node:zlib')).crc32 }));
-  const zip = (entries) => { const parts = [], cd = []; let off = 0;
+  const { deflateRawSync } = await import('node:zlib');
+  const zip = (entries, front = Buffer.alloc(0)) => { const parts = [front], cd = []; let off = front.length;
     for (const [name, data] of entries) { const n = Buffer.from(name), h = Buffer.alloc(30); h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt32LE(crc32(data), 14); h.writeUInt32LE(data.length, 18); h.writeUInt32LE(data.length, 22); h.writeUInt16LE(n.length, 26);
       const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt32LE(crc32(data), 16); c.writeUInt32LE(data.length, 20); c.writeUInt32LE(data.length, 24); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(off, 42);
       parts.push(h, n, data); cd.push(c, n); off += 30 + n.length + data.length; }
@@ -498,6 +499,20 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
   w(d + '/private/v.zip', zip([['manifest.json', Buffer.from('{"v":1}')], ['objects/ab', randomBytes(4096)]]));
   w(d + '/data.bin', zip([['k.txt', Buffer.from('-----BEGIN RSA PRIVATE' + ' KEY-----')]]));
   assert.equal(q(), 1, 'a zip under another name is found by its content and opened');
+  // A picture with a zip behind it, and the parts of a zip file that are not its entries.
+  { const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10]), Buffer.alloc(300)]), entry = ['files/a.md', Buffer.from('plain words')], token = Buffer.from('gh' + 'p_' + 'A1b2'.repeat(10)), at = (b) => { w(d + '/data.bin', b); return q(); };
+    assert.equal(at(zip([entry], png)), 0, 'a picture with a zip behind it passes');
+    assert.equal(at(zip([entry], Buffer.concat([png, token, png]))), 1, 'a token in front of the zip fails');
+    assert.equal(at(Buffer.concat([zip([entry], png), token])), 1, 'a token after the end record of the zip fails');
+    assert.equal(at(zip([[token.toString(), Buffer.from('x')]], png)), 1, 'a token as the name of an entry fails');
+    assert.equal(at(zip([entry, ['b', token]], png)), 1, 'a token in an entry behind a picture fails');
+    assert.equal(at(zip([entry, ['folder/', token]], png)), 1, 'a token kept under the name of a folder fails');
+    const two = zip([entry, ['b', Buffer.concat([Buffer.from('x '), token])]]), cut = two.lastIndexOf(Buffer.from([0x50, 0x4b, 1, 2])); two.writeUInt32LE(2, cut + 20); two.writeUInt32LE(2, cut + 24);
+    assert.equal(at(two), 1, 'a token between the entries, that no entry holds, fails');
+    const long = Buffer.concat([deflateRawSync(Buffer.from('plain words')), Buffer.from(' '), token]), z = zip([['a.md', long]]); z.writeUInt16LE(8, 8); z.writeUInt16LE(8, z.lastIndexOf(Buffer.from([0x50, 0x4b, 1, 2])) + 10);
+    assert.equal(at(z), 1, 'a token behind the packed data, inside the size of the entry, fails');
+    const far = Buffer.concat([zip([entry], png), token]); far.writeUInt32LE(0x7fffffff, far.lastIndexOf(Buffer.from([0x50, 0x4b, 1, 2])) + 20);
+    assert.equal(at(far), 1, 'an entry whose size points past the end of the file hides nothing'); }
   w(d + '/data.bin', Buffer.from('x')); w(d + '/k.js', 'const k = "sgit_' + 'vk1_' + 'abcd1234efgh5678";');
   assert.equal(q(), 1, 'an sgit vault key in a page or script fails');
   w(d + '/k.js', 'const k = "abcdefgh1234ijkl5678mnop' + ':' + 'qrst9876";');
@@ -775,7 +790,14 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
     assert.ok(pl0.notes.some((n) => n.includes('refresh_managed')), 'and the waiting refresh is reported');
     const pl2 = plan({ ...org, repos: [one], refresh_managed: [one.name] }, liveOne);
     assert.ok(pl2.actions.some((a) => a.action === 'repo.refresh_managed' && a.files.includes(f) && a.from[f] === old), 'Org apply plans the refresh with the version it saw');
-    assert.deepEqual(checkActions(p, pl2), [], 'the refresh is an allowed Org apply action'); } }
+    assert.deepEqual(checkActions(p, pl2), [], 'the refresh is an allowed Org apply action');
+    // refresh_files: single files for a repository that is not in refresh_managed.
+    const cell = { ...one, seed: 'seed/cell-template' }, g = '.github/ci/axe.mjs', gOld = hist[g][0], two = { [one.name]: { ...liveOne[one.name], managed_shas: { [f]: old, [g]: gOld } } };
+    const pl3 = plan({ ...org, repos: [cell], refresh_managed: undefined, refresh_files: { [f]: [one.name] } }, two), act = pl3.actions.filter((a) => a.action === 'repo.refresh_managed');
+    assert.deepEqual(act.map((a) => [a.files, a.from]), [[[f], { [f]: old }]], 'only the named file is refreshed'); assert.ok(pl3.notes.some((n) => n.includes(g) && !n.includes(f)), 'the other one waits, and is reported');
+    assert.ok(!plan({ ...org, repos: [cell], refresh_managed: undefined, refresh_files: { [f]: ['Site__Other'] } }, two).actions.some((a) => a.action === 'repo.refresh_managed'), 'a file named for another repository refreshes nothing here');
+    for (const [file, names] of Object.entries(org.refresh_files || {})) { assert.ok(M.MANAGED.includes(file), `refresh_files: ${file} is a managed file`); assert.ok(names.every((n) => named.has(n) && !(org.refresh_managed || []).includes(n)), 'refresh_files names repositories it knows, each in one list only'); }
+    assert.ok(hist['.github/ci/release-fetch.mjs'].includes(M.blobSha(fs.readFileSync('seed/cell-template/.github/ci/release-fetch.mjs'))), 'the current release-fetch.mjs is recorded'); } }
 await import('./decisions.test.mjs');
 { const R = await import('../build/requests.mjs'); const c = { label: 'crm', group: 'cells', provider: 'tool', repo_label: 'CRM', title: 'CRM cell', description: 'x', kind: 'owner', keeper: 'k@x.y', design: 'd@x.y' };
   assert.deepEqual(R.validate(c, '2026-12-03__crm'), [], 'a cell may take a group name (tool) as its topic'); assert.equal(R.repoName(c), 'AgileCell__Tool__CRM'); assert.equal(R.host(c), 'crm.tool.cells.sovereignweb.site');

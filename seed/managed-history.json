@@ -52,6 +52,11 @@
     ".github/ci/share-check.mjs": [
       "b719ae8e3911c36e5ac6cd27965fd5ff97f7224d",
       "d326d9f88951b38d341a3599c989cbda170a55df"
+    ],
+    ".github/ci/release-fetch.mjs": [
+      "41fbb621b11e6c3d0656a26f6ad8009637f56f1c",
+      "2eea669618c18a3048b1d64c493b6d93cfdd95af",
+      "346c18eeb3da6c894a974086eb99d8f1096d153d"
     ]
   }
 }
