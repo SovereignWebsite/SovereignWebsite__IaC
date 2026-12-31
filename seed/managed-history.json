@@ -34,13 +34,15 @@
       "705977cc2001ccbeb588b79c3ae63fc65abdc028",
       "c811f45acc7b330a4f69c930482f09a75bd55dc4",
       "0581078f256e85129cb823c40cd47bd4625809bb",
-      "7d1cb6fcc26adcc05fa53041a24cfb115dbf7329"
+      "7d1cb6fcc26adcc05fa53041a24cfb115dbf7329",
+      "581a6580b229c463cf48ef4df16de0bde6539e8c"
     ],
     ".github/workflows/release.yml": [
       "6280f1f2a38b2569e965dc66983dfca8f1e7b102",
       "aa4b0aebcd7d8b75db2c685c5e847eeb9c60532b",
       "b1c4e19eace62881ff69271e3f56ee0eee608049",
-      "713a526adfc2db345ef02b65b999cdd158645c21"
+      "713a526adfc2db345ef02b65b999cdd158645c21",
+      "8d84d3a9c52b90ef624bf00bcf419a816d3d729f"
     ],
     ".github/workflows/signers.yml": [
       "3cb07a834e53c764816add46e6e1af768314893f",
