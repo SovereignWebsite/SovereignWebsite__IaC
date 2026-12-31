@@ -54,8 +54,10 @@ export function plan(org, live) {
     // site by site after the survey and the keeper's warning. Absent or empty: no site is refreshed, only reported.
     if (r.seed && l.managed_shas) {
       const { stale, kept } = staleFiles(r.seed, l.managed_shas, undefined, r.vars || {});
-      if (stale.length && !(org.refresh_managed || []).includes(r.name)) notes.push(`${r.name}: ${stale.join(', ')} is an earlier seeded version; refresh waits until org/repos.json lists it in refresh_managed`);
-      else if (stale.length) actions.push({ action: 'repo.refresh_managed', target: r.name, files: stale, from: Object.fromEntries(stale.map((f) => [f, l.managed_shas[f]])) });
+      // "refresh_files" names single files for a repository that is not in refresh_managed: only those are refreshed there.
+      const now = stale.filter((f) => (org.refresh_managed || []).includes(r.name) || (org.refresh_files?.[f] || []).includes(r.name)), wait = stale.filter((f) => !now.includes(f));
+      if (wait.length) notes.push(`${r.name}: ${wait.join(', ')} is an earlier seeded version; refresh waits until org/repos.json lists it in refresh_managed`);
+      if (now.length) actions.push({ action: 'repo.refresh_managed', target: r.name, files: now, from: Object.fromEntries(now.map((f) => [f, l.managed_shas[f]])) });
       for (const f of kept) notes.push(`${r.name}: ${f} differs from the seed and is not a version the IaC seeded; kept as the keeper made it`);
     }
     // A domain moving to another repository (release_cname in org/repos.json): cleared here first, so the new repository,

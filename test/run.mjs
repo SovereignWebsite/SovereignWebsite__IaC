@@ -775,7 +775,14 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
     assert.ok(pl0.notes.some((n) => n.includes('refresh_managed')), 'and the waiting refresh is reported');
     const pl2 = plan({ ...org, repos: [one], refresh_managed: [one.name] }, liveOne);
     assert.ok(pl2.actions.some((a) => a.action === 'repo.refresh_managed' && a.files.includes(f) && a.from[f] === old), 'Org apply plans the refresh with the version it saw');
-    assert.deepEqual(checkActions(p, pl2), [], 'the refresh is an allowed Org apply action'); } }
+    assert.deepEqual(checkActions(p, pl2), [], 'the refresh is an allowed Org apply action');
+    // refresh_files: single files for a repository that is not in refresh_managed.
+    const cell = { ...one, seed: 'seed/cell-template' }, g = '.github/ci/axe.mjs', gOld = hist[g][0], two = { [one.name]: { ...liveOne[one.name], managed_shas: { [f]: old, [g]: gOld } } };
+    const pl3 = plan({ ...org, repos: [cell], refresh_managed: undefined, refresh_files: { [f]: [one.name] } }, two), act = pl3.actions.filter((a) => a.action === 'repo.refresh_managed');
+    assert.deepEqual(act.map((a) => [a.files, a.from]), [[[f], { [f]: old }]], 'only the named file is refreshed'); assert.ok(pl3.notes.some((n) => n.includes(g) && !n.includes(f)), 'the other one waits, and is reported');
+    assert.ok(!plan({ ...org, repos: [cell], refresh_managed: undefined, refresh_files: { [f]: ['Site__Other'] } }, two).actions.some((a) => a.action === 'repo.refresh_managed'), 'a file named for another repository refreshes nothing here');
+    for (const [file, names] of Object.entries(org.refresh_files || {})) { assert.ok(M.MANAGED.includes(file), `refresh_files: ${file} is a managed file`); assert.ok(names.every((n) => named.has(n) && !(org.refresh_managed || []).includes(n)), 'refresh_files names repositories it knows, each in one list only'); }
+    assert.ok(hist['.github/ci/release-fetch.mjs'].includes(M.blobSha(fs.readFileSync('seed/cell-template/.github/ci/release-fetch.mjs'))), 'the current release-fetch.mjs is recorded'); } }
 await import('./decisions.test.mjs');
 { const R = await import('../build/requests.mjs'); const c = { label: 'crm', group: 'cells', provider: 'tool', repo_label: 'CRM', title: 'CRM cell', description: 'x', kind: 'owner', keeper: 'k@x.y', design: 'd@x.y' };
   assert.deepEqual(R.validate(c, '2026-12-03__crm'), [], 'a cell may take a group name (tool) as its topic'); assert.equal(R.repoName(c), 'AgileCell__Tool__CRM'); assert.equal(R.host(c), 'crm.tool.cells.sovereignweb.site');
