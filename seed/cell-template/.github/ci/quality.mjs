@@ -106,6 +106,7 @@ const vaultPair = (s) => { for (const m of s.matchAll(VAULT_PAIR)) { const p = m
 const leaks = [];
 // A zip (found by its content, whatever its name) is opened and every entry is scanned: a sealed vault's entries are
 // ciphertext and pass, a plain zip with a key inside does not. A zip that cannot be read fails (security.b, reviews 004).
+// The file itself is scanned as well, for all that is not in an entry: a picture in front, names, comments, gaps.
 const MAX_ENTRY = 200 * 1024 * 1024;
 function zipEntries(b) {
   let e = -1; for (let i = b.length - 22; i >= Math.max(0, b.length - 65558); i--) if (b.readUInt32LE(i) === 0x06054b50) { e = i; break; }
@@ -139,7 +140,6 @@ for (const f of files) {
         if (vault && name !== 'manifest.json' && data.length > 1024 && entropy(data) <= 7.5) leaks.push(`${at}!${name}: not ciphertext (${entropy(data).toFixed(2)} bits per byte): a sealed vault holds only encrypted objects`);
       }
     } catch (e) { leaks.push(`${at}: ${at.endsWith('.zip') ? 'named .zip' : 'looks like a zip (a zip header or end record was found)'} but is not a readable zip (${e.message})`); }
-    continue;
   }
   scan(at, b);
 }
