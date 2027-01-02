@@ -98,6 +98,9 @@
       "AgileCell__Video__Services",
       "AgileCell__Product__RiskMandate",
       "AgileCell__Service__Skills"
+    ],
+    ".github/ci/signers.mjs": [
+      "AgileCell__Service__Web-Archive"
     ]
   },
   "defaults": {

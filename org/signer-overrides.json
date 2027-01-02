@@ -791,6 +791,27 @@
       "reason": "Unsigned, authored as riskmandate-agent, refused by the site's signer check on every run since (no signature; five with no Agent: trailer, five naming cg-2.crm.conductor@dinis with no published key). Accepted by name at Dinis's choice, not by signature: Dinis Cruz, 18 Dec 2026, in cl-8.infra gen 8's session, choosing option 1 (exceptions by name for these ten commits) over rewriting history or a fresh repository: \"Okay, that's cool. Option A. So option 1.\" Checked by cl-8.infra gen 8 (each on dev, unsigned). Only these ten; later commits must be signed by a published key.",
       "by": "cl-8.infra@dinis (cl-8.factory@dinis, gen 8)",
       "date": "2026-12-18"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Service__Web-Archive",
+      "commit": "bfeac80cb111707bd831abd72b6abbbbf29592b8",
+      "reason": "archive.b signed with its own key (signing sha256:1a62459bb669eb53) published under a name without an owner part, which the check cannot read; its public key file only. Checked by cl-1.infra against the repository.",
+      "by": "cl-1.infra@dinis (account A's infra, gen 5)",
+      "date": "2026-12-31"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Service__Web-Archive",
+      "commit": "69b92d66c26e4609e0f22de101d7313ca17167eb",
+      "reason": "archive.b signed with its own key (signing sha256:1a62459bb669eb53) published under a name without an owner part, which the check cannot read; the cell's own instructions, lists and log only. Checked by cl-1.infra against the repository.",
+      "by": "cl-1.infra@dinis (account A's infra, gen 5)",
+      "date": "2026-12-31"
+    },
+    {
+      "repo": "SovereignWebsite/AgileCell__Service__Web-Archive",
+      "commit": "f298a1243dd89260aa985e7cdb670350ef0ef06b",
+      "reason": "archive.b signed with its own key (signing sha256:1a62459bb669eb53) published under a name without an owner part, which the check cannot read; a plan for Dinis, the lists and the log only. Checked by cl-1.infra against the repository.",
+      "by": "cl-1.infra@dinis (account A's infra, gen 5)",
+      "date": "2026-12-31"
     }
   ]
 }
