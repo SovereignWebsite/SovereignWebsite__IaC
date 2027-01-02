@@ -358,23 +358,15 @@
     "cl-2.infra@dinis": {
       "session": "https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY",
       "may_change": [
-        ".github/**",
-        "build/**",
-        "test/**",
         "org/**",
-        "seed/**",
-        "docs/aws-oidc.md",
-        ".gitignore",
-        "policy/**",
         "requests/**",
-        "keys/**"
+        "policy/abp.json",
+        ".github/workflows/org-apply.yml"
       ],
       "needs_dinis_merge": [
         "policy/**",
         ".github/**",
-        "build/**",
         "org/**",
-        "seed/**",
         "requests/**"
       ],
       "branches": [
@@ -382,10 +374,15 @@
       ],
       "never": [
         "push to main",
+        "change anything that Dinis has not named first in its session",
+        "make a private repository",
+        "delete, rename or hide a repository, unless Dinis names exactly that",
+        "give access to itself, or change its own entry here or its own key",
         "print or commit a key or token",
         "name a private prospect"
       ],
-      "source": "Account B's infra, generation 2 of factory.b@SovereignWebsite.dinis (whose entry stays until Dinis retires it), started by b.maestro gen 14. The same paths as cl-4.infra@dinis. Dinis, 9 Dec 2026 16:03 UTC in this session: \"infra: add the compaction hooks to JML, Accountant and the other six, and create Site__Services__Catalog and Site__Agent__Catalog for the services catalog agent\"."
+      "note": "The two files outside org/ and requests/ are for a delivery repository outside the organisation, which needs a line in each. They are changed only when Dinis names that path and security has read the exact commit. Everything else under .github/, build/, policy/ and seed/ is not this agent's.",
+      "source": "Dinis Cruz, 31 Dec 2026 17:39:52 UTC in b.maestro's session (https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x, event 84973477-3d5b-8a7c-86e1-c945744235d2): \"Yes to https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/decisions/2026-12-31__what-cl-2.infra-may-do-next.md\" (the powers A1, A2, A3, A5 and A6). The licence of cl-2.infra (Site__Agent__Licence-to-Operate, licences/cl-2.infra/gen2) sets the conditions; where the two differ, the narrower one holds. This replaces the entry of 9 December 2026 (c177886), whose quoted words did not cover it."
     }
   },
   "pipelines": {
