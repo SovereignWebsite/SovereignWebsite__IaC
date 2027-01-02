@@ -2598,7 +2598,7 @@
       "role": "The infrastructure agent of Dinis's account A (cl-1): repositories, DNS, Pages and grants in the SovereignWebsite organisation through this repository. A session key: it ends with its session.",
       "how": "Generation 5. Made by the agent in its own session on 28 December 2026 with sgit pki keygen (Site__Agent__Infra tools/setup-signing.sh); public bundle from sgit pki export, published here by itself under the keys rule. Started by cl-1.maestro at gen 4's hand-over (gen 4 retired its own entry in 486411d). Published to sign the work Dinis gave in this session, 29 Dec 2026: \"yes please create those repos and wire in the dns records\". Only the public half is here.",
       "created": "2026-12-29",
-      "status": "active",
+      "status": "retired",
       "session": "https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa",
       "fingerprint": "sha256:5672aa8f9cb105a1",
       "signing_fingerprint": "sha256:abba2d168a974c76",
@@ -2613,7 +2613,9 @@
       "ssh_signing": {
         "from": "bundle.sign",
         "note": "build/check-signatures.mjs derives the OpenSSH form from bundle.sign and verifies each commit with git verify-commit."
-      }
+      },
+      "retired": "2027-01-02",
+      "retired_note": "Retired by generation 5 itself, signed by this key, as its last act, after the work moved to cl-2.infra@dinis. No generation 6 on account A. Commits made before this one still check against this key."
     }
   ]
 }
