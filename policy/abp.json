@@ -47,40 +47,6 @@
       ],
       "source": "Dinis, 20 Nov 2026 ~09:45 UTC in the conductor session: \"yes to adding migration.b to the policy, limited to board/migration/**\"."
     },
-    "factory.b@SovereignWebsite.dinis": {
-      "session": "https://claude.ai/code/session_01Kw9UwBqEqrxrSBwvLEVJY6",
-      "may_change": [
-        ".github/**",
-        "build/**",
-        "test/**",
-        "org/**",
-        "seed/**",
-        "docs/aws-oidc.md",
-        ".gitignore",
-        "policy/**",
-        "requests/**"
-      ],
-      "needs_dinis_merge": [
-        "policy/**",
-        ".github/**",
-        "build/**",
-        "org/**",
-        "seed/**",
-        "requests/**"
-      ],
-      "branches": [
-        "dev"
-      ],
-      "never": [
-        "push to main",
-        "print or commit a key or token",
-        "name a private prospect"
-      ],
-      "source": "Dinis, 20 Nov 2026 ~10:10 UTC in the conductor session: \"Yes to those policy changes\".",
-      "note": "policy/** is for proposals: a change there takes effect only when Dinis merges it.",
-      "requests_note": "Requests from other agents arrive by message quoting Dinis's yes for that site; factory.b checks them against requests/README.md and commits them signed, naming on whose behalf.",
-      "scope_source": "Dinis, 20 Nov 2026 ~10:04 UTC in the conductor session: \"Yes agreed\", to the conductor proposing factory.b as the only agent that writes the Factory pipeline, policy, org, requests and DNS files; sites.b out of the Factory, sending requests to factory.b by message; the conductor narrowed to status.json, REALITY.md and board/**."
-    },
     "conductor.d@SovereignWebsite.dinis": {
       "session": "https://claude.ai/code/session_015gaHdbX954ByXJf8LH5FLL",
       "may_change": [
@@ -383,6 +349,44 @@
       ],
       "note": "The two files outside org/ and requests/ are for a delivery repository outside the organisation, which needs a line in each. They are changed only when Dinis names that path and security has read the exact commit. Everything else under .github/, build/, policy/ and seed/ is not this agent's.",
       "source": "Dinis Cruz, 31 Dec 2026 17:39:52 UTC in b.maestro's session (https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x, event 84973477-3d5b-8a7c-86e1-c945744235d2): \"Yes to https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/decisions/2026-12-31__what-cl-2.infra-may-do-next.md\" (the powers A1, A2, A3, A5 and A6). The licence of cl-2.infra (Site__Agent__Licence-to-Operate, licences/cl-2.infra/gen2) sets the conditions; where the two differ, the narrower one holds. This replaces the entry of 9 December 2026 (c177886), whose quoted words did not cover it."
+    }
+  },
+  "agents_retired": {
+    "about": "Entries that were in agents, kept as they were for the record. An agent that is not in agents may change nothing here. The words of Dinis for each move are in the commit that made it.",
+    "factory.b@SovereignWebsite.dinis": {
+      "session": "https://claude.ai/code/session_01Kw9UwBqEqrxrSBwvLEVJY6",
+      "may_change": [
+        ".github/**",
+        "build/**",
+        "test/**",
+        "org/**",
+        "seed/**",
+        "docs/aws-oidc.md",
+        ".gitignore",
+        "policy/**",
+        "requests/**"
+      ],
+      "needs_dinis_merge": [
+        "policy/**",
+        ".github/**",
+        "build/**",
+        "org/**",
+        "seed/**",
+        "requests/**"
+      ],
+      "branches": [
+        "dev"
+      ],
+      "never": [
+        "push to main",
+        "print or commit a key or token",
+        "name a private prospect"
+      ],
+      "source": "Dinis, 20 Nov 2026 ~10:10 UTC in the conductor session: \"Yes to those policy changes\".",
+      "note": "policy/** is for proposals: a change there takes effect only when Dinis merges it.",
+      "requests_note": "Requests from other agents arrive by message quoting Dinis's yes for that site; factory.b checks them against requests/README.md and commits them signed, naming on whose behalf.",
+      "scope_source": "Dinis, 20 Nov 2026 ~10:04 UTC in the conductor session: \"Yes agreed\", to the conductor proposing factory.b as the only agent that writes the Factory pipeline, policy, org, requests and DNS files; sites.b out of the Factory, sending requests to factory.b by message; the conductor narrowed to status.json, REALITY.md and board/**.",
+      "retired_note": "Generation 1 of cl-2.infra@dinis, handed over on 9 December 2026."
     }
   },
   "pipelines": {
